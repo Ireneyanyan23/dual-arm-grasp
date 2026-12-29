@@ -15,7 +15,8 @@ if ! sudo -n true 2>/dev/null; then
   exit 1
 fi
 sudo apt-get update
-sudo apt-get install -y --no-install-recommends curl gnupg lsb-release ca-certificates \
+sudo apt-get install -y --no-install-recommends \
+  curl gnupg lsb-release ca-certificates \
   xvfb xauth libgl1-mesa-dri libglx-mesa0 libegl-mesa0
 
 if [ ! -f /usr/share/keyrings/ros-archive-keyring.gpg ]; then
@@ -27,9 +28,9 @@ http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo "$UBUNTU_CODENAM
   | sudo tee /etc/apt/sources.list.d/ros2.list >/dev/null
 sudo apt-get update
 
+# Minimal runtime set for M6 Gazebo physics replay (no RViz/Qt/MoveIt GUI deps).
 sudo apt-get install -y --no-install-recommends \
-  ros-humble-desktop \
-  ros-humble-moveit \
+  ros-humble-ros-base \
   ros-humble-gazebo-ros-pkgs \
   ros-humble-gazebo-ros2-control \
   ros-humble-ros2-control \
@@ -43,7 +44,7 @@ source /opt/ros/humble/setup.bash
 set -u
 echo "[M6] Checking required ROS 2 packages..."
 for pkg in gazebo_ros gazebo_ros2_control controller_manager joint_trajectory_controller \
-           moveit_ros_move_group xacro; do
+           xacro; do
   ros2 pkg prefix "$pkg" >/dev/null || { echo "[M6] MISSING: $pkg" >&2; exit 2; }
 done
 echo "[M6] Setup OK: ROS 2 Humble + Gazebo Classic + ros2_control ready."
