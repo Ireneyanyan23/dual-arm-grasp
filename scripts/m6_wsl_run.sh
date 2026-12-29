@@ -23,7 +23,7 @@ for DOMAIN in N0 N1 N2 N3; do
 import sys; sys.path.insert(0, '$REPO/experiments/m6_gazebo')
 import config; print(config.DOMAINS['$DOMAIN'].ft_force_stddev_n)")
 
-  ros2 launch dual_arm_bringup m6_sim.launch.py \
+  xvfb-run -a ros2 launch dual_arm_bringup m6_sim.launch.py \
     domain:="$DOMAIN" trials:="$TRIALS" gui:=false run_trials:=false \
     ft_stddev:="$FT_STDDEV" world:="$WORLD" \
     > "$RESULTS/gazebo_${DOMAIN}.log" 2>&1 &
@@ -35,7 +35,13 @@ import config; print(config.DOMAINS['$DOMAIN'].ft_force_stddev_n)")
        ros2 action list 2>/dev/null | grep -q '/left_arm_controller/follow_joint_trajectory'; then
       break
     fi
-    kill -0 "$LAUNCH_PID" 2>/dev/null || { echo "[M6] Gazebo crashed: see $RESULTS/gazebo_${DOMAIN}.log"; exit 3; }
+    if ! kill -0 "$LAUNCH_PID" 2>/dev/null; then
+      echo "[M6] Gazebo crashed: see $RESULTS/gazebo_${DOMAIN}.log"
+      echo "[M6] --- gazebo_${DOMAIN}.log (tail 80) ---"
+      tail -n 80 "$RESULTS/gazebo_${DOMAIN}.log" || true
+      echo "[M6] --- end log ---"
+      exit 3
+    fi
     sleep 1
   done
 

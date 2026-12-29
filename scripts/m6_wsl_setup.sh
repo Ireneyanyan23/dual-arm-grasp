@@ -15,7 +15,8 @@ if ! sudo -n true 2>/dev/null; then
   exit 1
 fi
 sudo apt-get update
-sudo apt-get install -y --no-install-recommends curl gnupg lsb-release ca-certificates
+sudo apt-get install -y --no-install-recommends curl gnupg lsb-release ca-certificates \
+  xvfb xauth libgl1-mesa-dri libglx-mesa0 libegl-mesa0
 
 if [ ! -f /usr/share/keyrings/ros-archive-keyring.gpg ]; then
   sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key \
