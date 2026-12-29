@@ -15,10 +15,9 @@
       <real_time_factor>1.0</real_time_factor>
       <real_time_update_rate>1000</real_time_update_rate>
       <ode>
+        <!-- Gazebo 11 ODE defaults to quickstep; SDF 1.7 rejects <type>quickstep</type>. -->
         <solver>
-          <type>quickstep</type>
           <iterations>60</iterations>
-          <dt>0.001</dt>
           <sor_lcp_tolerance>1e-6</sor_lcp_tolerance>
         </solver>
         <constraints>
