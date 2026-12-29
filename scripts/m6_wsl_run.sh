@@ -54,8 +54,12 @@ import config; print(config.DOMAINS['$DOMAIN'].ft_force_stddev_n)")
   done
   if [ "$READY" -ne 1 ]; then
     echo "[M6] Timed out waiting for Gazebo services/controllers in domain $DOMAIN"
-    echo "[M6] --- gazebo_${DOMAIN}.log (tail 60) ---"
-    tail -n 60 "$RESULTS/gazebo_${DOMAIN}.log" || true
+    echo "[M6] services: $(ros2 service list 2>/dev/null | tr '\n' ' ')"
+    echo "[M6] --- gazebo_${DOMAIN}.log: error lines ---"
+    grep -nEi 'error|exception|traceback|fatal|failed|cannot|not found|unable' \
+      "$RESULTS/gazebo_${DOMAIN}.log" | head -40 || true
+    echo "[M6] --- gazebo_${DOMAIN}.log (head 60) ---"
+    head -n 60 "$RESULTS/gazebo_${DOMAIN}.log" || true
     kill "$LAUNCH_PID" 2>/dev/null || true
     exit 3
   fi
