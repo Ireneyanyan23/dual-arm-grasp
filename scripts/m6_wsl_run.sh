@@ -107,3 +107,4 @@ echo "[M6] DONE: $RESULTS/M6_REPORT.md"
 # Auto-replay triggered on M6 physics/launch/world changes
 # trigger M6 replay
 # trigger F/T model plugin fix
+# trigger entity_xml fix

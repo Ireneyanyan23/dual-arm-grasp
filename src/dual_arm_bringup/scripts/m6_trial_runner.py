@@ -205,7 +205,7 @@ class M6Runner:
                 try:
                     spawn = SpawnEntity.Request()
                     spawn.name = name
-                    spawn.sdf = episode_sdf(ep)
+                    spawn.entity_xml = episode_sdf(ep)
                     spawn.robot_namespace = '/m6'
                     spawn.initial_pose = Pose()
                     spawn.initial_pose.position.x = ep['true_pose_xyz'][0]
