@@ -37,8 +37,13 @@ import config; print(config.DOMAINS['$DOMAIN'].ft_force_stddev_n)")
     fi
     if ! kill -0 "$LAUNCH_PID" 2>/dev/null; then
       echo "[M6] Gazebo crashed: see $RESULTS/gazebo_${DOMAIN}.log"
-      echo "[M6] --- gazebo_${DOMAIN}.log (tail 80) ---"
-      tail -n 80 "$RESULTS/gazebo_${DOMAIN}.log" || true
+      echo "[M6] --- gazebo_${DOMAIN}.log: error lines ---"
+      grep -nEi 'error|exception|traceback|fatal|could not|failed|cannot|abort|not found' \
+        "$RESULTS/gazebo_${DOMAIN}.log" | head -40 || true
+      echo "[M6] --- gazebo_${DOMAIN}.log (head 40) ---"
+      head -n 40 "$RESULTS/gazebo_${DOMAIN}.log" || true
+      echo "[M6] --- gazebo_${DOMAIN}.log (tail 40) ---"
+      tail -n 40 "$RESULTS/gazebo_${DOMAIN}.log" || true
       echo "[M6] --- end log ---"
       exit 3
     fi
