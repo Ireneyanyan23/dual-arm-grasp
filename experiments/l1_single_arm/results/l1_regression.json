@@ -1,0 +1,31 @@
+{
+  "bad_cases": 203,
+  "reproducibility": 100.0,
+  "by_original_failure": {
+    "GRASP_MISS": {
+      "count": 12,
+      "exact": 12,
+      "v2_recovered": 0,
+      "reproducibility": 100.0
+    },
+    "GRASP_SLIP": {
+      "count": 121,
+      "exact": 121,
+      "v2_recovered": 24,
+      "reproducibility": 100.0
+    },
+    "PLACE_ERROR": {
+      "count": 60,
+      "exact": 60,
+      "v2_recovered": 59,
+      "reproducibility": 100.0
+    },
+    "PLAN_FAIL": {
+      "count": 10,
+      "exact": 10,
+      "v2_recovered": 0,
+      "reproducibility": 100.0
+    }
+  },
+  "note": "v2_recovered only counts V1 bad cases that V2 succeeds on with paired seeds"
+}
