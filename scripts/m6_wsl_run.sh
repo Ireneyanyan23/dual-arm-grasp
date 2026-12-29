@@ -10,6 +10,25 @@ RESULTS="$REPO/experiments/m6_gazebo/results"
 mkdir -p "$RESULTS"
 : > "$RESULTS/m6_trials.jsonl"
 
+m6_diagnose() {
+  local domain="$1"
+  local diag="$RESULTS/m6_diagnostics.log"
+  {
+    echo "=== M6 diagnostics for $domain ($(date -u +%FT%TZ)) ==="
+    echo "--- ros2 service list ---"
+    ros2 service list 2>/dev/null || true
+    echo "--- gazebo_${domain}.log: error lines ---"
+    grep -nEi 'error|exception|traceback|fatal|failed|cannot|not found|unable|warn' \
+      "$RESULTS/gazebo_${domain}.log" 2>/dev/null | head -50 || true
+    echo "--- gazebo_${domain}.log (head 80) ---"
+    head -n 80 "$RESULTS/gazebo_${domain}.log" 2>/dev/null || true
+    echo "--- gazebo_${domain}.log (tail 80) ---"
+    tail -n 80 "$RESULTS/gazebo_${domain}.log" 2>/dev/null || true
+    echo "--- runner_${domain}.log (tail 40) ---"
+    tail -n 40 "$RESULTS/runner_${domain}.log" 2>/dev/null || true
+  } > "$diag" 2>&1
+}
+
 set +u  # ROS 2 setup scripts are incompatible with nounset
 source /opt/ros/humble/setup.bash
 source "$WS/install/setup.bash"
@@ -48,6 +67,7 @@ import config; print(config.DOMAINS['$DOMAIN'].ft_force_stddev_n)")
       echo "[M6] --- gazebo_${DOMAIN}.log (tail 40) ---"
       tail -n 40 "$RESULTS/gazebo_${DOMAIN}.log" || true
       echo "[M6] --- end log ---"
+      m6_diagnose "$DOMAIN"
       exit 3
     fi
     sleep 1
@@ -60,6 +80,7 @@ import config; print(config.DOMAINS['$DOMAIN'].ft_force_stddev_n)")
       "$RESULTS/gazebo_${DOMAIN}.log" | head -40 || true
     echo "[M6] --- gazebo_${DOMAIN}.log (head 60) ---"
     head -n 60 "$RESULTS/gazebo_${DOMAIN}.log" || true
+    m6_diagnose "$DOMAIN"
     kill "$LAUNCH_PID" 2>/dev/null || true
     exit 3
   fi

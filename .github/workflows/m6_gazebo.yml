@@ -44,19 +44,22 @@ jobs:
           path: experiments/m6_gazebo/results/
           if-no-files-found: warn
 
-      - name: Commit real physics results back to master
-        if: success() && hashFiles('experiments/m6_gazebo/results/m6_trials.jsonl') != ''
+      - name: Commit physics results and diagnostics back to master
+        if: always()
         shell: bash
         run: |
-          if [ ! -s experiments/m6_gazebo/results/m6_trials.jsonl ]; then
-            echo '[M6] Empty trial log; refusing to commit placeholder results.'
-            exit 1
-          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add experiments/m6_gazebo/results/
+          git add experiments/m6_gazebo/results/m6_diagnostics.log
+          if [ -s experiments/m6_gazebo/results/m6_trials.jsonl ]; then
+            git add experiments/m6_gazebo/results/
+            msg="M6: Gazebo physics replay results ($M6_TRIALS trials/domain)"
+          else
+            echo '[M6] No real trial rows; committing diagnostics only.'
+            msg="M6: Gazebo diagnostics from failed replay"
+          fi
           if ! git diff --cached --quiet; then
-            git commit -m "M6: Gazebo physics replay results ($M6_TRIALS trials/domain)"
+            git commit -m "$msg"
             git push origin HEAD:master
           else
             echo '[M6] No new result files to commit.'
