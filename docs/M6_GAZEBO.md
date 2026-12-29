@@ -19,20 +19,41 @@
 
 ## 2. 一键执行（Windows PowerShell）
 
-前置条件：WSL2 已启用且安装 `Ubuntu-22.04`（若未安装：`wsl --install -d Ubuntu-22.04` 后重启）。
+前置条件：WSL2 已启用且安装 `Ubuntu-22.04`。若报 `Wsl/Service/WSL_DISTRO_NOT_FOUND`，说明尚未安装该发行版，先在**管理员 PowerShell** 中执行：
 
 ```powershell
-# 完整流程：安装 -> colcon 编译 -> 4 个域 x 20 次物理试验 -> 报告
-powershell -ExecutionPolicy Bypass -File D:\dual_arm_grasp\scripts\m6_run_windows.ps1 -Step all -Trials 20
+wsl --install -d Ubuntu-22.04
+# 重启电脑后，从开始菜单打开 Ubuntu 22.04，按提示创建 Linux 用户名和密码，
+# 再执行一次 sudo -v 验证 sudo 免交互可用性
+wsl -l -q   # 应能看到 Ubuntu-22.04
+```
+
+然后一键执行（注意用 `powershell.exe`，避免被当前会话中的同名函数/别名拦截 `-ExecutionPolicy` 参数）：
+
+```powershell
+# 完整流程：安装 ROS 2/Gazebo -> colcon 编译 -> 4 个域 x 20 次物理试验 -> 报告
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\dual_arm_grasp\scripts\m6_run_windows.ps1 -Step all -Trials 20
+```
+
+若已在 PowerShell 窗口内，也可直接设置进程级策略后调用脚本：
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+& D:\dual_arm_grasp\scripts\m6_run_windows.ps1 -Step all -Trials 20
 ```
 
 也可分步执行：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File D:\dual_arm_grasp\scripts\m6_run_windows.ps1 -Step setup
-powershell -ExecutionPolicy Bypass -File D:\dual_arm_grasp\scripts\m6_run_windows.ps1 -Step build
-powershell -ExecutionPolicy Bypass -File D:\dual_arm_grasp\scripts\m6_run_windows.ps1 -Step run -Trials 30
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\dual_arm_grasp\scripts\m6_run_windows.ps1 -Step setup
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\dual_arm_grasp\scripts\m6_run_windows.ps1 -Step build
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\dual_arm_grasp\scripts\m6_run_windows.ps1 -Step run -Trials 30
 ```
+
+**常见报错速查**
+- `Wsl/Service/WSL_DISTRO_NOT_FOUND`：未装 Ubuntu-22.04，执行上面的 `wsl --install -d Ubuntu-22.04` 并重启。
+- `Get-ExecutionPolicy : 无法绑定参数"Scope"`：外层 `powershell` 命中了同名函数/别名；改用 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File ...` 或进程内 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force`。
+- `sudo requires a password`：先在交互式 Ubuntu 窗口执行 `sudo -v` 缓存凭据，再重跑。
 
 脚本映射到 WSL：
 1. `scripts/m6_wsl_setup.sh`：添加 ROS 2 apt 源，安装 `ros-humble-desktop`、`moveit`、`gazebo-ros-pkgs`、`gazebo-ros2-control`、`ros2-control(s)`、`xacro`、`colcon`，并逐包校验。

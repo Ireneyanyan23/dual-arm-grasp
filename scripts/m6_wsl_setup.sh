@@ -8,6 +8,12 @@ if [ ! -f /etc/os-release ] || ! grep -q 'Ubuntu 22.04' /etc/os-release; then
 fi
 
 export DEBIAN_FRONTEND=noninteractive
+if ! sudo -n true 2>/dev/null; then
+  echo "[M6] ERROR: sudo requires a password in a non-interactive shell." >&2
+  echo "[M6] Open an interactive Ubuntu-22.04 terminal first and run: sudo -v" >&2
+  echo "[M6] Then re-run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\\dual_arm_grasp\\scripts\\m6_run_windows.ps1 -Step all -Trials 20" >&2
+  exit 1
+fi
 sudo apt-get update
 sudo apt-get install -y --no-install-recommends curl gnupg lsb-release ca-certificates
 
