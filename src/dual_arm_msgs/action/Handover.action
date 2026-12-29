@@ -1,0 +1,12 @@
+string object_id
+string target_slot
+uint8 mode              # 1=pick&place, 2=handover, 3=parallel
+float64 max_cycle_time_s
+---
+bool success
+string message
+float64 cycle_time_s
+float32 pose_error_m
+---
+string phase            # PERCEIVE | ALLOCATE | PLAN | PICK | HANDOVER | PLACE | RECOVER
+float32 progress

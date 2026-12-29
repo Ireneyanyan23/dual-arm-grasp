@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>dual_arm_core</name>
+  <version>0.1.0</version>
+  <description>Pure-stdlib core algorithms for dual-arm grasping</description>
+  <maintainer email="dev@example.com">developer</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

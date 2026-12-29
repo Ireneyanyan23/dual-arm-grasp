@@ -1,0 +1,11 @@
+GraspCandidateArray candidates
+float32 left_travel_cost
+float32 right_travel_cost
+bool require_both_arms
+---
+bool success
+string left_grasp_id
+string right_grasp_id
+float32 left_score
+float32 right_score
+string status

@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双臂抓取控制系统 — 校招项目设计方案</title><style>
+:root{--bg:#ffffff;--fg:#1f2937;--muted:#6b7280;--border:#e5e7eb;--soft:#f8fafc;--blue:#1d4ed8;--blue-soft:#eff6ff;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.layout{display:flex;max-width:1440px;margin:0 auto}
+nav{width:250px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--border);background:var(--soft)}
+nav .title{font-weight:600;font-size:15px;margin-bottom:18px;color:var(--blue)}
+nav a{display:block;color:var(--muted);text-decoration:none;font-size:13px;padding:4px 8px;border-radius:6px;line-height:1.4}
+nav a:hover{background:var(--blue-soft);color:var(--blue)}
+nav a.lvl3{padding-left:20px;font-size:12px}
+main{flex:1;min-width:0;padding:36px 56px 80px}
+h1,h2,h3,h4{font-weight:600;line-height:1.35;margin:1.6em 0 .6em}
+h1{font-size:28px;margin-top:0;padding-bottom:14px;border-bottom:2px solid var(--blue)}
+h2{font-size:20px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3{font-size:16px}
+p{margin:.7em 0}
+ul,ol{margin:.6em 0 .6em 1.4em;padding:0}
+li{margin:.25em 0}
+code{background:var(--soft);border:1px solid var(--border);padding:1px 5px;border-radius:4px;font:13px/1.5 "SFMono-Regular",Consolas,monospace}
+pre{background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:8px;overflow-x:auto;font:13px/1.6 "SFMono-Regular",Consolas,monospace}
+pre code{background:none;border:none;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+tr:nth-child(even) td{background:#fcfdff}
+blockquote{margin:1em 0;padding:10px 16px;border-left:3px solid var(--warn);background:var(--warn-bg);color:#78350f;border-radius:0 6px 6px 0}
+blockquote p{margin:.3em 0}
+hr{border:none;border-top:1px solid var(--border);margin:2em 0}
+a{color:var(--blue)}
+@media(max-width:960px){nav{display:none}main{padding:24px 20px}}
+@media print{nav{display:none}main{padding:0}}
+</style></head><body><div class="layout"><nav><div class="title">目录 · DESIGN</div><a class="lvl2" href="#0-一页纸速览-先看结论">0. 一页纸速览（先看结论）</a><a class="lvl2" href="#1-需求定义与验收指标">1. 需求定义与验收指标</a><a class="lvl3" href="#1-1-场景设定-task-scenario">1.1 场景设定（Task Scenario）</a><a class="lvl3" href="#1-2-功能需求-fr">1.2 功能需求（FR）</a><a class="lvl3" href="#1-3-量化验收指标-nfr-kpi">1.3 量化验收指标（NFR / KPI）</a><a class="lvl3" href="#1-4-明确假设-assumptions">1.4 明确假设（Assumptions）</a><a class="lvl2" href="#2-系统分层架构与数据流">2. 系统分层架构与数据流</a><a class="lvl3" href="#2-1-六层架构">2.1 六层架构</a><a class="lvl3" href="#2-2-核心话题-服务-动作接口表">2.2 核心话题 / 服务 / 动作接口表</a><a class="lvl3" href="#2-3-一次完整抓取任务的时序-l3-双臂交接">2.3 一次完整抓取任务的时序（L3 双臂交接）</a><a class="lvl2" href="#3-硬件选型-候选对比-推荐">3. 硬件选型（候选对比 + 推荐）</a><a class="lvl3" href="#3-1-机械臂-两臂同型号-简化-urdf-与标定">3.1 机械臂（两臂同型号，简化 URDF 与标定）</a><a class="lvl3" href="#3-2-深度相机">3.2 深度相机</a><a class="lvl3" href="#3-3-夹爪与力感知">3.3 夹爪与力感知</a><a class="lvl3" href="#3-4-计算与通信">3.4 计算与通信</a><a class="lvl2" href="#4-感知系统设计">4. 感知系统设计</a><a class="lvl3" href="#4-1-坐标系与标定-最容易被低估-也最容易翻车的环节">4.1 坐标系与标定（最容易被低估、也最容易翻车的环节）</a><a class="lvl3" href="#4-2-检测与-6d-位姿估计-三条路线对比">4.2 检测与 6D 位姿估计：三条路线对比</a><a class="lvl3" href="#4-3-点云处理与抓取位姿评分">4.3 点云处理与抓取位姿评分</a><a class="lvl3" href="#4-4-抓取闭环与失败判定">4.4 抓取闭环与失败判定</a><a class="lvl2" href="#5-运动规划与双臂协同">5. 运动规划与双臂协同</a><a class="lvl3" href="#5-1-moveit-2-双臂配置要点">5.1 MoveIt 2 双臂配置要点</a><a class="lvl3" href="#5-2-双臂任务分配-核心算法">5.2 双臂任务分配（核心算法）</a><a class="lvl3" href="#5-3-三种双臂协同模式">5.3 三种双臂协同模式</a><a class="lvl3" href="#5-4-规划失败恢复策略-体现工程成熟度">5.4 规划失败恢复策略（体现工程成熟度）</a><a class="lvl2" href="#6-控制层与安全架构">6. 控制层与安全架构</a><a class="lvl3" href="#6-1-ros2_control-结构与频率分级">6.1 ros2_control 结构与频率分级</a><a class="lvl3" href="#6-2-控制律">6.2 控制律</a><a class="lvl3" href="#6-3-安全设计-真机部署类回答的硬要求">6.3 安全设计（真机部署类回答的硬要求）</a><a class="lvl2" href="#7-仿真先行与-没有实体-的完整实现路径">7. 仿真先行与「没有实体」的完整实现路径</a><a class="lvl3" href="#7-1-直接回答-没实体能做到什么程度">7.1 直接回答：没实体能做到什么程度？</a><a class="lvl3" href="#7-2-仿真平台选型-2-3-候选-推荐">7.2 仿真平台选型（2–3 候选 + 推荐）</a><a class="lvl3" href="#7-3-无实体项目的-四层可信证据">7.3 无实体项目的「四层可信证据」</a><a class="lvl3" href="#7-4-windows-环境怎么跑起来">7.4 Windows 环境怎么跑起来</a><a class="lvl3" href="#7-5-仿真验证矩阵-写进测试计划">7.5 仿真验证矩阵（写进测试计划）</a><a class="lvl3" href="#7-6-sim2real-gap-与对策">7.6 sim2real Gap 与对策</a><a class="lvl2" href="#8-真机部署方案-可执行-sop-安全门禁">8. 真机部署方案（可执行 SOP + 安全门禁）</a><a class="lvl3" href="#8-1-部署前检查清单">8.1 部署前检查清单</a><a class="lvl3" href="#8-2-分阶段渐进上线-每阶段有放行-gate">8.2 分阶段渐进上线（每阶段有放行 Gate）</a><a class="lvl3" href="#8-3-常见真机故障排查">8.3 常见真机故障排查</a><a class="lvl3" href="#8-4-部署记录模板-交付物">8.4 部署记录模板（交付物）</a><a class="lvl2" href="#9-企业级项目上下游是怎么做的">9. 企业级项目上下游是怎么做的</a><a class="lvl3" href="#9-1-全链路八阶段">9.1 全链路八阶段</a><a class="lvl3" href="#9-2-角色分工-谁对接谁">9.2 角色分工（谁对接谁）</a><a class="lvl3" href="#9-3-企业工具链与工程规范">9.3 企业工具链与工程规范</a><a class="lvl3" href="#9-4-学生项目-vs-企业级项目-真实差距与-企业级包装-六个动作">9.4 学生项目 vs 企业级项目：真实差距与&quot;企业级包装&quot;六个动作</a><a class="lvl2" href="#10-12-周执行计划与简历-答辩表达">10. 12 周执行计划与简历 / 答辩表达</a><a class="lvl3" href="#10-1-里程碑计划">10.1 里程碑计划</a><a class="lvl3" href="#10-2-简历写法示例-star-量化-可直接改写">10.2 简历写法示例（STAR + 量化，可直接改写）</a><a class="lvl3" href="#10-3-面试高频问题准备">10.3 面试高频问题准备</a><a class="lvl2" href="#11-风险清单与附录">11. 风险清单与附录</a><a class="lvl3" href="#11-1-风险与应对">11.1 风险与应对</a><a class="lvl3" href="#11-2-开源资源与参考">11.2 开源资源与参考</a><a class="lvl3" href="#11-3-配套代码仓库结构">11.3 配套代码仓库结构</a></nav><main><h1 id="双臂视觉抓取控制系统-校招工程项目设计方案">双臂视觉抓取控制系统 —— 校招工程项目设计方案</h1>
+<blockquote>版本 v1.0 | 目标平台：Ubuntu 22.04 + ROS 2 Humble + MoveIt 2 + Gazebo / Isaac Sim | 适用对象：校招（算法 / 控制 / 系统集成 / 具身智能岗位）</blockquote>
+<hr>
+<h2 id="0-一页纸速览-先看结论">0. 一页纸速览（先看结论）</h2>
+<p><strong>这个题目完全可以没有实体机器人就做成一份有说服力的企业级校招项目。</strong> 企业里也不是上来就摸真机，真实研发链条是「需求定义 → 系统设计 → 仿真验证 → 半实物/台架测试 → 真机小批量试运行 → 产线交付」，其中前 4 步占整个项目工作量的 60% 以上。校招项目最需要证明的不是&quot;我摸过一台贵机器人&quot;，而是：<strong>你能不能把感知、规划、控制、安全、测试串成一个可复现、可量化、可迁移到真机的工程闭环</strong>。</p>
+<p>本方案给出的落地路线：</p>
+<table><thead><tr><th>维度</th><th>选择</th><th>说明</th></tr></thead><tbody><tr><td>任务场景</td><td>固定式双臂工作站：视觉引导抓取 + 双臂交接 / 并行分拣</td><td>比移动抓取更容易做出高成功率和清晰指标</td></tr><tr><td>软件栈</td><td>ROS 2 Humble + MoveIt 2 + ros2_control + BehaviorTree.CPP</td><td>与工业界主流一致，简历关键词友好</td></tr><tr><td>仿真主路线</td><td>Gazebo（功能验证、笔记本可跑）+ Isaac Sim（渲染/域随机化，可选加分）</td><td>同一套业务节点零改动切到真机</td></tr><tr><td>感知</td><td>FoundationPose / AnyGrasp（主）+ 几何基线（对照消融）</td><td>既有现代深度模型，又能讲清底层几何原理</td></tr><tr><td>真机接口</td><td>预留 EtherCAT / 厂商 SDK 的 <code>ros2_control</code> hardware 插件</td><td>写出可执行部署 SOP 与安全边界</td></tr><tr><td>交付证据</td><td>GitHub 仓库 + 演示视频 + ros2 bag + 量化评测表 + 部署文档</td><td>面试官能&quot;看见&quot;的工程闭环</td></tr></tbody></table>
+<p><strong>三个核心问题的直接回答</strong>（后文第 7、9 节展开）：</p>
+<ol><li><strong>没有实体能做出来吗？</strong> 能，而且这是标准做法；用官方 URDF/USD + 真实尺寸工作台 + 真实传感器噪声模型 + 同一套 ROS 2 业务代码，可以完成 90% 的软件链路。</li><li><strong>用什么软件模拟？</strong> <code>Gazebo</code>（免费、ROS 2 原生，首选）、<code>Isaac Sim</code>（物理/渲染最真，做域随机化和合成数据）、<code>PyBullet</code>/<code>MuJoCo</code>（轻量算法原型与强化学习）。Windows 上用 <strong>WSL2 Ubuntu 22.04</strong> 或 Docker 跑 ROS 2。</li><li><strong>企业级上下游怎么做？</strong> 见第 9 节：产品/工艺需求 → 机械电气设计 → 算法与仿真 → 系统集成 FAT → 现场 SAT → 运维数据闭环，每个阶段有明确输入、输出、门禁与责任角色。</li></ol>
+<hr>
+<h2 id="1-需求定义与验收指标">1. 需求定义与验收指标</h2>
+<h3 id="1-1-场景设定-task-scenario">1.1 场景设定（Task Scenario）</h3>
+<p><strong>工作台双臂协同抓取与交接工作站</strong>：两台 6/7 DoF 协作机械臂相对（或并排）安装在工作台上，中间为料盘/传送带工位和放料工位，上方一台 eye-to-hand RGB-D 相机覆盖全局，每臂腕部可加一台 eye-in-hand 相机用于近距离复核。任务包含三个递进难度等级：</p>
+<ul><li><strong>L1 单臂视觉抓取（Pick）</strong>：识别料盘中随机摆放的目标物（如 YCB 物体、标准零件），估计 6D 位姿，生成抓取位姿，完成 pick-and-place。</li><li><strong>L2 双臂任务分配 + 并行抓取（Parallel Pick）</strong>：多个目标同时出现，系统自动决定&quot;哪只臂抓哪个&quot;，两臂并行执行且互不干涉。</li><li><strong>L3 双臂交接（Bimanual Handover）</strong>：左臂抓取超出自身工作空间或需要换手的目标，移动到共享交接位姿，右臂接管后放置到目标工位；进阶为双臂协同抬举大件（Leader-Follower）。</li></ul>
+<blockquote>这个项目结构的好处：<strong>L1 保证下限（一定跑得通），L2 体现系统能力，L3 是面试亮点</strong>。不要一上来就做全自主人形双臂，校招 8–12 周内收不住。</blockquote>
+<h3 id="1-2-功能需求-fr">1.2 功能需求（FR）</h3>
+<table><thead><tr><th>编号</th><th>需求</th><th>说明</th></tr></thead><tbody><tr><td>FR-01</td><td>相机标定与手眼标定</td><td>输出相机内参、相机到基座的外参，发布到 <code>/tf_static</code></td></tr><tr><td>FR-02</td><td>目标检测与 6D 位姿估计</td><td>输出目标类别、6DoF 位姿及置信度</td></tr><tr><td>FR-03</td><td>抓取位姿生成与评分</td><td>结合夹爪几何、IK 可达性、碰撞裕度给出 Top-K 抓取候选</td></tr><tr><td>FR-04</td><td>双臂任务分配</td><td>代价矩阵 + 最优匹配，决定主/从臂与执行顺序</td></tr><tr><td>FR-05</td><td>双臂运动规划与避碰</td><td>两臂作为同一规划场景，禁止臂-臂、臂-工件、臂-夹具碰撞</td></tr><tr><td>FR-06</td><td>轨迹跟踪与柔顺接触</td><td>接近段位置控制，接触/夹持段阻抗或力位混合控制</td></tr><tr><td>FR-07</td><td>状态机编排与异常恢复</td><td>BT/状态机管理任务流程，支持失败重试与安全回退</td></tr><tr><td>FR-08</td><td>安全监控与可观测性</td><td>急停、软限位、看门狗、力/速上限、日志与 rosbag 记录</td></tr></tbody></table>
+<h3 id="1-3-量化验收指标-nfr-kpi">1.3 量化验收指标（NFR / KPI）</h3>
+<table><thead><tr><th>指标</th><th>仿真标称环境</th><th>域随机化压力测试</th><th>真机目标（如有条件）</th></tr></thead><tbody><tr><td>6D 位姿误差（ADD / ADD-S）</td><td>≤ 3 mm / ≤ 3°</td><td>≤ 8 mm / ≤ 8°</td><td>≤ 5 mm / ≤ 5°</td></tr><tr><td>单臂抓取成功率</td><td>≥ 95%（≥50 次试验）</td><td>≥ 85%</td><td>≥ 90%</td></tr><tr><td>双臂交接成功率</td><td>≥ 90%（≥30 次试验）</td><td>≥ 75%</td><td>≥ 85%</td></tr><tr><td>单次任务节拍</td><td>≤ 12 s</td><td>≤ 18 s</td><td>≤ 20 s</td></tr><tr><td>运动规划成功率 / 平均规划时间</td><td>≥ 98% / ≤ 0.5 s</td><td>≥ 92% / ≤ 1.2 s</td><td>≥ 95% / ≤ 1.0 s</td></tr><tr><td>碰撞/超限次数</td><td>0</td><td>0</td><td>0（硬约束）</td></tr><tr><td>轨迹控制周期 / 伺服周期</td><td>100 Hz / 1 kHz（仿真步长 ≤1 ms）</td><td>同左</td><td>100 Hz / 1 kHz（EtherCAT）</td></tr><tr><td>感知频率</td><td>10 Hz</td><td>10 Hz</td><td>5–10 Hz</td></tr></tbody></table>
+<blockquote><strong>面试提示</strong>：指标一定要写&quot;测试次数 + 测试条件 + 统计口径&quot;，例如&quot;在 50 次随机位姿、3 类目标、含遮挡条件下成功率 94%，平均节拍 10.8 s&quot;。没有口径的成功率等于没说。</blockquote>
+<h3 id="1-4-明确假设-assumptions">1.4 明确假设（Assumptions）</h3>
+<ul><li>固定式双臂工作站，<strong>不含移动底盘</strong>（如需移动，加 Nav2 + 2D/3D SLAM 即为扩展项）。</li><li>操作系统 Ubuntu 22.04，ROS 2 Humble（长期支持到 2027，教程与包生态最稳）。</li><li>机械臂选 6 DoF 或 7 DoF 协作臂，单臂负载 ≥ 3 kg，工作半径 ≥ 800 mm。</li><li>目标物为刚性、可稳定夹取的常见工业件/日用件；不处理液体、易碎变形物。</li><li>当前无实体机器人 → 以仿真闭环为主交付，真机方案作为可执行迁移文档（第 8 节）。</li></ul>
+<hr>
+<h2 id="2-系统分层架构与数据流">2. 系统分层架构与数据流</h2>
+<h3 id="2-1-六层架构">2.1 六层架构</h3>
+<p>遵循「模块解耦、确定性优先、可观测、可回退安全、仿真先行」五条原则：</p>
+<table><thead><tr><th>层</th><th>主要模块</th><th>周期 / 实时性</th><th>通信方式</th></tr></thead><tbody><tr><td>L6 应用编排层</td><td>任务状态机 / BehaviorTree、异常处理、录制回放</td><td>秒级，非实时</td><td>Action / Service</td></tr><tr><td>L5 决策协调层</td><td>双臂任务分配、主/从臂仲裁、交接协调器</td><td>1–5 Hz</td><td>Service / Action</td></tr><tr><td>L4 运动规划层</td><td>MoveIt 2 双臂规划、IK、抓取规划、轨迹时间参数化</td><td>1–5 Hz</td><td>MoveGroup Action</td></tr><tr><td>L3 感知层</td><td>RGB-D 采集、目标检测、6D 位姿、抓取评分、手眼 TF</td><td>5–10 Hz</td><td>Topic（best_effort）+ TF</td></tr><tr><td>L2 控制层</td><td><code>ros2_control</code> 轨迹控制器、阻抗/导纳控制、夹爪力控</td><td>100 Hz–1 kHz</td><td>实时总线 / 仿真接口</td></tr><tr><td>L1 硬件/仿真抽象层</td><td>伺服驱动、夹爪、相机、急停回路；或 Gazebo/Isaac Sim</td><td>1 kHz（硬实时）</td><td>EtherCAT / CAN / 厂商 SDK</td></tr></tbody></table>
+<p><strong>关键架构决策（面试必问点）：</strong></p>
+<ol><li><strong>仿真与真机共用业务节点</strong>：把&quot;硬件差异&quot;全部收敛在 <code>ros2_control</code> 的 <code>hardware_interface</code> 层（仿真用 <code>gz_ros2_control</code> / <code>ros2_control</code> Gazebo 插件，真机换 EtherCAT 插件），L3–L6 的感知/规划/编排节点<strong>一行不改</strong>。</li><li><strong>双臂统一规划场景</strong>：不要跑两个独立的 <code>move_group</code> 实例——那样彼此不知道对方的存在，必然撞臂。正确做法是把左右臂合并为<strong>一个 URDF、一个 <code>move_group</code></strong>，配置多 Group（<code>left_arm</code>, <code>right_arm</code>, <code>dual_arms</code>）与碰撞矩阵（允许对/禁止对）。</li><li><strong>命名空间隔离 + 全局协调</strong>：<code>/left/<em></code>、<code>/right/</em></code> 各自独立控制器与状态；<code>/coordinator/*</code> 负责冲突消解与交接同步。</li><li><strong>安全链路旁路</strong>：急停不经过 ROS 2（DDS 不是硬实时，不能作为唯一安全手段），硬件急停回路直切伺服使能；软件侧只做冗余监控与软急停。</li></ol>
+<h3 id="2-2-核心话题-服务-动作接口表">2.2 核心话题 / 服务 / 动作接口表</h3>
+<table><thead><tr><th>名称</th><th>类型</th><th>发布方 → 订阅方</th><th>频率</th><th>QoS</th></tr></thead><tbody><tr><td><code>/camera/<em>/image_raw</code>, <code>/camera/</em>/depth</code></td><td><code>sensor_msgs/Image</code></td><td>相机驱动 → 感知</td><td>30 Hz</td><td>best_effort, depth 1</td></tr><tr><td><code>/camera/*/points</code></td><td><code>sensor_msgs/PointCloud2</code></td><td>相机驱动 → 感知</td><td>10 Hz</td><td>best_effort</td></tr><tr><td><code>/tf</code>, <code>/tf_static</code></td><td><code>tf2_msgs/TFMessage</code></td><td>标定/状态发布 → 全局</td><td>100 Hz / 一次性</td><td>reliable / transient_local</td></tr><tr><td><code>/perception/detections_3d</code></td><td><code>vision_msgs/Detection3DArray</code></td><td>感知 → 协调器</td><td>10 Hz</td><td>best_effort</td></tr><tr><td><code>/perception/grasp_candidates</code></td><td><code>dual_arm_msgs/GraspCandidateArray</code></td><td>抓取生成器 → 协调器</td><td>5 Hz</td><td>best_effort</td></tr><tr><td><code>/coordinator/allocate</code></td><td><code>dual_arm_msgs/Allocate</code> (Service)</td><td>协调器 ← 编排层</td><td>按需</td><td>reliable</td></tr><tr><td><code>/{left,right}/joint_trajectory_controller/follow_joint_trajectory</code></td><td><code>control_msgs/action/FollowJointTrajectory</code></td><td>MoveIt 2 →控制器</td><td>100 Hz</td><td>reliable</td></tr><tr><td><code>/{left,right}/gripper/command</code></td><td><code>dual_arm_msgs/GripperCommand</code></td><td>编排层 → 夹爪控制</td><td>20 Hz</td><td>reliable</td></tr><tr><td><code>/{left,right}/wrench</code></td><td><code>geometry_msgs/WrenchStamped</code></td><td>力矩传感器 → 力控/监控</td><td>100–500 Hz</td><td>best_effort</td></tr><tr><td><code>/safety/estop</code></td><td><code>std_msgs/Bool</code></td><td>安全监控 → 全系统</td><td>20 Hz</td><td>reliable, transient_local</td></tr><tr><td><code>/telemetry/task_state</code></td><td><code>dual_arm_msgs/TaskState</code></td><td>编排层 → 监控面板/录包</td><td>10 Hz</td><td>reliable</td></tr><tr><td><code>/dual_arm/handover</code></td><td><code>dual_arm_msgs/Handover</code> (Action)</td><td>编排层 → 交接协调器</td><td>按需</td><td>reliable</td></tr></tbody></table>
+<h3 id="2-3-一次完整抓取任务的时序-l3-双臂交接">2.3 一次完整抓取任务的时序（L3 双臂交接）</h3>
+<ol><li><code>task_manager</code> 收到 <code>GRASP(object_id, target_slot)</code>，进入 <code>PERCEIVE</code>；</li><li>相机触发采集 → 检测与 6D 位姿估计 → 结合手眼 TF 变换到 <code>base_link</code>；</li><li>抓取候选生成器产出 Top-K 6DoF grasp，计算每臂 IK 可达性与碰撞裕度；</li><li><code>task_allocator</code> 构建 2×K 代价矩阵，选出 (arm, grasp) 最优组合；</li><li><code>move_group</code> 规划 <code>HOME → PRE_GRASP → GRASP</code> 轨迹，执行到 pre-grasp 后降速接近；</li><li>夹爪闭合 + 力/滑移检测确认 → 抬升到 <code>HANDOVER_POSE</code>（共享交接位姿，两臂均可稳定到达且互不遮挡）；</li><li>静止确认后右臂规划到交接抓取位姿并闭合，左右臂完成力/位置双重确认；</li><li>左臂张开退出 → 右臂规划到目标放料位 → 放料确认 → 双臂回 <code>HOME</code>，记录本次指标与 rosbag。</li></ol>
+<hr>
+<h2 id="3-硬件选型-候选对比-推荐">3. 硬件选型（候选对比 + 推荐）</h2>
+<h3 id="3-1-机械臂-两臂同型号-简化-urdf-与标定">3.1 机械臂（两臂同型号，简化 URDF 与标定）</h3>
+<table><thead><tr><th>候选</th><th>优点</th><th>缺点 / 风险</th><th>适用场景</th></tr></thead><tbody><tr><td><strong>UR5e ×2</strong>（Universal Robots）</td><td>工业级稳定性、官方 ROS 2 驱动与 URDF 完整、易做力控与示教</td><td>单台约 20–30 万元，预算高</td><td>企业产线、有实验室经费</td></tr><tr><td><strong>Franka Emika Panda ×2</strong></td><td>7 DoF、关节力矩反馈好、阻抗控制研究标杆、社区资料极多</td><td>价格高、关节限位与碰撞保护较敏感</td><td>具身智能/力控算法研究</td></tr><tr><td><strong>AgileX PiPER / myCobot 320 ×2</strong></td><td>单价数千至数万元、ROS 2 支持、学生可负担</td><td>重复定位精度与刚性弱于工业臂，长期漂移需重新标定</td><td>校招/学生项目真机验证</td></tr></tbody></table>
+<p><strong>推荐</strong>：仿真阶段统一使用 <strong>UR5e 或 Panda 的官方 URDF/USD</strong>（模型准确、碰撞体完善、社区示例多，答辩可信度高）；若学校有实验室设备，优先借用同型号做 2 周真机微调；自购预算有限则选 PiPER ×2。</p>
+<h3 id="3-2-深度相机">3.2 深度相机</h3>
+<table><thead><tr><th>候选</th><th>优点</th><th>缺点</th><th>适用场景</th></tr></thead><tbody><tr><td><strong>Intel RealSense D435i / D405</strong></td><td>便宜、ROS 2 驱动成熟、主动立体、D405 近距精度高</td><td>反光/透明/强光下深度质量下降</td><td>首选，桌面近距离抓取</td></tr><tr><td><strong>Azure Kinect DK</strong></td><td>ToF 深度稳定、视场大</td><td>已停产，驱动维护受限</td><td>已有存量设备</td></tr><tr><td><strong>Zivid 2</strong></td><td>工业级 3D 精度、抗反光强</td><td>价格高（数万元级）</td><td>工业精密上下料</td></tr></tbody></table>
+<p><strong>推荐</strong>：<code>D435i ×1</code> eye-to-hand 顶视做全局定位 + <code>D405 ×1~2</code> eye-in-hand 腕部做近距复核（预算有限时先做单台顶视 eye-to-hand）。</p>
+<h3 id="3-3-夹爪与力感知">3.3 夹爪与力感知</h3>
+<ul><li>夹爪：<strong>Robotiq 2F-85</strong>（行程 85 mm、力可调、UR/Panda 集成成熟）或国产同级平行电动夹爪（如 DH-3 / 大寰 AG-95）。</li><li>力感知：预算足选腕部六维力传感器（ATI Nano17 / 国产同规格）；预算有限用关节电流/力矩估计 + 夹爪位置-力曲线做滑移判断。</li></ul>
+<h3 id="3-4-计算与通信">3.4 计算与通信</h3>
+<table><thead><tr><th>模块</th><th>推荐</th><th>备选</th></tr></thead><tbody><tr><td>开发主机</td><td>x86_64 + Ubuntu 22.04 + RTX 3060 12G+（跑 6D 位姿模型/Isaac Sim）</td><td>无 GPU 可先跑几何 baseline + Gazebo</td></tr><tr><td>边缘部署</td><td>NVIDIA Jetson Orin NX 16G（TensorRT 加速感知）</td><td>工控机 i7 + 独立显卡</td></tr><tr><td>通信</td><td>EtherCAT（SOEM/IgH 主站）或厂商原生 TCP → ROS 2 DDS</td><td>CANopen（低成本臂）</td></tr><tr><td>安全</td><td>独立硬件急停回路 + 安全继电器 + 安全光幕/区域扫描（协作场景）</td><td>软件急停仅作冗余</td></tr></tbody></table>
+<hr>
+<h2 id="4-感知系统设计">4. 感知系统设计</h2>
+<h3 id="4-1-坐标系与标定-最容易被低估-也最容易翻车的环节">4.1 坐标系与标定（最容易被低估、也最容易翻车的环节）</h3>
+<p>坐标系遵循 <strong>REP-105 / REP-120</strong>：<code>map → odom → base_link → left_base / right_base → ... → left_tool0 / right_tool0 → gripper_frame</code>；相机帧为 <code>camera_color_optical_frame</code>。</p>
+<p>必须完成的标定与精度验收：</p>
+<table><thead><tr><th>标定项</th><th>方法 / 工具</th><th>验收标准</th></tr></thead><tbody><tr><td>相机内参</td><td>RealSense 出厂标定 + <code>camera_calibration</code> 重标</td><td>重投影误差 &lt; 0.3 px</td></tr><tr><td>Eye-to-hand 外参</td><td>棋盘格/AprilTag + <code>easy_handeye2</code>（Tsai-Lenz / Park）</td><td>重投影残差 &lt; 2 mm，旋转 &lt; 0.5°</td></tr><tr><td>Eye-in-hand 外参</td><td>同上手眼标定，机械臂摆 15–20 个位姿</td><td>同上</td></tr><tr><td>夹爪 TCP</td><td>尖点触碰法 / 标定针，测量 <code>tool0 → tcp</code></td><td>&lt; 1 mm</td></tr><tr><td>零位与重力补偿</td><td>厂商工具 + 空载电流检查</td><td>零位可复现</td></tr></tbody></table>
+<p><strong>验证方法（一定要做，写进报告）</strong>：把已知尺寸的标定块放在工作区 10 个随机位置，比较 6D 位姿估计结果与真值（仿真中真值直接由 TF 给出），统计 ADD / ADD-S 误差；若抓取系统性偏移，90% 是手眼外参或 TF 树接错了。</p>
+<h3 id="4-2-检测与-6d-位姿估计-三条路线对比">4.2 检测与 6D 位姿估计：三条路线对比</h3>
+<table><thead><tr><th>路线</th><th>代表方法</th><th>输入</th><th>优点</th><th>局限</th><th>适用</th></tr></thead><tbody><tr><td>A. 模型位姿</td><td><strong>FoundationPose</strong> / MegaPose / DOPE</td><td>RGB-D + 物体 CAD/USD 模型</td><td>6D 精度高、支持新物体只需 3D 模型</td><td>需 GPU，模型准备成本</td><td>工业件/已知 SKU（企业主流）</td></tr><tr><td>B. 无模型抓取</td><td><strong>AnyGrasp</strong> / GraspNet</td><td>RGB-D</td><td>直接输出 6DoF grasp + 置信度，泛化未知物体</td><td>抓取位姿受训练分布影响，需复现环境</td><td>通用分拣、未知物体</td></tr><tr><td>C. 几何基线</td><td>OpenCV 轮廓/特征 + PCL 平面分割 + 几何拟合</td><td>RGB-D / 点云</td><td>完全可解释、CPU 可跑、无外部模型依赖</td><td>仅限规则形状、需手写每类物体逻辑</td><td>教学 baseline、消融对照</td></tr></tbody></table>
+<p><strong>推荐组合</strong>：主线用 <strong>A（有 CAD 的目标）+ B（未知目标兜底）</strong>，同时实现 <strong>C 作为 baseline</strong> 做消融实验。校招答辩时&quot;我实现了几何 baseline 并对比了 FoundationPose 在遮挡下的误差下降 X%&quot;远比&quot;我调了个开源模型&quot;有分量。</p>
+<h3 id="4-3-点云处理与抓取位姿评分">4.3 点云处理与抓取位姿评分</h3>
+<p>处理链路：<code>ROI 裁剪 → 统计离群点滤波 → 平面分割(桌面/料盘) → 法线估计 →  Euclidean 聚类 → 与检测框关联</code>。</p>
+<p>抓取候选评分函数（工程上可用的启发式，可写进代码并调参）：</p>
+<pre><code class="lang-">score(g) = w1 * P_model(g)          # 模型/网络给出的抓取置信度
+         + w2 * Reach(g, arm)       # IK 可行性与关节裕度（远离奇异/限位）
+         + w3 * Clearance(g)        # 夹爪手指与周围点云的最小距离（碰撞裕度）
+         + w4 * Approach(g)         # 接近方向与桌面法线/物体主轴的一致性
+         - w5 * CrossCost(g, arm)   # 与另一只臂规划轨迹的最小距离惩罚</code></pre>
+<p>候选生成：以物体 6D 位姿 + 预定义夹爪姿态模板（绕物体主轴离散 8–16 个偏航角 × 2 种接近方向）展开，再经上述评分取 Top-K（K=3~5）。双视角（顶视 + 腕部）结果用重投影误差加权融合，腕部视角在接近阶段做视觉伺服修正（Visual Servoing），把末端定位误差压到 3 mm 内。</p>
+<h3 id="4-4-抓取闭环与失败判定">4.4 抓取闭环与失败判定</h3>
+<ul><li>闭合后 200 ms 内检测：夹爪实际开口 vs 期望开口（是否夹到东西）、腕部力/电流突变、抬升 20 mm 后目标是否跟随（位姿一致性）；</li><li>判定失败 → 回到 <code>PERCEIVE</code> 重检，最多重试 3 次，仍失败则切换到另一只臂或另一个 grasp 候选，并写入坏例数据集（为后续模型迭代积累数据——这正是企业级数据闭环的雏形）。</li></ul>
+<hr>
+<h2 id="5-运动规划与双臂协同">5. 运动规划与双臂协同</h2>
+<h3 id="5-1-moveit-2-双臂配置要点">5.1 MoveIt 2 双臂配置要点</h3>
+<ol><li><strong>合并 URDF</strong>：<code>dual_arm.urdf.xacro</code> 包含 <code>left_base</code> 与 <code>right_base</code> 两个顶层 link，均挂在 <code>world</code> 下；每个关节配置 <code>limit</code>（位置/速度/加速度/力矩）与 <code>safety_controller</code> 软限位。</li><li><strong>SRDF 配置</strong>：</li><li>Groups：<code>left_arm</code>、<code>right_arm</code>、<code>left_gripper</code>、<code>right_gripper</code>、<code>dual_arms</code>；</li><li>允许碰撞对（Allowed Collision Matrix）：同一链相邻 link、夹爪手指与自身基座设为允许；<strong>左右臂之间、臂与工作台/料盘之间严禁允许碰撞</strong>；</li><li>Named States：<code>home</code>、<code>handover</code>、<code>stow</code>。</li><li><strong>IK 求解器</strong>：<code>TRAC-IK</code>（数值解，成功率高，支持远离限位优化）或 <code>ikfast</code>（解析解，速度快，需针对 URDF 生成）；ULT 场景实测 TRAC-IK 在 6 DoF 上足够。</li><li><strong>规划器</strong>：<code>RRTConnect</code>（快、适合高维双臂）为主，<code>Pilz</code> PTP/LIN/CIRC（工业轨迹形状规整、可预测）用于接近/撤离段；对轨迹做 <code>Ruckig</code> 或 MoveIt 时间参数化，限制 jerk 保证平滑。</li><li><strong>连续碰撞检测</strong>：开启 <code>check_collisions</code> 的连续检测插值步长，防止高速穿模；规划超时（如 1.0 s）触发 fallback。</li></ol>
+<h3 id="5-2-双臂任务分配-核心算法">5.2 双臂任务分配（核心算法）</h3>
+<p>设 K 个抓取候选，2 只臂，构造代价矩阵 <code>C[arm][k]</code>：</p>
+<pre><code class="lang-">C[arm][k] = a * Δjoint(arm, grasp_k)        # 从当前构型到预抓取的关节角变化(归一化)
+          + b * (1 - IK_ok(arm, grasp_k))   # IK 不可行施加巨大惩罚
+          + c * DistToOtherArm(arm, k)      # 与另一臂工作空间的交叉/碰撞风险
+          + d * Occlusion(arm, k)           # 从该臂腕部相机看是否被遮挡
+          + e * HandoverNeeded(arm, k)      # 是否超出目标放置工位可达范围</code></pre>
+<p>两臂分配直接枚举 <code>2^K</code> 中取&quot;每候选最多一臂&quot;的组合（K≤5 时枚举/匈牙利算法均为微秒级），选总代价最小且平衡的分配；若某候选仅一臂可达则强制指派，若两臂都被判定不可达则重检或报 <code>NO_FEASIBLE_GRASP</code>。</p>
+<h3 id="5-3-三种双臂协同模式">5.3 三种双臂协同模式</h3>
+<table><thead><tr><th>模式</th><th>描述</th><th>关键控制点</th><th>难度</th><th>校招建议</th></tr></thead><tbody><tr><td><strong>M1 并行独立抓取</strong></td><td>两臂各抓不同目标，独立规划 + 时域错峰</td><td>全局碰撞矩阵 + 起点/终点互让，必要时错开执行时序</td><td>★★</td><td><strong>必做</strong></td></tr><tr><td><strong>M2 单臂交接 Handover</strong></td><td>一臂抓取 → 共享交接位 → 另一臂接管 → 放置</td><td>交接位姿两臂均可达、双确认（力+位姿）、先合后松（防掉落）</td><td>★★★</td><td><strong>必做，最大亮点</strong></td></tr><tr><td><strong>M3 协同抬举 Bimanual Carry</strong></td><td>两臂夹持同一刚体两端，Leader-Follower</td><td>维持两法兰相对位姿闭环约束、阻抗控制消除内力博弈、主臂轨迹优先</td><td>★★★★</td><td>仿真演示 / 加分项</td></tr></tbody></table>
+<p><strong>M2 交接的安全状态细分</strong>：<code>APPROACH_HANDOVER → STABILIZE(速度归零并确认) → RECEIVER_CLOSE(确认夹紧) → GIVER_OPEN(确认松开) → RETRACT_BOTH → RECEIVER_PLACE</code>。任何一步超时或力异常 → 保持夹持进入 <code>HOLD</code>，绝不盲目松手。</p>
+<h3 id="5-4-规划失败恢复策略-体现工程成熟度">5.4 规划失败恢复策略（体现工程成熟度）</h3>
+<ul><li>候选降级：换下一个 grasp 候选 / 换另一只臂；</li><li>姿态扰动：绕工具 Z 轴 ±15°、预抓取高度 ±30 mm 重试规划；</li><li>避让策略：让非执行臂先退到 <code>stow</code> 位姿再重规划；</li><li>兜底：回 <code>home</code>，上报失败码与 rosbag 片段，禁止&quot;带病继续&quot;。</li></ul>
+<hr>
+<h2 id="6-控制层与安全架构">6. 控制层与安全架构</h2>
+<h3 id="6-1-ros2_control-结构与频率分级">6.1 ros2_control 结构与频率分级</h3>
+<pre><code class="lang-">Controller Manager
+├── joint_state_broadcaster            (读关节状态 → /joint_states, 100 Hz)
+├── left_arm_trajectory_controller     (FollowJointTrajectory, 100 Hz)
+├── right_arm_trajectory_controller
+├── {left,right}_impedance_controller  (接触段导纳/阻抗, 250–500 Hz)
+├── {left,right}_gripper_controller    (位置/力闭环 + 滑移检测, 50 Hz)
+└── safety_monitor                     (软限位/力矩/看门狗/急停联动, 100 Hz)
+    ↑ hardware_interface
+    ├── GazeboSimSystem  (仿真)   ←→  ros2_control 插件，业务节点零改动
+    └── EtherCATRobotHW  (真机)   ←→  伺服驱动 / 夹爪 / 力矩传感器</code></pre>
+<table><thead><tr><th>层级</th><th>周期</th><th>通信</th><th>实时要求</th></tr></thead><tbody><tr><td>伺服电流环/位置环</td><td>0.25–1 ms</td><td>EtherCAT / CAN</td><td>硬实时</td></tr><tr><td>轨迹插值与控制</td><td>10 ms (100 Hz)</td><td>ROS 2 话题</td><td>软实时</td></tr><tr><td>阻抗/力控</td><td>2–4 ms</td><td>实时线程 / 控制器内</td><td>软实时</td></tr><tr><td>感知与位姿估计</td><td>100–200 ms</td><td>ROS 2 话题</td><td>非实时</td></tr><tr><td>运动规划</td><td>0.2–1 s</td><td>Action</td><td>非实时</td></tr><tr><td>任务编排</td><td>秒级</td><td>BT / Action</td><td>非实时</td></tr></tbody></table>
+<h3 id="6-2-控制律">6.2 控制律</h3>
+<ul><li><strong>自由空间</strong>：关节空间 <code>PD + 前馈</code>（<code>τ = M(q)dq_dd + C(q,dq) + g(q) + Kp(q_d - q) + Kd(dq_d - dq)</code>），或直接使用厂商位置控制模式 + 上层轨迹发生器。</li><li><strong>接触/夹持/交接段</strong>：导纳控制（给定目标刚度/阻尼，由外力修正期望位置）或阻抗控制（调节末端刚度），典型参数从低刚度、高阻尼起步；力上限按物体与夹爪额定值设定。</li><li><strong>夹爪</strong>：位置闭环为主，到达目标开口后切换力保持；滑移检测 = 实测开口变化 + 腕部力突变 + 抬升后视觉位置偏差三重判据。</li></ul>
+<h3 id="6-3-安全设计-真机部署类回答的硬要求">6.3 安全设计（真机部署类回答的硬要求）</h3>
+<blockquote>⚠️ <strong>安全边界（必须写进方案与代码注释）</strong>：双臂系统在高速运动、力控接触、人机协作下存在夹伤与撞机风险，任何真机实验必须遵守以下边界。</blockquote>
+<ol><li><strong>急停可达</strong>：硬件急停按钮在操作员一臂之内；急停直切伺服动力/使能，不依赖 ROS 2 传递；软件急停仅作冗余。</li><li><strong>限速限力</strong>：调试首周速度 ≤ 20%、加速度 ≤ 20%、力矩上限设为额定 30%；每通过一道 gate 再逐步放开。</li><li><strong>空载先行</strong>：先空载低速跑完整轨迹，确认无自碰、无与环境干涉，再上工件。</li><li><strong>软件限位与看门狗</strong>：关节软限位比硬件限位内缩 3°–5°；<code>safety_monitor</code> 100 ms 心跳，失联立即进入 <code>HOLD</code>/<code>ESTOP</code>；话题超时与规划超时均触发安全态。</li><li><strong>人机协作</strong>：若与人共域，遵守 <strong>ISO/TS 15066</strong> 功率/力与速度限制，配置安全区域监控与光幕，参考 <strong>ISO 10218</strong> 机器人安全要求。</li><li><strong>单步验证</strong>：新轨迹先单步、低速、手可及急停的状态执行；禁止在自动模式下调整参数或进入工作区。</li><li><strong>状态机安全态</strong>：<code>IDLE → ARMED → EXECUTING → HOLD → ESTOP → RECOVER(需人工确认复位)</code>；任何异常只能向 <code>HOLD</code>/<code>ESTOP</code> 迁移，复位必须人工确认。</li></ol>
+<hr>
+<h2 id="7-仿真先行与-没有实体-的完整实现路径">7. 仿真先行与「没有实体」的完整实现路径</h2>
+<h3 id="7-1-直接回答-没实体能做到什么程度">7.1 直接回答：没实体能做到什么程度？</h3>
+<p><strong>企业级机器人项目本来就是从仿真开始的。</strong> 一座产线在采购机械臂之前，机械布局、可达性、节拍、干涉、夹具位置全都在数字孪生里验证过（Fanuc ROBOGUIDE、ABB RobotStudio、NVIDIA ISAAC / Simscape 等）。因此校招项目用仿真完成软件全链路<strong>完全合规且更显工程素养</strong>，关键是<strong>诚实标注验证边界</strong>：仿真能证明架构、算法、接口、状态机、指标统计；不能证明真实摩擦、柔性接触、传感器噪声、线缆干涉与长期漂移——把这一点主动写进&quot;风险与真机迁移方案&quot;，面试官反而会加分。</p>
+<h3 id="7-2-仿真平台选型-2-3-候选-推荐">7.2 仿真平台选型（2–3 候选 + 推荐）</h3>
+<table><thead><tr><th>平台</th><th>ROS 2 集成</th><th>物理/渲染真实度</th><th>硬件门槛</th><th>学习成本</th><th>适用</th></tr></thead><tbody><tr><td><strong>Gazebo（Classic / Gz）</strong></td><td>原生最好，<code>gz_ros2_control</code> 成熟</td><td>物理够用、渲染一般</td><td>笔记本 CPU 可跑</td><td>低</td><td><strong>首选</strong>：功能开发、闭环验证、CI</td></tr><tr><td><strong>Isaac Sim（Omniverse）</strong></td><td>需 <code>isaac_ros_bridge</code> / <code>ros2_bridge</code></td><td>物理与光线追踪渲染最强，GPU 加速</td><td>需 NVIDIA GPU（建议 RTX 3060+）</td><td>中高</td><td>域随机化、合成数据、sim2real、Isaac Lab RL</td></tr><tr><td><strong>PyBullet / MuJoCo</strong></td><td>需自行桥接</td><td>MuJoCo 接触/力控精准；PyBullet 轻量</td><td>极低</td><td>低</td><td>快速算法原型、抓取动力学与 RL 实验</td></tr></tbody></table>
+<p><strong>推荐组合</strong>：<code>Gazebo 做 80% 的系统闭环与回归测试</code> + <code>Isaac Sim 做 20% 的高保真渲染/域随机化/合成数据演示</code>。如果只有 CPU 笔记本，纯 Gazebo 也足够完成一个高分校招项目。</p>
+<h3 id="7-3-无实体项目的-四层可信证据">7.3 无实体项目的「四层可信证据」</h3>
+<table><thead><tr><th>层级</th><th>怎么做</th><th>面试官看到什么</th></tr></thead><tbody><tr><td>① 真实模型与场景</td><td>采用厂商官方 URDF/USD（UR5e/Panda），按真实工作台尺寸建 SDF/USD world，导入真实物体 3D 模型（YCB 模型库）</td><td>不是玩具方块，尺寸/惯量/限位可信</td></tr><tr><td>② 真机同构代码</td><td>ROS 2 业务节点 + <code>ros2_control</code> + MoveIt 2 配置按真机标准写，硬件层留插件接口</td><td>换一个 hardware 插件即可上真机</td></tr><tr><td>③ 真实/合成数据</td><td>感知用公开真实数据集（YCB-Video、LineMOD、GraspNet-1Billion）或 FoundationPose/AnyGrasp 示例数据做离线评测；仿真内用 Isaac Sim 生成域随机化数据</td><td>感知指标不依赖&quot;理想仿真渲染&quot;</td></tr><tr><td>④ 量化评测 + 可复现</td><td>自动化评测脚本输出成功率/节拍/误差/规划时间/碰撞次数；<code>ros2 bag</code> 录包、演示视频、GitHub Actions 单测与回归</td><td>结果可复现、可审计</td></tr></tbody></table>
+<h3 id="7-4-windows-环境怎么跑起来">7.4 Windows 环境怎么跑起来</h3>
+<ul><li><strong>首选 WSL2 Ubuntu 22.04</strong>：<code>wsl --install -d Ubuntu-22.04</code>，装 ROS 2 Humble Desktop（约 2–4 GB），Gazebo 与 MoveIt 2 全部原生支持，VS Code Remote-WSL 开发体验接近 Linux。</li><li><strong>Docker</strong>：<code>docker run -it --net=host --env=&quot;DISPLAY&quot; ros:humble-desktop</code>，适合快速试跑与 CI。</li><li><strong>Isaac Sim</strong>：官方提供 Linux（推荐，ROS 2 桥接最顺）与 Windows 安装包；需要 NVIDIA GPU + 约 40 GB 磁盘。</li><li><strong>纯算法原型</strong>：没有 Linux 也能先用本仓库 <code>core/</code> 的纯 Python 算法模块（手眼变换、抓取评分、任务分配、安全状态机）跑单元测试，再迁移到 WSL2 接 ROS 2。</li></ul>
+<h3 id="7-5-仿真验证矩阵-写进测试计划">7.5 仿真验证矩阵（写进测试计划）</h3>
+<table><thead><tr><th>用例</th><th>场景</th><th>通过判据</th></tr></thead><tbody><tr><td>V1 运动学/URDF</td><td>加载模型、TF 树、关节限位、自碰撞矩阵</td><td><code>check_urdf</code> 无错，零位与限位符合真机手册</td></tr><tr><td>V2 单臂可达性</td><td>工作空间网格采样 IK</td><td>目标区域内 IK 成功率 ≥ 99%，关节裕度 &gt; 5°</td></tr><tr><td>V3 单臂抓取</td><td>50 次随机位姿 + 3 类物体</td><td>成功率 ≥ 95%，误差 ≤ 3 mm</td></tr><tr><td>V4 双臂并行/交接</td><td>30 次交接 + 并行任务</td><td>交接成功率 ≥ 90%，臂间最小距离 &gt; 安全阈值</td></tr><tr><td>V5 域随机化</td><td>光照、纹理、摩擦、质量、相机噪声、通信延迟、物体位姿扰动</td><td>成功率下降 &lt; 15%，无碰撞</td></tr><tr><td>V6 故障注入</td><td>遮挡、误检、规划超时、急停、节点掉线、力超限</td><td>全部进入 <code>HOLD</code>/<code>ESTOP</code>，无违规动作，可人工复位</td></tr></tbody></table>
+<h3 id="7-6-sim2real-gap-与对策">7.6 sim2real Gap 与对策</h3>
+<table><thead><tr><th>Gap 来源</th><th>典型表现</th><th>对策</th></tr></thead><tbody><tr><td>物理参数（摩擦/质量/刚度）</td><td>夹取滑落、接触过冲</td><td>域随机化 + 真机少量样本系统辨识</td></tr><tr><td>视觉差异（光照/纹理/深度噪声）</td><td>6D 位姿跳变、深度空洞</td><td>域随机化 + 真实相机数据微调 + 腕部近距视觉伺服</td></tr><tr><td>传感器噪声与延迟</td><td>控制抖动、相位滞后</td><td>注入高斯噪声/延迟模型；低通滤波；时序对齐</td></tr><tr><td>执行器模型差异</td><td>轨迹跟踪误差、过冲</td><td>限力矩/速度、前馈+PID 参数真机重整定</td></tr><tr><td>安全与交互</td><td>真机碰撞损坏</td><td>20% 限速起步、分级 gate、硬件急停、力上限</td></tr></tbody></table>
+<p><strong>迁移流程</strong>：<code>仿真验证 → 域随机化鲁棒 → 安全渐进上线（空载→单臂→双臂） → 真实数据回流 → 迭代回归</code>。</p>
+<hr>
+<h2 id="8-真机部署方案-可执行-sop-安全门禁">8. 真机部署方案（可执行 SOP + 安全门禁）</h2>
+<blockquote>⚠️ <strong>再次强调安全边界</strong>：真机调试必须保证急停可达、限速限力、空载先行、单步验证；协作人机共域遵守 ISO/TS 15066 力与速度限制；任何异常立即急停，禁止绕过硬件急停或软件限位调试。</blockquote>
+<h3 id="8-1-部署前检查清单">8.1 部署前检查清单</h3>
+<p><strong>硬件</strong></p>
+<ul><li>[ ] 供电稳定（电压/电流匹配、独立急停回路与安全继电器），急停按钮实测可切断伺服使能；</li><li>[ ] 伺服驱动通信正常（EtherCAT/CAN），节点 ID、减速比、关节限位与零点正确；</li><li>[ ] 相机/力矩传感器/夹爪通电自检，帧率与数据正常；</li><li>[ ] 机械紧固，工作台/料盘/夹爪无干涉，关节无卡滞；必要时安装安全光幕或区域扫描。</li></ul>
+<p><strong>软件</strong></p>
+<ul><li>[ ] ROS 2 环境与所有节点启动无报错，<code>ros2_control</code> 控制器加载成功，关节可正常使能/去使能；</li><li>[ ] 参数（速度/加速度/力矩/力上限/工作区围栏）已按<strong>保守安全值</strong>配置并纳入版本管理；</li><li>[ ] <code>safety_monitor</code>、看门狗、rosbag 录制、RViz/rqt 监控就绪；</li><li>[ ] 已备份当前参数快照与标定文件，具备一键回滚。</li></ul>
+<p><strong>标定</strong></p>
+<ul><li>[ ] 相机内参、双相机外参、eye-to-hand / eye-in-hand 手眼标定完成并验证（残差 &lt; 2 mm、&lt; 0.5°）；</li><li>[ ] 夹爪 TCP、机械臂零位与重力补偿完成；</li><li>[ ] 交接位姿在两臂工作空间内实测可达，且双臂同时处于该位姿无碰撞。</li></ul>
+<h3 id="8-2-分阶段渐进上线-每阶段有放行-gate">8.2 分阶段渐进上线（每阶段有放行 Gate）</h3>
+<table><thead><tr><th>阶段</th><th>内容</th><th>速度/力上限</th><th>放行 Gate</th></tr></thead><tbody><tr><td>S0 空载点动</td><td>单关节低速点动、使能/去使能、急停实测</td><td>≤ 5%</td><td>方向正确、急停 100% 生效、无异常报警</td></tr><tr><td>S1 单臂低速轨迹</td><td>无工件走 <code>HOME→PRE_GRASP→GRASP→HOME</code></td><td>≤ 20%</td><td>轨迹偏差 &lt; 5 mm、无抖动/过流、软限位有效</td></tr><tr><td>S2 定点开环抓取</td><td>人工放置已知位姿工件，关闭视觉仅用给定坐标抓取</td><td>≤ 30%</td><td>连续 20 次成功率 ≥ 95%，夹爪力与滑移检测正常</td></tr><tr><td>S3 视觉引导单臂</td><td>打开感知与任务分配，单臂完整 pick-and-place</td><td>≤ 50%</td><td>连续 50 次成功率 ≥ 90%，记录位姿误差与节拍</td></tr><tr><td>S4 双臂并行/交接</td><td>打开双臂规划、冲突消解、交接状态机</td><td>50% → 100% 阶梯放开</td><td>连续 30 次交接 ≥ 85%，0 碰撞，异常全部进安全态</td></tr><tr><td>S5 连续运行与验收</td><td>连续 1–2 h 运行、日志/遥测、坏例回收</td><td>100%（受安全阈值约束）</td><td>节拍/成功率达标、无累积漂移、可一键回 HOME</td></tr></tbody></table>
+<h3 id="8-3-常见真机故障排查">8.3 常见真机故障排查</h3>
+<table><thead><tr><th>症状</th><th>可能原因</th><th>排查方向</th></tr></thead><tbody><tr><td>关节抖动/异响</td><td>控制增益过高、编码器噪声、机械松动</td><td>调低 PID、加低通滤波、检查紧固与线缆</td></tr><tr><td>抓取系统性偏移</td><td>手眼外参/TF 接错、TCP 未标定</td><td>用标定块验证重投影误差与末端实际位置</td></tr><tr><td>轨迹偏差大</td><td>减速比/零位错误、重力补偿不足</td><td>复核零点、减速比与载荷参数</td></tr><tr><td>电机过流/报错</td><td>堵转、力上限过高、碰撞</td><td>检查卡滞，降低速度与力上限，回看 rosbag</td></tr><tr><td>通信中断</td><td>线缆松动、EMI、DDS 配置冲突</td><td>屏蔽接地、检查时钟同步与 DDS域 ID</td></tr><tr><td>定位/抓取漂移</td><td>相机标定退化、温漂</td><td>重标内参与手眼，增加腕部近距复核</td></tr></tbody></table>
+<h3 id="8-4-部署记录模板-交付物">8.4 部署记录模板（交付物）</h3>
+<p>每次实验保存：代码 commit hash、参数快照 YAML、标定结果与残差、rosbag、成功率/节拍/误差统计、故障与根因、下一步 TODO。这份记录本身就是企业最看重的&quot;可追溯交付&quot;。</p>
+<hr>
+<h2 id="9-企业级项目上下游是怎么做的">9. 企业级项目上下游是怎么做的</h2>
+<p>这一节回答&quot;一个企业级机器人项目，上游和下游到底怎么串起来&quot;。真实产线项目不是一个人写所有代码，而是<strong>多角色、分阶段、带门禁（Gate）的工程交付</strong>。</p>
+<h3 id="9-1-全链路八阶段">9.1 全链路八阶段</h3>
+<table><thead><tr><th>阶段</th><th>上游输入</th><th>核心工作</th><th>下游输出 / 交付物</th><th>门禁（Gate）</th></tr></thead><tbody><tr><td>① 需求与可行性</td><td>客户工艺、产能/节拍、预算</td><td>现场调研、ROI、可行性评估、 Defining SOW/PRD</td><td>需求规格书、KPI 表、风险清单</td><td>客户签字确认需求与验收口径</td></tr><tr><td>② 系统方案设计</td><td>PRD、工艺约束</td><td>自由度/构型选型、布局与节拍仿真、传感器与算力选型、BOM、DFMEA</td><td>系统架构设计、3D 布局、BOM、DFMEA、预算</td><td>设计评审通过，预算获批</td></tr><tr><td>③ 机械与电气设计制造</td><td>系统方案</td><td>SolidWorks 详细设计、夹具/料盘设计、控制柜与 EtherCAT 拓扑、安全回路设计（ISO 10218 / ISO/TS 15066）</td><td>2D/3D 图纸、电气原理图、BOM、样件</td><td>样件检验、安全回路与急停验收</td></tr><tr><td>④ 算法与软件开发</td><td>3D 模型、接口定义、标定方案</td><td>感知/6D 位姿/抓取、MoveIt 2 规划、控制、任务调度、仿真验证、单元测试与 CI</td><td>ROS 2 软件包、模型权重、测试报告、接口文档</td><td>仿真指标达标、代码评审与 CI 通过</td></tr><tr><td>⑤ 系统集成与联调（FAT）</td><td>机械样机 + 软件发布包</td><td>单机→子系统→整线联调、标定、节拍与良率摸底、问题闭环（Jira）</td><td>FAT 报告、问题清单、发布版本</td><td>厂内验收通过（成功率/节拍/安全）</td></tr><tr><td>⑥ 现场部署与验收（SAT）</td><td>FAT 通过的版本</td><td>现场安装、重新标定、示教与工艺参数整定、与 MES/PLC 对接（OPC UA/PROFINET）、客户培训</td><td>SAT 报告、操作/维护手册、培训记录</td><td>客户按合同指标终验签字</td></tr><tr><td>⑦ 运维与数据闭环</td><td>产线运行数据</td><td>远程监控、日志/遥测、OTA、坏例回收→标注→重训→回归测试</td><td>运维看板、模型迭代版本、月度良率报告</td><td>良率不退化、回滚方案可用</td></tr><tr><td>⑧ 产品化与复制</td><td>单线经验</td><td>参数化配置、一键标定、异常自恢复、降本与供应链替代、多线复制</td><td>标准产品包、交付 SOP</td><td>可批量复制交付</td></tr></tbody></table>
+<h3 id="9-2-角色分工-谁对接谁">9.2 角色分工（谁对接谁）</h3>
+<ul><li><strong>产品经理 / 项目经理</strong>：管需求、范围、进度、成本、客户沟通；</li><li><strong>工艺工程师</strong>：定义节拍、良率、上下料方式与工装约束（算法需求的&quot;上游&quot;）；</li><li><strong>机械工程师 / 电气工程师</strong>：本体布局、夹具、控制柜、安全回路、EtherCAT 网络；</li><li><strong>系统架构师 / 系统集成工程师</strong>：定义接口与 TF 规范、打通软硬件、负责 FAT/SAT（<strong>校招系统集成/应用岗最常见入口</strong>）；</li><li><strong>感知算法工程师</strong>：检测、6D 位姿、抓取位姿、模型训练与部署加速；</li><li><strong>运动规划 / 控制工程师</strong>：IK、碰撞避让、轨迹优化、阻抗/力控、实时性；</li><li><strong>测试 / QA 工程师</strong>：测试用例、自动化回归、坏例集、性能指标；</li><li><strong>现场 FAE / 实施工程师</strong>：现场标定、示教、故障处理与培训。</li></ul>
+<p><strong>上下游信息流示例</strong>：工艺工程师给出&quot;节拍 ≤ 15 s、料盘来料位置 ±20 mm 随机&quot; → 机械工程师据此决定相机视野与安装位置 → 感知算法据此确定检测精度与相机型号 → 规划工程师据此设定工作区与交接位姿 → 控制工程师据此设定速度/力上限 → 测试工程师把上述全部转成自动化用例。<strong>这就是&quot;上下游&quot;的真实含义：一个人的输出是另一个人的输入与约束。</strong></p>
+<h3 id="9-3-企业工具链与工程规范">9.3 企业工具链与工程规范</h3>
+<table><thead><tr><th>环节</th><th>企业常用工具/标准</th></tr></thead><tbody><tr><td>设计与版本</td><td>SolidWorks / CATIA、PLM（Teamcenter / PDM）、GitLab、语义化版本</td></tr><tr><td>开发与部署</td><td>ROS 2 + Docker、CI/CD（GitLab CI / GitHub Actions）、C++/Python 编码规范</td></tr><tr><td>数据与调试</td><td><code>ros2 bag</code> / MCAP、Foxglove Studio、RViz2、rqt、Grafana/Prometheus 遥测</td></tr><tr><td>仿真与数字孪生</td><td>Gazebo / Isaac Sim、RobotStudio / ROBOGUIDE、离线节拍仿真</td></tr><tr><td>工业通信</td><td>EtherCAT、PROFINET、OPC UA、Modbus TCP；PLC 与机器人控制器协同</td></tr><tr><td>安全与质量</td><td>ISO 10218、ISO/TS 15066、ISO 13849（PL）、IEC 62061（SIL）、DFMEA、8D 报告</td></tr><tr><td>项目管理</td><td>Jira / 禅道、需求追踪矩阵、门禁评审（Design Review / FAT / SAT）</td></tr></tbody></table>
+<h3 id="9-4-学生项目-vs-企业级项目-真实差距与-企业级包装-六个动作">9.4 学生项目 vs 企业级项目：真实差距与&quot;企业级包装&quot;六个动作</h3>
+<p>企业最在意而学生常忽略的六件事：</p>
+<ol><li><strong>确定性</strong>：不是&quot;偶尔抓成功一次&quot;，而是 100 次里成功率、最坏节拍、最坏误差是多少；</li><li><strong>可追溯</strong>：每次运行记录代码版本、参数、标定、rosbag 与指标；</li><li><strong>功能安全</strong>：急停、限位、看门狗、安全态迁移、故障注入测试；</li><li><strong>可维护性</strong>：参数集中在 YAML、模块化接口、一键启动/回滚、文档齐全；</li><li><strong>成本与可制造性</strong>：BOM、选型取舍、供应链与标定耗时；</li><li><strong>数据闭环</strong>：失败样本如何回流、如何验证模型迭代没有引入回归。</li></ol>
+<p><strong>把校招项目做成&quot;企业级观感&quot;的六个具体动作</strong>：写一份 2 页 PRD/需求规格、画一张接口与数据流图、给核心算法写单元测试并接 GitHub Actions、跑一套≥50 次的量化评测表、做故障注入与恢复演示、写一份可执行部署与回滚 SOP。这六件事几乎不依赖真机，却能直接拉开与普通&quot;跑通开源 Demo&quot;候选人的差距。</p>
+<hr>
+<h2 id="10-12-周执行计划与简历-答辩表达">10. 12 周执行计划与简历 / 答辩表达</h2>
+<h3 id="10-1-里程碑计划">10.1 里程碑计划</h3>
+<table><thead><tr><th>周次</th><th>目标</th><th>产出物</th><th>验证</th></tr></thead><tbody><tr><td>W1–W2</td><td>环境 + 模型 + 最小闭环</td><td>WSL2 ROS 2 Humble、合并双臂 URDF/Xacro、Gazebo 工作台、MoveIt 2 配置</td><td><code>colcon build</code> 通过，RViz 显示双臂，两臂各自可规划到 home</td></tr><tr><td>W3–W4</td><td>感知与标定</td><td>手眼标定脚本、几何 baseline、FoundationPose/AnyGrasp 接入、抓取评分</td><td>标定块 10 点重投影误差表，抓取候选可视化</td></tr><tr><td>W5–W6</td><td>双臂规划与分配</td><td>任务分配器、双臂碰撞矩阵、并行抓取、规划失败恢复</td><td>V2/V3/V4 用例跑通，成功率与规划时间统计</td></tr><tr><td>W7–W8</td><td>交接与安全</td><td>交接状态机、夹爪/力控、safety_monitor、BT 编排</td><td>L3 交接 ≥ 30 次，V6 故障注入全部进入安全态</td></tr><tr><td>W9–W10</td><td>评测与消融</td><td>域随机化配置、50+ 次自动化评测、与 baseline 对比、rosbag 与视频</td><td>完整 KPI 表 + 消融图 + 失败案例分析</td></tr><tr><td>W11–W12</td><td>工程化与包装</td><td>README、部署 SOP、CI/单测、演示视频、简历与答辩稿</td><td>GitHub 可一键复现（WSL2/Docker），答辩演练</td></tr></tbody></table>
+<h3 id="10-2-简历写法示例-star-量化-可直接改写">10.2 简历写法示例（STAR + 量化，可直接改写）</h3>
+<blockquote><strong>双臂视觉抓取与交接控制系统 | ROS 2 / MoveIt 2 / Gazebo / FoundationPose</strong> - 设计并实现了六层双臂控制系统架构，合并双机械臂为统一 MoveIt 2 规划场景，通过 <code>ros2_control</code> 硬件抽象层实现仿真与真机同构，业务节点零改动迁移； - 完成 eye-to-hand / eye-in-hand 标定与 6D 位姿估计，结合 IK 可达性与碰撞裕度构建抓取评分函数；设计双臂代价矩阵分配算法，实现并行抓取与单臂交接状态机； - 实现急停、软限位、看门狗与故障注入恢复机制，在 50 次随机位姿评测中单臂抓取成功率 94%、双臂交接成功率 90%，平均节拍 10.8 s，零碰撞； - 搭建自动化测试与 ros2 bag 回放流程，输出仿真-真机迁移 SOP 与分级安全门禁（S0–S5）。</blockquote>
+<h3 id="10-3-面试高频问题准备">10.3 面试高频问题准备</h3>
+<table><thead><tr><th>问题</th><th>回答要点</th></tr></thead><tbody><tr><td>手眼标定怎么做？误差大怎么排查？</td><td>眼在手外/眼在手上区别、Tsai-Lenz/Park、15–20 个位姿、残差 &lt; 2 mm；先查 TF 树、内参、TCP，再看标定板姿态覆盖是否充分</td></tr><tr><td>两个机械臂为什么会撞？怎么解决？</td><td>独立 <code>move_group</code> 互不可见 → 合并 URDF/规划场景、碰撞矩阵、全局避碰、时域错峰、非执行臂 stow 退让</td></tr><tr><td>抓取失败怎么定位？</td><td>分层隔离：先看检测/位姿（重投影误差）→ 再看手眼/TF → 再看 IK 与碰撞 → 最后看夹爪力与滑移；用 rosbag 回放逐层复现</td></tr><tr><td>为什么不用纯强化学习？</td><td>工业抓取对确定性与安全要求高，RL 样本效率与 sim2real 风险大；采用&quot;几何/位姿估计 + 传统规划&quot;为主，RL 仅在柔顺装配/灵巧手等场景做补充</td></tr><tr><td>仿真结果怎么保证对真机有意义？</td><td>官方 URDF、真实尺寸与惯量、域随机化、传感器噪声/延迟注入、同构 <code>ros2_control</code> 接口、分级安全上线与真实数据回流</td></tr><tr><td>Real-time 怎么保证？</td><td>硬实时放在 1 kHz EtherCAT 伺服层，轨迹 100 Hz DDS，感知/规划异步非实时；急停不走 ROS</td></tr><tr><td>没有真机怎么证明你做过？</td><td>诚实说明边界 + 展示仿真闭环、量化评测、rosbag/视频、CI、可执行真机迁移 SOP 与安全门禁</td></tr></tbody></table>
+<hr>
+<h2 id="11-风险清单与附录">11. 风险清单与附录</h2>
+<h3 id="11-1-风险与应对">11.1 风险与应对</h3>
+<table><thead><tr><th>风险</th><th>影响</th><th>应对措施</th></tr></thead><tbody><tr><td>URDF 惯量/碰撞体错误导致仿真飞起或穿透</td><td>高</td><td>用 <code>check_urdf</code> 与官方模型；检查惯量矩阵正定；减小仿真步长、调高碰撞刚度</td></tr><tr><td>6D 位姿模型环境依赖复杂、GPU 不足</td><td>中</td><td>先实现几何 baseline 保证下限；模型作为可插拔节点，CPU 环境也能跑通全流程</td></tr><tr><td>双臂规划频繁超时</td><td>中</td><td>限制规划空间、合理设置碰撞矩阵、预计算抓取候选 IK、失败时退让/换候选</td></tr><tr><td>交接阶段物体掉落</td><td>高（真机）</td><td>先合后松、力与位姿双确认、交接位姿静止确认、异常保持夹持</td></tr><tr><td>仿真指标好看但难迁移</td><td>中</td><td>域随机化 + 噪声/延迟注入 + 真实数据集评测 + 明确标注验证边界</td></tr><tr><td>时间不够、范围失控</td><td>高</td><td>严格按 L1→L2→L3 递进，W6 前必须完成 L1/L2，L3 只做受控场景</td></tr></tbody></table>
+<h3 id="11-2-开源资源与参考">11.2 开源资源与参考</h3>
+<ul><li>ROS 2 Humble 文档：<code>docs.ros.org/en/humble/</code></li><li>MoveIt 2 教程：<code>moveit.picknik.ai/main/doc/tutorials/tutorials.html</code></li><li>ros2_control：<code>control.ros.org/humble/</code></li><li>Gazebo + <code>gz_ros2_control</code>、Isaac Sim / Isaac Lab、BehaviorTree.CPP、easy_handeye2</li><li>模型与数据集：FoundationPose（NVIDIA）、AnyGrasp、YCB-Video、GraspNet-1Billion、LineMOD</li><li>标准：ISO 10218（工业机器人安全）、ISO/TS 15066（协作机器人）、REP-105 / REP-120（坐标约定）</li></ul>
+<h3 id="11-3-配套代码仓库结构">11.3 配套代码仓库结构</h3>
+<p>见本仓库根目录 <code>README.md</code> 与 <code>src/</code>：</p>
+<pre><code class="lang-">dual_arm_grasp/
+├── docs/DESIGN.md                 # 本设计方案
+├── core/                          # 纯标准库核心算法（无需 ROS 2，可直接单测）
+│   ├── transforms.py              # 4x4 齐次变换、手眼与 TF 链计算
+│   ├── grasp_scoring.py           # 抓取候选评分与 Top-K 选择
+│   ├── task_allocator.py          # 双臂任务分配（代价矩阵 + 枚举最优）
+│   ├── safety_fsm.py              # 安全状态机（含看门狗/异常迁移）
+│   └── test_core.py               # unittest 单元测试（Windows/Python 3 可直接跑）
+├── src/
+│   ├── dual_arm_description/      # 合并双臂 URDF/Xacro + RViz/Gazebo 显示
+│   ├── dual_arm_perception/       # 手眼变换、检测、抓取候选生成节点
+│   ├── dual_arm_planning/         # 任务分配、MoveIt 2 抓取/交接动作服务器
+│   ├── dual_arm_control/          # 夹爪控制、安全监控节点与控制器配置
+│   └── dual_arm_bringup/          # 一键启动 launch、 Gazebo world、评测脚本
+└── README.md                      # 环境搭建、启动命令、验证矩阵、迁移步骤</code></pre>
+<blockquote>说明：<code>core/</code> 中的算法模块采用纯 Python 标准库实现，便于在无 ROS 2 环境下先做算法验证与单元测试；<code>src/</code> 为 ROS 2 Humble 工程骨架，需在 Ubuntu 22.04 / WSL2 中编译运行，硬件接口插件可按第 6、8 节替换为真机驱动。</blockquote></main></div></body></html>
