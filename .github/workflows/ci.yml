@@ -22,11 +22,13 @@ jobs:
           python -m unittest discover -s experiments/b_learning -p "test_*.py" -v
           python -m unittest discover -s experiments/l2_dual_arm -p "test_*.py" -v
           python -m unittest discover -s experiments/l3_handover -p "test_*.py" -v
+          python -m unittest discover -s experiments/m6_gazebo -p "test_*.py" -v
       - name: Run B Pareto and L2/L3 evaluations
         run: |
           python experiments/b_learning/run_b.py --demos-per-domain 40 --epochs 8 --trials-per-domain 20
           python experiments/l2_dual_arm/run_l2.py --trials-per-domain 20
           python experiments/l3_handover/run_l3.py --trials-per-domain 20
+          python src/dual_arm_bringup/scripts/m6_trial_runner.py --dry-run --all-domains --trials-per-domain 2
       - name: Compile all Python sources
         run: python -m compileall -q core src experiments
 

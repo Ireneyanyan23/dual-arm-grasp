@@ -1,6 +1,6 @@
 # 双臂抓取校招项目 · 实验总览（A 主线 + B 增量 + L1/L2/L3）
 
-> 所有实验运行于 `D:/dual_arm_grasp`，使用**同一组 episode seed `20261228`** 与同一套 N0–N3 域随机化配置；全部为纯 Python 标准库实现，本机可一键复现。共 **43 项单元测试通过**、**1,680 次配对试验**。
+> 所有实验运行于 `D:/dual_arm_grasp`，使用**同一组 episode seed `20261228`** 与同一套 N0–N3 域随机化配置；L1/B/L2/L3 均为纯 Python 标准库实现，本机可一键复现。共 **43 项单元测试通过**、**2,160 次配对试验**；M6 为 Gazebo 刚体物理复跑工程（8 项新增单测，物理试验待 WSL2 执行）。
 
 ## 1. 一页看懂四组实验
 
@@ -49,8 +49,15 @@ V2 的三项改动全部来自 V1 坏例归因：腕部视觉伺服修正感知�
 
 双确认以重对齐重试（N2/N3 平均 1.1–1.35 次）换取零掉落，对应安全状态机 `HOLD/RECOVER`；若力或位姿连续确认失败则拒绝松爪、进 `HOLD` 人工复位。详见 [`../experiments/l2_dual_arm/results/L2_REPORT.md`](../experiments/l2_dual_arm/results/L2_REPORT.md) 与 [`../experiments/l3_handover/results/L3_REPORT.md`](../experiments/l3_handover/results/L3_REPORT.md)。
 
-## 5. 验证边界与下一步
+## 5. M6 · Gazebo 刚体动力学复跑（工程就绪，NOT RUN）
 
-- **已证明**：算法管线、统一接口、指标口径、域随机化衰减、失败回流与坏例回归、帕累托评测、双臂分配与交接安全协议。
+- 新增 `experiments/m6_gazebo/`、`src/dual_arm_bringup/worlds/m6_workcell.sdf`、`src/dual_arm_description/urdf/m6_dual_arm.urdf.xacro`、`src/dual_arm_bringup/launch/m6_sim.launch.py`、`src/dual_arm_bringup/scripts/m6_trial_runner.py` 与 `scripts/m6_*.sh|ps1`。
+- 物理增量：ODE quickstep 1 kHz / 30–60 迭代、SDF 摩擦分档 0.30–0.75、指垫柔性接触 `kp/kd/max_vel`、D435i 类深度噪声 0.8–4.5 mm、腕部 6 轴 F/T 100 Hz 噪声 0.02–0.25 N。
+- 验收指标与门禁**预先注册**（每域 ≥20 次、深度 σ 相对误差 ≤35%、Gazebo 服务错误 0、与 L1/V2 成功率差 ≤25 pp），避免事后挑指标；8 项单测、`--dry-run` 与 XML 校验通过。
+- **当前状态：尚未采集 Gazebo 物理数据（NOT RUN）**；报告模板 [`experiments/m6_gazebo/results/M6_REPORT.md`](../experiments/m6_gazebo/results/M6_REPORT.md) 明确标注，详见 [`../docs/M6_GAZEBO.md`](M6_GAZEBO.md)。
+
+## 6. 验证边界与下一步
+
+- **已证明**：算法管线、统一接口、指标口径、域随机化衰减、失败回流与坏例回归、帕累托评测、双臂分配与交接安全协议；M6 物理仿真工程配置与可复现脚本。
 - **未证明（诚实标注）**：刚体动力学、真实摩擦与柔性接触、真实深度噪声与光照、传感器延迟抖动、长期漂移与真机安全回路。真机部分定位为「已完成标定与 S0–S5 分级上线 SOP，待硬件验证」。
-- **下一步**：① WSL2 Ubuntu 22.04 + ROS 2 Humble 编译并跑通 Gazebo V3/V5；② 用 LeRobot 官方 ACT / Diffusion Policy 替换 B 中的最小实现；③ 把 L1 坏例集与各域失败样本回流为 DAgger/微调数据；④ 录制 rosbag 与量化演示视频作为答辩证据。
+- **下一步**：① 在 WSL2 Ubuntu 22.04 + ROS 2 Humble 执行 `scripts/m6_run_windows.ps1` 回填真实物理结果；② 用 LeRobot 官方 ACT / Diffusion Policy 替换 B 中的最小实现；③ 把 L1 坏例集与各域失败样本回流为 DAgger/微调数据；④ 录制 rosbag 与量化演示视频作为答辩证据。

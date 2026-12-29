@@ -1,0 +1,47 @@
+{
+  "summary": {
+    "N0": {
+      "trials": 0,
+      "status": "NOT_RUN"
+    },
+    "N1": {
+      "trials": 0,
+      "status": "NOT_RUN"
+    },
+    "N2": {
+      "trials": 0,
+      "status": "NOT_RUN"
+    },
+    "N3": {
+      "trials": 0,
+      "status": "NOT_RUN"
+    }
+  },
+  "l1_baseline": {},
+  "checks": [
+    {
+      "domain": "N0",
+      "check": "sample_size",
+      "pass": false,
+      "detail": "0 < 20"
+    },
+    {
+      "domain": "N1",
+      "check": "sample_size",
+      "pass": false,
+      "detail": "0 < 20"
+    },
+    {
+      "domain": "N2",
+      "check": "sample_size",
+      "pass": false,
+      "detail": "0 < 20"
+    },
+    {
+      "domain": "N3",
+      "check": "sample_size",
+      "pass": false,
+      "detail": "0 < 20"
+    }
+  ]
+}

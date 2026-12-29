@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# M6 step 3: run N0-N3 Gazebo physics trials and generate the M6 report.
+# Usage: bash scripts/m6_wsl_run.sh [TRIALS_PER_DOMAIN]
+set -euo pipefail
+
+TRIALS="${1:-20}"
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+WS="${M6_WS:-$HOME/ws}"
+RESULTS="$REPO/experiments/m6_gazebo/results"
+mkdir -p "$RESULTS"
+: > "$RESULTS/m6_trials.jsonl"
+
+source /opt/ros/humble/setup.bash
+source "$WS/install/setup.bash"
+
+for DOMAIN in N0 N1 N2 N3; do
+  echo "[M6] === Domain $DOMAIN ($TRIALS trials) ==="
+  WORLD="/tmp/m6_world_${DOMAIN}.sdf"
+  python3 "$REPO/scripts/m6_make_world.py" --domain "$DOMAIN" --output "$WORLD"
+  FT_STDDEV=$(python3 -c "
+import sys; sys.path.insert(0, '$REPO/experiments/m6_gazebo')
+import config; print(config.DOMAINS['$DOMAIN'].ft_force_stddev_n)")
+
+  ros2 launch dual_arm_bringup m6_sim.launch.py \
+    domain:="$DOMAIN" trials:="$TRIALS" gui:=false run_trials:=false \
+    ft_stddev:="$FT_STDDEV" world:="$WORLD" \
+    > "$RESULTS/gazebo_${DOMAIN}.log" 2>&1 &
+  LAUNCH_PID=$!
+
+  # Wait for Gazebo + ros2_control controllers to become available.
+  for _ in $(seq 1 90); do
+    if ros2 service list 2>/dev/null | grep -q '/gazebo/spawn_sdf_model' && \
+       ros2 action list 2>/dev/null | grep -q '/left_arm_controller/follow_joint_trajectory'; then
+      break
+    fi
+    kill -0 "$LAUNCH_PID" 2>/dev/null || { echo "[M6] Gazebo crashed: see $RESULTS/gazebo_${DOMAIN}.log"; exit 3; }
+    sleep 1
+  done
+
+  python3 "$REPO/src/dual_arm_bringup/scripts/m6_trial_runner.py" \
+    --domain "$DOMAIN" --trials-per-domain "$TRIALS" \
+    --output "$RESULTS/m6_trials.jsonl" \
+    2>&1 | tee "$RESULTS/runner_${DOMAIN}.log"
+
+  kill "$LAUNCH_PID" 2>/dev/null || true
+  pkill -f 'gzserver.*dual_arm_m6' 2>/dev/null || true
+  wait "$LAUNCH_PID" 2>/dev/null || true
+  sleep 2
+done
+
+echo "[M6] Generating physics report..."
+python3 "$REPO/experiments/m6_gazebo/analyze.py" --strict
+echo "[M6] DONE: $RESULTS/M6_REPORT.md"

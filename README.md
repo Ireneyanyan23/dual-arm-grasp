@@ -151,6 +151,21 @@ python experiments/l3_handover/run_l3.py
 
 **总览报告**：[`docs/EXPERIMENTS_OVERVIEW.md`](docs/EXPERIMENTS_OVERVIEW.md) / `.html`。B 中的 ACT/Diffusion 为本机可运行的纯标准库结构同构最小实现，真实项目可直接替换为 `lerobot.policies.act` / `diffusion`，评测器不变。
 
+### 5.1 M6 · Gazebo 刚体动力学复跑（工程就绪，试验 NOT RUN）
+
+按与 L1/V2 相同的 `EPISODE_SEED=20261228` 与 N0–N3 域配置，补齐 ODE 刚体动力学、真实摩擦分档（μ=0.30/0.45/0.60/0.75）、指垫柔性接触（`kp/kd/max_vel`）、D435i 类深度噪声（σ=0.8–4.5 mm）与腕部 6 轴力传感（100 Hz，σ=0.02–0.25 N）：
+
+- 世界与模型：`src/dual_arm_bringup/worlds/m6_workcell.sdf`、`src/dual_arm_description/urdf/m6_dual_arm.urdf.xacro`
+- 启动与运行器：`src/dual_arm_bringup/launch/m6_sim.launch.py`、`src/dual_arm_bringup/scripts/m6_trial_runner.py`
+- 域配置、分析器与 8 项单测：`experiments/m6_gazebo/`（本机 `--dry-run` 与单测已通过）
+- WSL2 一键安装/编译/复跑：`scripts/m6_run_windows.ps1` → `m6_wsl_setup.sh` / `m6_wsl_build.sh` / `m6_wsl_run.sh`
+- 完整 SOP：`docs/M6_GAZEBO.md`；当前报告：`experiments/m6_gazebo/results/M6_REPORT.md`（明确标注 NOT RUN，待实跑回填）
+
+```powershell
+# Windows PowerShell（需已安装 WSL2 Ubuntu-22.04）
+powershell -ExecutionPolicy Bypass -File D:\dual_arm_grasp\scripts\m6_run_windows.ps1 -Step all -Trials 20
+```
+
 ## 6. 验证矩阵与真机迁移
 
 | 用例 | 说明 | 判据（详见 DESIGN.md §7.5） |
@@ -171,6 +186,7 @@ python experiments/l3_handover/run_l3.py
 - [x] L1 单臂抓取配对实验（480 次）、坏例回流集与回放回归、10 项实验单测
 - [x] B 增量：ACT-like / Diffusion-like vs V2 成功率-节拍帕累托前沿（720 次）、4 项单测
 - [x] L2 双臂并行分配（480 次、5 项单测）与 L3 双臂交接（480 次、4 项单测）
-- [x] 全套 43 项单元测试 + compileall + CI 回归脚本通过
-- [ ] ROS 2 工程在 Ubuntu 22.04 + Humble 实机编译与 Gazebo 联调（需 Linux 环境）
+- [x] 全套 43 项单元测试 + compileall + CI 回归脚本通过；M6 新增 8 项配置/SDF/Xacro/分析器单测
+- [x] M6 Gazebo 物理复跑工程就绪（ODE/摩擦/柔性接触/深度噪声/力传感 + 一键脚本 + 预注册门禁）
+- [ ] ROS 2 工程在 Ubuntu 22.04 + Humble 实机编译与 Gazebo 物理试验（需 WSL2/Linux 执行，当前 NOT RUN）
 - [ ] 可选：替换为 LeRobot 官方 ACT / Diffusion Policy，接入 FoundationPose / AnyGrasp 与 Isaac Sim 域随机化

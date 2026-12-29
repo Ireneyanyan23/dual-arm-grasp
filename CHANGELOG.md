@@ -2,6 +2,13 @@
 
 本项目按里程碑分阶段交付，所有版本号对应 `README.md` 中的验证矩阵与 `experiments/` 下的量化评测结果。
 
+## M6 · Gazebo 刚体动力学复跑工程（工程就绪，物理试验 NOT RUN）
+
+- 新增 `experiments/m6_gazebo/`：与 L1 严格对齐的 N0–N3 物理/传感器域配置、确定性 episode 计划、报告分析器与 8 项单测；预注册验收门禁，无数据时如实标注 NOT RUN。
+- 新增 `m6_workcell.sdf`（ODE quickstep 1 kHz、摩擦/柔性接触、D435i 类深度噪声）与 `m6_dual_arm.urdf.xacro`（指垫软接触 + 左右腕部 6 轴 F/T）。
+- 新增 `m6_sim.launch.py`、`m6_trial_runner.py`、`m6_make_world.py` 与 WSL2 一键安装/编译/复跑脚本（`scripts/m6_run_windows.ps1`、`m6_wsl_setup.sh`、`m6_wsl_build.sh`、`m6_wsl_run.sh`）；说明见 `docs/M6_GAZEBO.md`。
+- 本机纯标准库校验通过：8 项单测、XML/Xacro 有效性、`--dry-run` 试验计划与报告生成。Gazebo 物理数据采集待 WSL2 执行后回填，未写成已完成。
+
 ## M5 · 工程化交付与回归门禁
 
 - 新增 `.github/workflows/ci.yml`：编译检查、43 项单元测试、L1 评测与坏例回放、L2/L3 回归。
