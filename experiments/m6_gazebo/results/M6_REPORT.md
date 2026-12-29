@@ -5,7 +5,7 @@
 
 ## 1. 执行状态
 
-**尚未采集 Gazebo 物理试验记录（NOT RUN）**。M6 的安装、编译与复跑脚本已就绪，但本机安全策略拦截了 WSL2 调用，需在 WSL2 终端按 `docs/M6_GAZEBO.md` 执行后回填本报告。本报告不生成任何虚构的仿真数据。
+已采集 **80** 条 Gazebo 物理试验记录。
 
 ## 2. 物理模型增量（相对 L1 代理仿真）
 
@@ -21,19 +21,23 @@
 
 | 域 | 状态 | 样本 | M6 成功率 | L1/V2 成功率 | 位姿误差 mm | 深度 σ(实测/配置) m | 接触力峰值 N |
 |---|---|---|---|---|---|---|---|
-| N0 | NOT_RUN | 0 | — | — | — | — / — | — |
-| N1 | NOT_RUN | 0 | — | — | — | — / — | — |
-| N2 | NOT_RUN | 0 | — | — | — | — / — | — |
-| N3 | NOT_RUN | 0 | — | — | — | — / — | — |
+| N0 | PASS_COLLECTION | 20 | 0.0% | — | None | None / 0.0008 | None |
+| N1 | PASS_COLLECTION | 20 | 0.0% | — | None | None / 0.0015 | None |
+| N2 | PASS_COLLECTION | 20 | 0.0% | — | None | None / 0.0028 | None |
+| N3 | PASS_COLLECTION | 20 | 0.0% | — | None | None / 0.0045 | None |
 
 ## 4. 预注册验收门禁
 
 | 域 | 检查项 | 结果 | 详情 |
 |---|---|---|---|
-| N0 | sample_size | 未通过 | 0 < 20 |
-| N1 | sample_size | 未通过 | 0 < 20 |
-| N2 | sample_size | 未通过 | 0 < 20 |
-| N3 | sample_size | 未通过 | 0 < 20 |
+| N0 | depth_noise_fidelity | 未通过 | rel_err=None |
+| N0 | gazebo_service_health | 未通过 | errors=20 |
+| N1 | depth_noise_fidelity | 未通过 | rel_err=None |
+| N1 | gazebo_service_health | 未通过 | errors=20 |
+| N2 | depth_noise_fidelity | 未通过 | rel_err=None |
+| N2 | gazebo_service_health | 未通过 | errors=20 |
+| N3 | depth_noise_fidelity | 未通过 | rel_err=None |
+| N3 | gazebo_service_health | 未通过 | errors=20 |
 
 ## 5. 复现命令
 

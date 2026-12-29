@@ -2,13 +2,13 @@
 <blockquote>t; 环境：WSL2 Ubuntu 22.04 + ROS 2 Humble + Gazebo Classic (ODE quickstep, 1 kHz)</blockquote>
 <blockquote>t; 口径：与 L1/V2 同一 `EPISODE_SEED=20261228`、同一 N0–N3 域随机化参数与失败判定字段。</blockquote>
 <h2>1. 执行状态</h2>
-<p>**尚未采集 Gazebo 物理试验记录（NOT RUN）**。M6 的安装、编译与复跑脚本已就绪，但本机安全策略拦截了 WSL2 调用，需在 WSL2 终端按 `docs/M6_GAZEBO.md` 执行后回填本报告。本报告不生成任何虚构的仿真数据。</p>
+<p>已采集 **80** 条 Gazebo 物理试验记录。</p>
 <h2>2. 物理模型增量（相对 L1 代理仿真）</h2>
 <table><tr><th>维度</th><th>L1 代理</th><th>M6 Gazebo</th></tr><tr><td>动力学</td><td>解析运动学 + 摩擦锥近似</td><td>ODE quickstep, 1 kHz, 60 次迭代, 接触求解</td></tr><tr><td>摩擦</td><td>`required_grip_force` 公式</td><td>SDF `<mu>/<mu2>` 分档 0.30/0.45/0.60/0.75，逐 episode 实例化</td></tr><tr><td>柔性接触</td><td>阈值判定</td><td>指垫 `<kp>2e6</kp><kd>600</kd><max_vel>0.02</max_vel>`，桌/料盘不同刚度</td></tr><tr><td>深度噪声</td><td>高斯位姿扰动 + 空洞率</td><td>D435i 类深度相机 `gaussian stddev` 按域 0.8–4.5 mm + 后处理孔洞统计</td></tr><tr><td>力传感</td><td>夹持力命令值</td><td>腕部 6 维 F/T 传感器 100 Hz，噪声 0.02–0.25 N，采集接触峰值</td></tr></table>
 <h2>3. N0–N3 分域结果</h2>
-<table><tr><td>域</td><td>状态</td><td>样本</td><td>M6 成功率</td><td>L1/V2 成功率</td><td>位姿误差 mm</td><td>深度 σ(实测/配置) m</td><td>接触力峰值 N</td></tr><tr><td>N0</td><td>NOT_RUN</td><td>0</td><td>—</td><td>—</td><td>—</td><td>— / —</td><td>—</td></tr><tr><td>N1</td><td>NOT_RUN</td><td>0</td><td>—</td><td>—</td><td>—</td><td>— / —</td><td>—</td></tr><tr><td>N2</td><td>NOT_RUN</td><td>0</td><td>—</td><td>—</td><td>—</td><td>— / —</td><td>—</td></tr><tr><td>N3</td><td>NOT_RUN</td><td>0</td><td>—</td><td>—</td><td>—</td><td>— / —</td><td>—</td></tr></table>
+<table><tr><td>域</td><td>状态</td><td>样本</td><td>M6 成功率</td><td>L1/V2 成功率</td><td>位姿误差 mm</td><td>深度 σ(实测/配置) m</td><td>接触力峰值 N</td></tr><tr><td>N0</td><td>PASS_COLLECTION</td><td>20</td><td>0.0%</td><td>—</td><td>None</td><td>None / 0.0008</td><td>None</td></tr><tr><td>N1</td><td>PASS_COLLECTION</td><td>20</td><td>0.0%</td><td>—</td><td>None</td><td>None / 0.0015</td><td>None</td></tr><tr><td>N2</td><td>PASS_COLLECTION</td><td>20</td><td>0.0%</td><td>—</td><td>None</td><td>None / 0.0028</td><td>None</td></tr><tr><td>N3</td><td>PASS_COLLECTION</td><td>20</td><td>0.0%</td><td>—</td><td>None</td><td>None / 0.0045</td><td>None</td></tr></table>
 <h2>4. 预注册验收门禁</h2>
-<table><tr><td>域</td><td>检查项</td><td>结果</td><td>详情</td></tr><tr><td>N0</td><td>sample_size</td><td>未通过</td><td>0 < 20</td></tr><tr><td>N1</td><td>sample_size</td><td>未通过</td><td>0 < 20</td></tr><tr><td>N2</td><td>sample_size</td><td>未通过</td><td>0 < 20</td></tr><tr><td>N3</td><td>sample_size</td><td>未通过</td><td>0 < 20</td></tr></table>
+<table><tr><td>域</td><td>检查项</td><td>结果</td><td>详情</td></tr><tr><td>N0</td><td>depth_noise_fidelity</td><td>未通过</td><td>rel_err=None</td></tr><tr><td>N0</td><td>gazebo_service_health</td><td>未通过</td><td>errors=20</td></tr><tr><td>N1</td><td>depth_noise_fidelity</td><td>未通过</td><td>rel_err=None</td></tr><tr><td>N1</td><td>gazebo_service_health</td><td>未通过</td><td>errors=20</td></tr><tr><td>N2</td><td>depth_noise_fidelity</td><td>未通过</td><td>rel_err=None</td></tr><tr><td>N2</td><td>gazebo_service_health</td><td>未通过</td><td>errors=20</td></tr><tr><td>N3</td><td>depth_noise_fidelity</td><td>未通过</td><td>rel_err=None</td></tr><tr><td>N3</td><td>gazebo_service_health</td><td>未通过</td><td>errors=20</td></tr></table>
 <h2>5. 复现命令</h2>
 <pre>
 # Windows PowerShell（以管理员身份运行，需已安装 WSL2 Ubuntu-22.04）
