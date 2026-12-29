@@ -65,7 +65,8 @@ def generate_launch_description():
         ),
         Node(package='robot_state_publisher', executable='robot_state_publisher',
              parameters=[{'robot_description': ParameterValue(Command([
-                 'xacro ', urdf, ' ft_force_stddev:=', ft_stddev]), value_type=str)},
+                 'xacro ', urdf, ' ft_force_stddev:=', ft_stddev,
+                 ' | tail -n +2']), value_type=str)},
                          {'use_sim_time': True}]),
         Node(package='gazebo_ros', executable='spawn_entity.py',
              arguments=['-topic', '/robot_description', '-entity', 'dual_arm_m6_robot',

@@ -41,9 +41,9 @@
   <xacro:finger_pad_contact link_name="right_finger_left"/>
   <xacro:finger_pad_contact link_name="right_finger_right"/>
 
-  <!-- Wrist F/T sensor attached to joint_6: publishes wrench on /m6/wrench. -->
+  <!-- Wrist F/T sensor attached to tool0 link: publishes wrench on /m6/wrench. -->
   <xacro:macro name="wrist_ft" params="prefix">
-    <gazebo reference="${prefix}_joint_6">
+    <gazebo reference="${prefix}_tool0">
       <sensor name="${prefix}_wrist_ft" type="force_torque">
         <always_on>true</always_on>
         <update_rate>100</update_rate>

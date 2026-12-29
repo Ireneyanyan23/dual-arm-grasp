@@ -18,7 +18,6 @@
         <!-- Gazebo 11 ODE defaults to quickstep; SDF 1.7 rejects <type>quickstep</type>. -->
         <solver>
           <iterations>60</iterations>
-          <sor_lcp_tolerance>1e-6</sor_lcp_tolerance>
         </solver>
         <constraints>
           <cfm>1e-6</cfm>

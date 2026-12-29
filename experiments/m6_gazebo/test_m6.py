@@ -94,7 +94,7 @@ class M6WorldModelTests(unittest.TestCase):
         ET.fromstring(text)  # xacro root is well-formed XML
         for token in ('finger_pad_contact', 'pad_mu', 'pad_kp', 'pad_kd',
                       'force_torque', 'gaussian', 'libgazebo_ros_ft_sensor.so',
-                      '${prefix}_joint_6', '<xacro:wrist_ft prefix="left"/>',
+                      '${prefix}_tool0', '<xacro:wrist_ft prefix="left"/>',
                       '<xacro:wrist_ft prefix="right"/>'):
             self.assertIn(token, text)
 
