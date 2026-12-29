@@ -27,6 +27,7 @@ def generate_launch_description():
     ft_stddev = LaunchConfiguration('ft_stddev')
     world_arg = LaunchConfiguration('world')
     run_trials = LaunchConfiguration('run_trials')
+    extra_gazebo_args = LaunchConfiguration('extra_gazebo_args')
 
     urdf = PathJoinSubstitution([desc, 'urdf', 'm6_dual_arm.urdf.xacro'])
     default_world = PathJoinSubstitution([bringup, 'worlds', 'm6_workcell.sdf'])
@@ -51,11 +52,16 @@ def generate_launch_description():
         DeclareLaunchArgument('world', default_value=default_world,
                               description='World SDF (domain-specific depth noise)'),
         DeclareLaunchArgument('run_trials', default_value='true'),
+        DeclareLaunchArgument('extra_gazebo_args', default_value=''),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource([
                 PathJoinSubstitution([gazebo, 'launch', 'gazebo.launch.py'])
             ]),
-            launch_arguments={'world': world_arg, 'gui': gui}.items(),
+            launch_arguments={
+                'world': world_arg,
+                'gui': gui,
+                'extra_gazebo_args': extra_gazebo_args,
+            }.items(),
         ),
         Node(package='robot_state_publisher', executable='robot_state_publisher',
              parameters=[{'robot_description': ParameterValue(Command([

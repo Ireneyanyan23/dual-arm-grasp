@@ -47,7 +47,7 @@ import config; print(config.DOMAINS['$DOMAIN'].ft_force_stddev_n)")
 
   xvfb-run -a ros2 launch dual_arm_bringup m6_sim.launch.py \
     domain:="$DOMAIN" trials:="$TRIALS" gui:=false run_trials:=false \
-    ft_stddev:="$FT_STDDEV" world:="$WORLD" \
+    ft_stddev:="$FT_STDDEV" world:="$WORLD" extra_gazebo_args:="--verbose" \
     > "$RESULTS/gazebo_${DOMAIN}.log" 2>&1 &
   LAUNCH_PID=$!
 
