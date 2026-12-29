@@ -1,22 +1,19 @@
-=== M6 diagnostics for N0 (2026-12-29T13:28:20Z) ===
+=== M6 diagnostics for N0 (2026-12-29T13:37:41Z) ===
 --- ros2 service list ---
 --- gazebo_N0.log: error lines ---
-3:[ERROR] [launch]: Caught exception in launch (see debug for traceback): executed command failed. Command: xacro /home/runner/ws/install/dual_arm_description/share/dual_arm_description/urdf/m6_dual_arm.urdf.xacro ft_force_stddev:=0.02 | tail -n +2
-6:xacro: error: no such option: -n
+3:[ERROR] [launch]: Caught exception in launch (see debug for traceback): Caught multiple exceptions when trying to load file of format [py]:
+4: - ImportError: cannot import name 'Substitution' from 'launch.substitutions' (/opt/ros/humble/lib/python3.10/site-packages/launch/substitutions/__init__.py)
+5: - InvalidFrontendLaunchFileError: The launch file may have a syntax error, or its format is unknown
 --- gazebo_N0.log (head 80) ---
-[INFO] [launch]: All log files can be found below /home/runner/.ros/log/2026-12-29-13-28-18-662710-runnervmqxpcs-13011
+[INFO] [launch]: All log files can be found below /home/runner/.ros/log/2026-12-29-13-37-40-577869-runnervmqxpcs-13065
 [INFO] [launch]: Default logging verbosity is set to INFO
-[ERROR] [launch]: Caught exception in launch (see debug for traceback): executed command failed. Command: xacro /home/runner/ws/install/dual_arm_description/share/dual_arm_description/urdf/m6_dual_arm.urdf.xacro ft_force_stddev:=0.02 | tail -n +2
-Captured stderr output: Usage: xacro [options] <input>
-
-xacro: error: no such option: -n
-
+[ERROR] [launch]: Caught exception in launch (see debug for traceback): Caught multiple exceptions when trying to load file of format [py]:
+ - ImportError: cannot import name 'Substitution' from 'launch.substitutions' (/opt/ros/humble/lib/python3.10/site-packages/launch/substitutions/__init__.py)
+ - InvalidFrontendLaunchFileError: The launch file may have a syntax error, or its format is unknown
 --- gazebo_N0.log (tail 80) ---
-[INFO] [launch]: All log files can be found below /home/runner/.ros/log/2026-12-29-13-28-18-662710-runnervmqxpcs-13011
+[INFO] [launch]: All log files can be found below /home/runner/.ros/log/2026-12-29-13-37-40-577869-runnervmqxpcs-13065
 [INFO] [launch]: Default logging verbosity is set to INFO
-[ERROR] [launch]: Caught exception in launch (see debug for traceback): executed command failed. Command: xacro /home/runner/ws/install/dual_arm_description/share/dual_arm_description/urdf/m6_dual_arm.urdf.xacro ft_force_stddev:=0.02 | tail -n +2
-Captured stderr output: Usage: xacro [options] <input>
-
-xacro: error: no such option: -n
-
+[ERROR] [launch]: Caught exception in launch (see debug for traceback): Caught multiple exceptions when trying to load file of format [py]:
+ - ImportError: cannot import name 'Substitution' from 'launch.substitutions' (/opt/ros/humble/lib/python3.10/site-packages/launch/substitutions/__init__.py)
+ - InvalidFrontendLaunchFileError: The launch file may have a syntax error, or its format is unknown
 --- runner_N0.log (tail 40) ---
