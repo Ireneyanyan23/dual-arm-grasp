@@ -175,10 +175,10 @@
 
   <!-- ros2_control hardware abstraction: swap this plugin for an EtherCAT /
        vendor SDK plugin when migrating to the real robot. -->
-  <xacro:macro name="joint_iface" params="name min max">
+  <xacro:macro name="joint_iface" params="name lo hi">
     <joint name="${name}">
       <command_interface name="position">
-        <param name="min">${min}</param><param name="max">${max}</param>
+        <param name="min">${lo}</param><param name="max">${hi}</param>
       </command_interface>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
@@ -189,22 +189,22 @@
     <hardware>
       <plugin>gazebo_ros2_control/GazeboSystem</plugin>
     </hardware>
-    <xacro:joint_iface name="left_joint_1" min="-3.0" max="3.0"/>
-    <xacro:joint_iface name="left_joint_2" min="-3.0" max="3.0"/>
-    <xacro:joint_iface name="left_joint_3" min="-3.0" max="3.0"/>
-    <xacro:joint_iface name="left_joint_4" min="-3.0" max="3.0"/>
-    <xacro:joint_iface name="left_joint_5" min="-1.9" max="1.9"/>
-    <xacro:joint_iface name="left_joint_6" min="-3.0" max="3.0"/>
-    <xacro:joint_iface name="right_joint_1" min="-3.0" max="3.0"/>
-    <xacro:joint_iface name="right_joint_2" min="-3.0" max="3.0"/>
-    <xacro:joint_iface name="right_joint_3" min="-3.0" max="3.0"/>
-    <xacro:joint_iface name="right_joint_4" min="-3.0" max="3.0"/>
-    <xacro:joint_iface name="right_joint_5" min="-1.9" max="1.9"/>
-    <xacro:joint_iface name="right_joint_6" min="-3.0" max="3.0"/>
-    <xacro:joint_iface name="left_finger_left_joint" min="0.0" max="0.042"/>
-    <xacro:joint_iface name="left_finger_right_joint" min="0.0" max="0.042"/>
-    <xacro:joint_iface name="right_finger_left_joint" min="0.0" max="0.042"/>
-    <xacro:joint_iface name="right_finger_right_joint" min="0.0" max="0.042"/>
+    <xacro:joint_iface name="left_joint_1" lo="-3.0" hi="3.0"/>
+    <xacro:joint_iface name="left_joint_2" lo="-3.0" hi="3.0"/>
+    <xacro:joint_iface name="left_joint_3" lo="-3.0" hi="3.0"/>
+    <xacro:joint_iface name="left_joint_4" lo="-3.0" hi="3.0"/>
+    <xacro:joint_iface name="left_joint_5" lo="-1.9" hi="1.9"/>
+    <xacro:joint_iface name="left_joint_6" lo="-3.0" hi="3.0"/>
+    <xacro:joint_iface name="right_joint_1" lo="-3.0" hi="3.0"/>
+    <xacro:joint_iface name="right_joint_2" lo="-3.0" hi="3.0"/>
+    <xacro:joint_iface name="right_joint_3" lo="-3.0" hi="3.0"/>
+    <xacro:joint_iface name="right_joint_4" lo="-3.0" hi="3.0"/>
+    <xacro:joint_iface name="right_joint_5" lo="-1.9" hi="1.9"/>
+    <xacro:joint_iface name="right_joint_6" lo="-3.0" hi="3.0"/>
+    <xacro:joint_iface name="left_finger_left_joint" lo="0.0" hi="0.042"/>
+    <xacro:joint_iface name="left_finger_right_joint" lo="0.0" hi="0.042"/>
+    <xacro:joint_iface name="right_finger_left_joint" lo="0.0" hi="0.042"/>
+    <xacro:joint_iface name="right_finger_right_joint" lo="0.0" hi="0.042"/>
   </ros2_control>
   <gazebo>
     <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
