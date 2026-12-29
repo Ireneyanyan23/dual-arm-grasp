@@ -1,4 +1,4 @@
-=== M6 diagnostics for N0 (2026-12-29T13:08:52Z) ===
+=== M6 diagnostics for N0 (2026-12-29T13:15:48Z) ===
 --- ros2 service list ---
 /controller_manager/list_controllers
 /robot_state_publisher/describe_parameters
@@ -38,216 +38,216 @@
 /spawner_right_gripper_controller/set_parameters
 /spawner_right_gripper_controller/set_parameters_atomically
 --- gazebo_N0.log: error lines ---
-35:[ERROR] [gzserver-1]: process has died [pid 12867, exit code 255, cmd 'gzserver /tmp/m6_world_N0.sdf -slibgazebo_ros_init.so -slibgazebo_ros_factory.so -slibgazebo_ros_force_system.so'].
-46:[spawner-4] [WARN] [1798549636.382349675] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-48:[spawner-6] [WARN] [1798549636.479824829] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-50:[spawner-8] [WARN] [1798549636.480529856] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-52:[spawner-5] [WARN] [1798549636.493623758] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-54:[spawner-7] [WARN] [1798549636.538464539] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-56:[spawner-4] [WARN] [1798549646.397144665] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-58:[spawner-8] [WARN] [1798549646.494459920] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-59:[spawner-6] [WARN] [1798549646.494514490] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-62:[spawner-5] [WARN] [1798549646.507950445] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-64:[spawner-7] [WARN] [1798549646.552962860] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-66:[spawn_entity.py-3] [ERROR] [1798549650.331420959] [spawn_entity]: Service /spawn_entity unavailable. Was Gazebo started with GazeboRosFactory?
-67:[spawn_entity.py-3] [ERROR] [1798549650.331904180] [spawn_entity]: Spawn service failed. Exiting.
-68:[ERROR] [spawn_entity.py-3]: process has died [pid 12871, exit code 1, cmd '/opt/ros/humble/lib/gazebo_ros/spawn_entity.py -topic /robot_description -entity dual_arm_m6_robot -x 0 -y 0 -z 0 --ros-args'].
-69:[spawner-4] [WARN] [1798549656.411692297] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-71:[spawner-6] [WARN] [1798549656.508988187] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-72:[spawner-8] [WARN] [1798549656.509197896] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-75:[spawner-5] [WARN] [1798549656.522207001] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-77:[spawner-7] [WARN] [1798549656.567604251] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-79:[spawner-4] [WARN] [1798549666.426356411] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-81:[spawner-8] [WARN] [1798549666.524044708] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-82:[spawner-6] [WARN] [1798549666.524041473] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-85:[spawner-5] [WARN] [1798549666.536076097] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-87:[spawner-7] [WARN] [1798549666.582443725] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-89:[spawner-4] [WARN] [1798549676.440597969] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-91:[spawner-6] [WARN] [1798549676.539308602] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-92:[spawner-8] [WARN] [1798549676.539306960] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-95:[spawner-5] [WARN] [1798549676.550454473] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-97:[spawner-7] [WARN] [1798549676.596934127] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-99:[spawner-4] [WARN] [1798549686.455130328] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-101:[spawner-6] [WARN] [1798549686.553759376] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-102:[spawner-8] [WARN] [1798549686.553767057] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-105:[spawner-5] [WARN] [1798549686.564796273] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-107:[spawner-7] [WARN] [1798549686.612166273] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-109:[spawner-4] [WARN] [1798549696.469518278] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-111:[spawner-8] [WARN] [1798549696.568451475] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-112:[spawner-6] [WARN] [1798549696.568568066] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-115:[spawner-5] [WARN] [1798549696.579273216] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-117:[spawner-7] [WARN] [1798549696.627115371] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-119:[spawner-4] [WARN] [1798549706.484047105] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-121:[spawner-6] [WARN] [1798549706.583225301] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-122:[spawner-8] [WARN] [1798549706.583250999] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-125:[spawner-5] [WARN] [1798549706.593924934] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-127:[spawner-7] [WARN] [1798549706.641944343] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-129:[spawner-4] [WARN] [1798549716.498818031] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-131:[spawner-6] [WARN] [1798549716.598195933] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-132:[spawner-8] [WARN] [1798549716.598191687] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-135:[spawner-5] [WARN] [1798549716.608543377] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-137:[spawner-7] [WARN] [1798549716.656565553] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-139:[spawner-4] [WARN] [1798549726.513680823] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+59:[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [ODEPhysics.cc:236] [0m[1;31mEXCEPTION: [0m[1;31mInvalid step type[quickstep
+61:[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Server.cc:558] [0m[1;31mEXCEPTION: [0m[1;31mFailed to load the World
+65:[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Server.cc:558] [0m[1;31mEXCEPTION: [0m[1;31mFailed to load the World
+69:[ERROR] [gzserver-1]: process has died [pid 12862, exit code 255, cmd 'gzserver /tmp/m6_world_N0.sdf -slibgazebo_ros_init.so -slibgazebo_ros_factory.so -slibgazebo_ros_force_system.so --verbose'].
+82:[spawner-6] [WARN] [1798550048.841067916] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
+84:[spawner-4] [WARN] [1798550048.846290464] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+86:[spawner-8] [WARN] [1798550048.907117582] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
+87:[spawner-5] [WARN] [1798550048.907133930] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
+90:[spawner-7] [WARN] [1798550048.911342911] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
+92:[spawner-6] [WARN] [1798550058.855835875] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
+94:[spawner-4] [WARN] [1798550058.859908073] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+96:[spawner-5] [WARN] [1798550058.922727049] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
+97:[spawner-8] [WARN] [1798550058.922727032] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
+100:[spawner-7] [WARN] [1798550058.925244486] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
+102:[spawn_entity.py-3] [ERROR] [1798550062.545379299] [spawn_entity]: Service /spawn_entity unavailable. Was Gazebo started with GazeboRosFactory?
+103:[spawn_entity.py-3] [ERROR] [1798550062.545712432] [spawn_entity]: Spawn service failed. Exiting.
+104:[ERROR] [spawn_entity.py-3]: process has died [pid 12866, exit code 1, cmd '/opt/ros/humble/lib/gazebo_ros/spawn_entity.py -topic /robot_description -entity dual_arm_m6_robot -x 0 -y 0 -z 0 --ros-args'].
+105:[spawner-6] [WARN] [1798550068.870488847] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
+107:[spawner-4] [WARN] [1798550068.873500930] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+109:[spawner-5] [WARN] [1798550068.938057149] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
+110:[spawner-8] [WARN] [1798550068.938086306] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
+111:[spawner-7] [WARN] [1798550068.938494053] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
+115:[spawner-6] [WARN] [1798550078.884830483] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
+117:[spawner-4] [WARN] [1798550078.887001075] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+119:[spawner-7] [WARN] [1798550078.952867973] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
+121:[spawner-8] [WARN] [1798550078.953859334] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
+122:[spawner-5] [WARN] [1798550078.953859390] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
+125:[spawner-6] [WARN] [1798550088.899288864] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
+127:[spawner-4] [WARN] [1798550088.900975319] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+129:[spawner-7] [WARN] [1798550088.967864517] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
+131:[spawner-8] [WARN] [1798550088.967977485] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
+132:[spawner-5] [WARN] [1798550088.968168318] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
+135:[spawner-6] [WARN] [1798550098.913951779] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
+137:[spawner-4] [WARN] [1798550098.915115271] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+139:[spawner-8] [WARN] [1798550098.982684478] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
+140:[spawner-7] [WARN] [1798550098.982858155] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
+141:[spawner-5] [WARN] [1798550098.982858164] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
+145:[spawner-4] [WARN] [1798550108.928795869] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+146:[spawner-6] [WARN] [1798550108.928929751] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
+149:[spawner-5] [WARN] [1798550108.997273595] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
+150:[spawner-7] [WARN] [1798550108.997518039] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
+151:[spawner-8] [WARN] [1798550108.997518033] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
+155:[spawner-6] [WARN] [1798550118.943602531] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
+156:[spawner-4] [WARN] [1798550118.943602568] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+159:[spawner-7] [WARN] [1798550119.012318648] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
+160:[spawner-5] [WARN] [1798550119.012504013] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
+161:[spawner-8] [WARN] [1798550119.012504001] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
+165:[spawner-6] [WARN] [1798550128.958140220] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
+166:[spawner-4] [WARN] [1798550128.958402814] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+169:[spawner-8] [WARN] [1798550129.027524105] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
 --- gazebo_N0.log (head 80) ---
-[INFO] [launch]: All log files can be found below /home/runner/.ros/log/2026-12-29-13-06-59-667352-runnervmqxpcs-12864
+[INFO] [launch]: All log files can be found below /home/runner/.ros/log/2026-12-29-13-13-51-789942-runnervmqxpcs-12838
 [INFO] [launch]: Default logging verbosity is set to INFO
-[INFO] [gzserver-1]: process started with pid [12867]
-[INFO] [robot_state_publisher-2]: process started with pid [12869]
-[INFO] [spawn_entity.py-3]: process started with pid [12871]
-[robot_state_publisher-2] [INFO] [1798549619.983608496] [robot_state_publisher]: got segment left_base_link
-[robot_state_publisher-2] [INFO] [1798549619.983719038] [robot_state_publisher]: got segment left_camera_link
-[robot_state_publisher-2] [INFO] [1798549619.983729334] [robot_state_publisher]: got segment left_finger_left
-[robot_state_publisher-2] [INFO] [1798549619.983735633] [robot_state_publisher]: got segment left_finger_right
-[robot_state_publisher-2] [INFO] [1798549619.983741892] [robot_state_publisher]: got segment left_gripper_base_link
-[robot_state_publisher-2] [INFO] [1798549619.983748351] [robot_state_publisher]: got segment left_link_1
-[robot_state_publisher-2] [INFO] [1798549619.983754701] [robot_state_publisher]: got segment left_link_2
-[robot_state_publisher-2] [INFO] [1798549619.983760920] [robot_state_publisher]: got segment left_link_3
-[robot_state_publisher-2] [INFO] [1798549619.983766959] [robot_state_publisher]: got segment left_link_4
-[robot_state_publisher-2] [INFO] [1798549619.983772667] [robot_state_publisher]: got segment left_link_5
-[robot_state_publisher-2] [INFO] [1798549619.983778316] [robot_state_publisher]: got segment left_tool0
-[robot_state_publisher-2] [INFO] [1798549619.983784605] [robot_state_publisher]: got segment overhead_camera_link
-[robot_state_publisher-2] [INFO] [1798549619.983791164] [robot_state_publisher]: got segment right_base_link
-[robot_state_publisher-2] [INFO] [1798549619.983797323] [robot_state_publisher]: got segment right_camera_link
-[robot_state_publisher-2] [INFO] [1798549619.983803422] [robot_state_publisher]: got segment right_finger_left
-[robot_state_publisher-2] [INFO] [1798549619.983809111] [robot_state_publisher]: got segment right_finger_right
-[robot_state_publisher-2] [INFO] [1798549619.983814539] [robot_state_publisher]: got segment right_gripper_base_link
-[robot_state_publisher-2] [INFO] [1798549619.983820327] [robot_state_publisher]: got segment right_link_1
-[robot_state_publisher-2] [INFO] [1798549619.983826677] [robot_state_publisher]: got segment right_link_2
-[robot_state_publisher-2] [INFO] [1798549619.983833256] [robot_state_publisher]: got segment right_link_3
-[robot_state_publisher-2] [INFO] [1798549619.983839606] [robot_state_publisher]: got segment right_link_4
-[robot_state_publisher-2] [INFO] [1798549619.983845084] [robot_state_publisher]: got segment right_link_5
-[robot_state_publisher-2] [INFO] [1798549619.983850512] [robot_state_publisher]: got segment right_tool0
-[robot_state_publisher-2] [INFO] [1798549619.983856330] [robot_state_publisher]: got segment world
-[spawn_entity.py-3] [INFO] [1798549620.272664421] [spawn_entity]: Spawn Entity started
-[spawn_entity.py-3] [INFO] [1798549620.273078410] [spawn_entity]: Loading entity published on topic /robot_description
-[spawn_entity.py-3] [INFO] [1798549620.274724801] [spawn_entity]: Waiting for entity xml on /robot_description
-[spawn_entity.py-3] [INFO] [1798549620.285862248] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
-[spawn_entity.py-3] [INFO] [1798549620.286233083] [spawn_entity]: Waiting for service /spawn_entity
-[ERROR] [gzserver-1]: process has died [pid 12867, exit code 255, cmd 'gzserver /tmp/m6_world_N0.sdf -slibgazebo_ros_init.so -slibgazebo_ros_factory.so -slibgazebo_ros_force_system.so'].
-[INFO] [spawner-4]: process started with pid [12954]
-[INFO] [spawner-5]: process started with pid [12956]
-[INFO] [spawner-6]: process started with pid [12958]
-[INFO] [spawner-7]: process started with pid [12960]
-[INFO] [spawner-8]: process started with pid [12962]
-[spawner-4] [INFO] [1798549626.367857094] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-6] [INFO] [1798549626.465115419] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-8] [INFO] [1798549626.466598259] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-5] [INFO] [1798549626.479358613] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-7] [INFO] [1798549626.524253279] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-4] [WARN] [1798549636.382349675] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-[spawner-4] [INFO] [1798549636.382812405] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-6] [WARN] [1798549636.479824829] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-6] [INFO] [1798549636.480261571] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-8] [WARN] [1798549636.480529856] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-8] [INFO] [1798549636.480869085] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-5] [WARN] [1798549636.493623758] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-5] [INFO] [1798549636.494063214] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-7] [WARN] [1798549636.538464539] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-7] [INFO] [1798549636.538925887] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-4] [WARN] [1798549646.397144665] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-[spawner-4] [INFO] [1798549646.397571383] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-8] [WARN] [1798549646.494459920] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-6] [WARN] [1798549646.494514490] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-8] [INFO] [1798549646.494823635] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-6] [INFO] [1798549646.494948869] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-5] [WARN] [1798549646.507950445] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-5] [INFO] [1798549646.508369582] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-7] [WARN] [1798549646.552962860] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-7] [INFO] [1798549646.553394074] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawn_entity.py-3] [ERROR] [1798549650.331420959] [spawn_entity]: Service /spawn_entity unavailable. Was Gazebo started with GazeboRosFactory?
-[spawn_entity.py-3] [ERROR] [1798549650.331904180] [spawn_entity]: Spawn service failed. Exiting.
-[ERROR] [spawn_entity.py-3]: process has died [pid 12871, exit code 1, cmd '/opt/ros/humble/lib/gazebo_ros/spawn_entity.py -topic /robot_description -entity dual_arm_m6_robot -x 0 -y 0 -z 0 --ros-args'].
-[spawner-4] [WARN] [1798549656.411692297] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-[spawner-4] [INFO] [1798549656.412155108] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-6] [WARN] [1798549656.508988187] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-8] [WARN] [1798549656.509197896] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-6] [INFO] [1798549656.509438760] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-8] [INFO] [1798549656.509591394] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-5] [WARN] [1798549656.522207001] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-5] [INFO] [1798549656.522528884] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-7] [WARN] [1798549656.567604251] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-7] [INFO] [1798549656.567962207] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-4] [WARN] [1798549666.426356411] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-[spawner-4] [INFO] [1798549666.426736340] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[INFO] [gzserver-1]: process started with pid [12862]
+[INFO] [robot_state_publisher-2]: process started with pid [12864]
+[INFO] [spawn_entity.py-3]: process started with pid [12866]
+[robot_state_publisher-2] [INFO] [1798550032.132839210] [robot_state_publisher]: got segment left_base_link
+[robot_state_publisher-2] [INFO] [1798550032.132980516] [robot_state_publisher]: got segment left_camera_link
+[robot_state_publisher-2] [INFO] [1798550032.132990166] [robot_state_publisher]: got segment left_finger_left
+[robot_state_publisher-2] [INFO] [1798550032.132996048] [robot_state_publisher]: got segment left_finger_right
+[robot_state_publisher-2] [INFO] [1798550032.133001648] [robot_state_publisher]: got segment left_gripper_base_link
+[robot_state_publisher-2] [INFO] [1798550032.133007216] [robot_state_publisher]: got segment left_link_1
+[robot_state_publisher-2] [INFO] [1798550032.133012773] [robot_state_publisher]: got segment left_link_2
+[robot_state_publisher-2] [INFO] [1798550032.133017988] [robot_state_publisher]: got segment left_link_3
+[robot_state_publisher-2] [INFO] [1798550032.133023262] [robot_state_publisher]: got segment left_link_4
+[robot_state_publisher-2] [INFO] [1798550032.133028292] [robot_state_publisher]: got segment left_link_5
+[robot_state_publisher-2] [INFO] [1798550032.133033320] [robot_state_publisher]: got segment left_tool0
+[robot_state_publisher-2] [INFO] [1798550032.133038495] [robot_state_publisher]: got segment overhead_camera_link
+[robot_state_publisher-2] [INFO] [1798550032.133044080] [robot_state_publisher]: got segment right_base_link
+[robot_state_publisher-2] [INFO] [1798550032.133049429] [robot_state_publisher]: got segment right_camera_link
+[robot_state_publisher-2] [INFO] [1798550032.133054823] [robot_state_publisher]: got segment right_finger_left
+[robot_state_publisher-2] [INFO] [1798550032.133060042] [robot_state_publisher]: got segment right_finger_right
+[robot_state_publisher-2] [INFO] [1798550032.133065297] [robot_state_publisher]: got segment right_gripper_base_link
+[robot_state_publisher-2] [INFO] [1798550032.133070591] [robot_state_publisher]: got segment right_link_1
+[robot_state_publisher-2] [INFO] [1798550032.133075926] [robot_state_publisher]: got segment right_link_2
+[robot_state_publisher-2] [INFO] [1798550032.133081145] [robot_state_publisher]: got segment right_link_3
+[robot_state_publisher-2] [INFO] [1798550032.133086249] [robot_state_publisher]: got segment right_link_4
+[robot_state_publisher-2] [INFO] [1798550032.133091384] [robot_state_publisher]: got segment right_link_5
+[robot_state_publisher-2] [INFO] [1798550032.133096446] [robot_state_publisher]: got segment right_tool0
+[robot_state_publisher-2] [INFO] [1798550032.133101672] [robot_state_publisher]: got segment world
+[gzserver-1] Gazebo multi-robot simulator, version 11.10.2
+[gzserver-1] Copyright (C) 2012 Open Source Robotics Foundation.
+[gzserver-1] Released under the Apache 2 License.
+[gzserver-1] http://gazebosim.org
+[gzserver-1] 
+[gzserver-1] [1;33m[Wrn] [gazebo_ros_init.cpp:178] [0m[1;33m
+[gzserver-1] #     # ####### ####### ###  #####  #######
+[gzserver-1] ##    # #     #    #     #  #     # #
+[gzserver-1] # #   # #     #    #     #  #       #
+[gzserver-1] #  #  # #     #    #     #  #       #####
+[gzserver-1] #   # # #     #    #     #  #       #
+[gzserver-1] #    ## #     #    #     #  #     # #
+[gzserver-1] #     # #######    #    ###  #####  #######
+[gzserver-1] 
+[gzserver-1] This version of Gazebo, now called Gazebo classic, reaches end-of-life
+[gzserver-1] in January 2025. Users are highly encouraged to migrate to the new Gazebo
+[gzserver-1] using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration?utm_source=gazebo_ros_pkgs&utm_medium=cli)
+[gzserver-1] 
+[gzserver-1] [0m[1;33m
+[spawn_entity.py-3] [INFO] [1798550032.483956445] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1798550032.484260099] [spawn_entity]: Loading entity published on topic /robot_description
+[spawn_entity.py-3] [INFO] [1798550032.485985840] [spawn_entity]: Waiting for entity xml on /robot_description
+[spawn_entity.py-3] [INFO] [1798550032.498152033] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1798550032.498520028] [spawn_entity]: Waiting for service /spawn_entity
+[gzserver-1] [1;32m[Msg] [0m[1;32mWaiting for master.[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mConnected to gazebo master @ [0m[1;32mhttp://127.0.0.1:11345[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mPublicized address: [0m[1;32m10.1.0.100[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mLoading world file [[0m[1;32m/tmp/m6_world_N0.sdf[0m[1;32m][0m[1;32m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;31m[Err] [ODEPhysics.cc:935] [0m[1;31mInvalid step type[[0m[1;31mquickstep[0m[1;31m][0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [ODEPhysics.cc:236] [0m[1;31mEXCEPTION: [0m[1;31mInvalid step type[quickstep
+[gzserver-1] [0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Server.cc:558] [0m[1;31mEXCEPTION: [0m[1;31mFailed to load the World
+[gzserver-1] Invalid step type[quickstep
+[gzserver-1] 
+[gzserver-1] [0m[1;31m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Server.cc:558] [0m[1;31mEXCEPTION: [0m[1;31mFailed to load the World
+[gzserver-1] Invalid step type[quickstep
+[gzserver-1] 
+[gzserver-1] [0m[1;31m
+[ERROR] [gzserver-1]: process has died [pid 12862, exit code 255, cmd 'gzserver /tmp/m6_world_N0.sdf -slibgazebo_ros_init.so -slibgazebo_ros_factory.so -slibgazebo_ros_force_system.so --verbose'].
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;36m[0m[1;32m[0m
+[gzserver-1] [0m[1;31m[0m[1;31m[0m[1;33m[0m[1;31m[0m
+[INFO] [spawner-4]: process started with pid [12947]
+[INFO] [spawner-5]: process started with pid [12949]
+[INFO] [spawner-6]: process started with pid [12951]
+[INFO] [spawner-7]: process started with pid [12953]
+[INFO] [spawner-8]: process started with pid [12955]
+[spawner-6] [INFO] [1798550038.826809739] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-4] [INFO] [1798550038.832649116] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-5] [INFO] [1798550038.892240350] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-8] [INFO] [1798550038.893971662] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
 --- gazebo_N0.log (tail 80) ---
-[spawner-4] [WARN] [1798549656.411692297] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-[spawner-4] [INFO] [1798549656.412155108] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-6] [WARN] [1798549656.508988187] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-8] [WARN] [1798549656.509197896] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-6] [INFO] [1798549656.509438760] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-8] [INFO] [1798549656.509591394] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-5] [WARN] [1798549656.522207001] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-5] [INFO] [1798549656.522528884] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-7] [WARN] [1798549656.567604251] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-7] [INFO] [1798549656.567962207] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-4] [WARN] [1798549666.426356411] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-[spawner-4] [INFO] [1798549666.426736340] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-8] [WARN] [1798549666.524044708] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-6] [WARN] [1798549666.524041473] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-6] [INFO] [1798549666.524503592] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-8] [INFO] [1798549666.524502401] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-5] [WARN] [1798549666.536076097] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-5] [INFO] [1798549666.536394045] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-7] [WARN] [1798549666.582443725] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-7] [INFO] [1798549666.582799598] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-4] [WARN] [1798549676.440597969] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-[spawner-4] [INFO] [1798549676.441043364] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-6] [WARN] [1798549676.539308602] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-8] [WARN] [1798549676.539306960] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-8] [INFO] [1798549676.539666187] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-6] [INFO] [1798549676.539755789] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-5] [WARN] [1798549676.550454473] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-5] [INFO] [1798549676.550902421] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-7] [WARN] [1798549676.596934127] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-7] [INFO] [1798549676.597367053] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-4] [WARN] [1798549686.455130328] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-[spawner-4] [INFO] [1798549686.455562673] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-6] [WARN] [1798549686.553759376] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-8] [WARN] [1798549686.553767057] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-8] [INFO] [1798549686.554105474] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-6] [INFO] [1798549686.554185062] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-5] [WARN] [1798549686.564796273] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-5] [INFO] [1798549686.565122463] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-7] [WARN] [1798549686.612166273] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-7] [INFO] [1798549686.612598288] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-4] [WARN] [1798549696.469518278] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-[spawner-4] [INFO] [1798549696.469903665] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-8] [WARN] [1798549696.568451475] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-6] [WARN] [1798549696.568568066] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-8] [INFO] [1798549696.568834348] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-6] [INFO] [1798549696.569000542] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-5] [WARN] [1798549696.579273216] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-5] [INFO] [1798549696.579599156] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-7] [WARN] [1798549696.627115371] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-7] [INFO] [1798549696.627548438] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-4] [WARN] [1798549706.484047105] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-[spawner-4] [INFO] [1798549706.484404320] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-6] [WARN] [1798549706.583225301] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-8] [WARN] [1798549706.583250999] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-8] [INFO] [1798549706.583584169] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-6] [INFO] [1798549706.583651878] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-5] [WARN] [1798549706.593924934] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-5] [INFO] [1798549706.594246117] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-7] [WARN] [1798549706.641944343] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-7] [INFO] [1798549706.642284473] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-4] [WARN] [1798549716.498818031] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-[spawner-4] [INFO] [1798549716.499168336] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-6] [WARN] [1798549716.598195933] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-8] [WARN] [1798549716.598191687] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-8] [INFO] [1798549716.598552498] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-6] [INFO] [1798549716.598625574] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-5] [WARN] [1798549716.608543377] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-5] [INFO] [1798549716.608894243] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-7] [WARN] [1798549716.656565553] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-7] [INFO] [1798549716.657025660] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-4] [WARN] [1798549726.513680823] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
-[spawner-4] [INFO] [1798549726.514137684] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-8] [WARN] [1798549726.613263492] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-6] [WARN] [1798549726.613264774] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-8] [INFO] [1798549726.613618123] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-6] [INFO] [1798549726.613690039] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-5] [WARN] [1798549726.623261522] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-5] [INFO] [1798549726.623689001] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-7] [WARN] [1798549726.671271006] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
-[spawner-7] [INFO] [1798549726.671738113] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-6] [WARN] [1798550068.870488847] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-6] [INFO] [1798550068.870800017] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-4] [WARN] [1798550068.873500930] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+[spawner-4] [INFO] [1798550068.873769644] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-5] [WARN] [1798550068.938057149] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-8] [WARN] [1798550068.938086306] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-7] [WARN] [1798550068.938494053] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-8] [INFO] [1798550068.938556991] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-5] [INFO] [1798550068.938568425] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-7] [INFO] [1798550068.938952023] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-6] [WARN] [1798550078.884830483] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-6] [INFO] [1798550078.885137909] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-4] [WARN] [1798550078.887001075] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+[spawner-4] [INFO] [1798550078.887357746] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-7] [WARN] [1798550078.952867973] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-7] [INFO] [1798550078.953290537] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-8] [WARN] [1798550078.953859334] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-5] [WARN] [1798550078.953859390] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-8] [INFO] [1798550078.954300859] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-5] [INFO] [1798550078.954307312] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-6] [WARN] [1798550088.899288864] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-6] [INFO] [1798550088.899792098] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-4] [WARN] [1798550088.900975319] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+[spawner-4] [INFO] [1798550088.901325948] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-7] [WARN] [1798550088.967864517] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-7] [INFO] [1798550088.968331315] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-8] [WARN] [1798550088.967977485] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-5] [WARN] [1798550088.968168318] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-8] [INFO] [1798550088.968472096] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-5] [INFO] [1798550088.968593375] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-6] [WARN] [1798550098.913951779] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-6] [INFO] [1798550098.914414175] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-4] [WARN] [1798550098.915115271] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+[spawner-4] [INFO] [1798550098.915536141] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-8] [WARN] [1798550098.982684478] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-7] [WARN] [1798550098.982858155] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-5] [WARN] [1798550098.982858164] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-8] [INFO] [1798550098.983087464] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-5] [INFO] [1798550098.983318225] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-7] [INFO] [1798550098.983318217] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-4] [WARN] [1798550108.928795869] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+[spawner-6] [WARN] [1798550108.928929751] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-6] [INFO] [1798550108.929379817] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-4] [INFO] [1798550108.929139902] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-5] [WARN] [1798550108.997273595] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-7] [WARN] [1798550108.997518039] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-8] [WARN] [1798550108.997518033] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-5] [INFO] [1798550108.997688742] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-8] [INFO] [1798550108.997949852] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-7] [INFO] [1798550108.997957716] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-6] [WARN] [1798550118.943602531] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-4] [WARN] [1798550118.943602568] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+[spawner-4] [INFO] [1798550118.944073004] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-6] [INFO] [1798550118.944076293] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-7] [WARN] [1798550119.012318648] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-5] [WARN] [1798550119.012504013] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-8] [WARN] [1798550119.012504001] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-7] [INFO] [1798550119.012751175] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-8] [INFO] [1798550119.012957286] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-5] [INFO] [1798550119.012958522] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-6] [WARN] [1798550128.958140220] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-4] [WARN] [1798550128.958402814] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+[spawner-6] [INFO] [1798550128.958556646] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-4] [INFO] [1798550128.958843907] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-8] [WARN] [1798550129.027524105] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-8] [INFO] [1798550129.028009570] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-7] [WARN] [1798550129.027681012] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-7] [INFO] [1798550129.028131701] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-5] [WARN] [1798550129.027680859] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-5] [INFO] [1798550129.028132989] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-6] [WARN] [1798550138.973175060] [spawner_right_arm_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-4] [WARN] [1798550138.973241063] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+[spawner-4] [INFO] [1798550138.973683898] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-6] [INFO] [1798550138.973699419] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-5] [WARN] [1798550139.042658675] [spawner_left_arm_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-7] [WARN] [1798550139.042716923] [spawner_left_gripper_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-8] [WARN] [1798550139.042716877] [spawner_right_gripper_controller]: Could not contact service /controller_manager/list_controllers
+[spawner-5] [INFO] [1798550139.043030763] [spawner_left_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-8] [INFO] [1798550139.043146141] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-7] [INFO] [1798550139.043151520] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
 --- runner_N0.log (tail 40) ---
