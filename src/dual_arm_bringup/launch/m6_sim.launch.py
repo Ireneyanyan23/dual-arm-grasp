@@ -51,7 +51,9 @@ def generate_launch_description():
                               description='World SDF (domain-specific depth noise)'),
         DeclareLaunchArgument('run_trials', default_value='true'),
         IncludeLaunchDescription(
-            PythonLaunchDescriptionSource([gazebo, 'launch', 'gazebo.launch.py']),
+            PythonLaunchDescriptionSource([
+                PathJoinSubstitution([gazebo, 'launch', 'gazebo.launch.py'])
+            ]),
             launch_arguments={'world': world_arg, 'gui': gui}.items(),
         ),
         Node(package='robot_state_publisher', executable='robot_state_publisher',

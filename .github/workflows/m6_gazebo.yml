@@ -18,6 +18,8 @@ jobs:
   gazebo-physics-replay:
     runs-on: ubuntu-22.04
     timeout-minutes: 180
+    env:
+      M6_TRIALS: ${{ inputs.trials }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,8 +34,6 @@ jobs:
 
       - name: Run N0-N3 Gazebo rigid-body trials
         shell: bash
-        env:
-          M6_TRIALS: ${{ inputs.trials }}
         run: bash scripts/m6_wsl_run.sh "$M6_TRIALS"
 
       - name: Upload M6 logs and results
@@ -45,9 +45,13 @@ jobs:
           if-no-files-found: warn
 
       - name: Commit real physics results back to master
-        if: always()
+        if: success() && hashFiles('experiments/m6_gazebo/results/m6_trials.jsonl') != ''
         shell: bash
         run: |
+          if [ ! -s experiments/m6_gazebo/results/m6_trials.jsonl ]; then
+            echo '[M6] Empty trial log; refusing to commit placeholder results.'
+            exit 1
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add experiments/m6_gazebo/results/
