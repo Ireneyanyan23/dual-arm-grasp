@@ -10,8 +10,10 @@ RESULTS="$REPO/experiments/m6_gazebo/results"
 mkdir -p "$RESULTS"
 : > "$RESULTS/m6_trials.jsonl"
 
+set +u  # ROS 2 setup scripts are incompatible with nounset
 source /opt/ros/humble/setup.bash
 source "$WS/install/setup.bash"
+set -u
 
 for DOMAIN in N0 N1 N2 N3; do
   echo "[M6] === Domain $DOMAIN ($TRIALS trials) ==="

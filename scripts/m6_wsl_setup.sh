@@ -37,7 +37,9 @@ sudo apt-get install -y --no-install-recommends \
   python3-colcon-common-extensions \
   python3-pytest python3-numpy
 
+set +u  # ROS 2 setup.bash references optional vars (AMENT_TRACE_SETUP_FILES etc.)
 source /opt/ros/humble/setup.bash
+set -u
 echo "[M6] Checking required ROS 2 packages..."
 for pkg in gazebo_ros gazebo_ros2_control controller_manager joint_trajectory_controller \
            moveit_ros_move_group xacro; do

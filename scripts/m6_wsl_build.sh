@@ -10,10 +10,12 @@ if [ ! -e "$WS/src/dual_arm_grasp" ]; then
   ln -s "$REPO_SRC" "$WS/src/dual_arm_grasp"
 fi
 
+set +u  # ROS 2 setup scripts are incompatible with nounset
 source /opt/ros/humble/setup.bash
 cd "$WS"
 colcon build --symlink-install --event-handlers console_direct+
 source install/setup.bash
+set -u
 
 echo "[M6] Verifying xacro expansion of M6 URDF..."
 xacro "$WS/src/dual_arm_grasp/src/dual_arm_description/urdf/m6_dual_arm.urdf.xacro" \
