@@ -3,7 +3,7 @@
      Aligned with experiments/m6_gazebo/config.py and L1 sim.py geometry.
      Adds ODE rigid-body dynamics, Coulomb friction, compliant (soft) contacts,
      D435i-like depth noise and wrist force/torque sensing. -->
-<sdf version="1.8">
+<sdf version="1.7">
   <world name="dual_arm_m6">
     <!-- ROS 2 Humble gazebo_ros service plugins (spawn/delete/get/set model state). -->
     <plugin filename="libgazebo_ros_factory.so" name="gazebo_ros_factory"/>

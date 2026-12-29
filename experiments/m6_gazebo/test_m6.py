@@ -72,7 +72,8 @@ class M6ConfigTests(unittest.TestCase):
 class M6WorldModelTests(unittest.TestCase):
     def test_sdf_world_is_valid_xml_with_required_physics(self):
         root = ET.parse(WORLD).getroot()
-        self.assertEqual(root.attrib['version'], '1.8')
+        # Gazebo Classic 11 (Ubuntu 22.04) supports up to SDF 1.7.
+        self.assertEqual(root.attrib['version'], '1.7')
         world = root.find('world')
         self.assertEqual(world.attrib['name'], m6.WORLD_NAME)
         phys = world.find('physics')
@@ -83,7 +84,8 @@ class M6WorldModelTests(unittest.TestCase):
         for token in ('<mu>0.80</mu>',
                       '<kp>5000000</kp>', '<kd>1000</kd>',
                       '<type>gaussian</type>', '<stddev>0.0008</stddev>',
-                      'libgazebo_ros_camera.so', 'source_tray', 'place_tray',
+                      'libgazebo_ros_camera.so', 'libgazebo_ros_factory.so',
+                      'libgazebo_ros_state.so', 'source_tray', 'place_tray',
                       'distractor_01', 'distractor_02'):
             self.assertIn(token, text)
 
@@ -101,6 +103,7 @@ class M6WorldModelTests(unittest.TestCase):
         ep = m6.generate_episodes('N0', 1)[0]
         xml = runner.episode_sdf(ep)
         root = ET.fromstring(xml)
+        self.assertEqual(root.attrib['version'], '1.7')
         model = root.find('model')
         self.assertEqual(model.attrib['name'], f"{ep['object_id']}_m6")
         self.assertAlmostEqual(float(model.findtext('link/inertial/mass')),

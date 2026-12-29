@@ -61,7 +61,7 @@ def episode_sdf(ep: dict) -> str:
     iyy = mass * (sx ** 2 + sz ** 2) / 12.0
     izz = mass * (sx ** 2 + sy ** 2) / 12.0
     return f'''<?xml version="1.0"?>
-<sdf version="1.8">
+<sdf version="1.7">
   <model name="{ep['object_id']}_m6">
     <pose>0 0 0 0 0 0</pose>
     <link name="link">
