@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双臂抓取控制系统 — 校招项目设计方案</title><style>
+:root{--bg:#ffffff;--fg:#1f2937;--muted:#6b7280;--border:#e5e7eb;--soft:#f8fafc;--blue:#1d4ed8;--blue-soft:#eff6ff;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.layout{display:flex;max-width:1440px;margin:0 auto}
+nav{width:250px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--border);background:var(--soft)}
+nav .title{font-weight:600;font-size:15px;margin-bottom:18px;color:var(--blue)}
+nav a{display:block;color:var(--muted);text-decoration:none;font-size:13px;padding:4px 8px;border-radius:6px;line-height:1.4}
+nav a:hover{background:var(--blue-soft);color:var(--blue)}
+nav a.lvl3{padding-left:20px;font-size:12px}
+main{flex:1;min-width:0;padding:36px 56px 80px}
+h1,h2,h3,h4{font-weight:600;line-height:1.35;margin:1.6em 0 .6em}
+h1{font-size:28px;margin-top:0;padding-bottom:14px;border-bottom:2px solid var(--blue)}
+h2{font-size:20px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3{font-size:16px}
+p{margin:.7em 0}
+ul,ol{margin:.6em 0 .6em 1.4em;padding:0}
+li{margin:.25em 0}
+code{background:var(--soft);border:1px solid var(--border);padding:1px 5px;border-radius:4px;font:13px/1.5 "SFMono-Regular",Consolas,monospace}
+pre{background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:8px;overflow-x:auto;font:13px/1.6 "SFMono-Regular",Consolas,monospace}
+pre code{background:none;border:none;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+tr:nth-child(even) td{background:#fcfdff}
+blockquote{margin:1em 0;padding:10px 16px;border-left:3px solid var(--warn);background:var(--warn-bg);color:#78350f;border-radius:0 6px 6px 0}
+blockquote p{margin:.3em 0}
+hr{border:none;border-top:1px solid var(--border);margin:2em 0}
+a{color:var(--blue)}
+@media(max-width:960px){nav{display:none}main{padding:24px 20px}}
+@media print{nav{display:none}main{padding:0}}
+</style></head><body><div class="layout"><nav><div class="title">目录 · DESIGN</div><a class="lvl2" href="#1-实验设定">1. 实验设定</a><a class="lvl2" href="#2-量化结果">2. 量化结果</a><a class="lvl2" href="#3-结论">3. 结论</a></nav><main><h1 id="l2-双臂并行分配实验报告">L2 双臂并行分配实验报告</h1>
+<h2 id="1-实验设定">1. 实验设定</h2>
+<ul><li>双臂对称工作站（左/右肩部 <code>(-0.34,-0.08,0.30)</code> / <code>(0.34,-0.08,0.30)</code>），每轮同时出现 3 个目标（左右料盘 + 中央共享区），双臂规划为<strong>单一场景</strong>。</li><li><strong>centralized</strong>：<code>core.allocate_parallel</code> 全局代价矩阵最优分配，包含 IK 裕度、行程与臂间交叉代价；<strong>independent</strong>：两臂各自贪心选最优，互不知晓对方决策（典型双 <code>move_group</code> 错误范式）。</li><li>配对 seed <code>20261228</code>，4 域 × 60 次 × 2 策略 = 480 次；域参数与 L1 一致。</li><li><strong>验证边界</strong>：运动学-抓取代理仿真；真实臂体碰撞与动力学需在 Gazebo 复跑。</li></ul>
+<h2 id="2-量化结果">2. 量化结果</h2>
+<table><thead><tr><th>策略</th><th>域</th><th>全目标成功率 (95% CI)</th><th>平均节拍 s</th><th>平均分配目标数</th><th>臂间干涉次数</th></tr></thead><tbody><tr><td>centralized</td><td>N0 标称环境</td><td>100.0% (94.0–100.0)</td><td>7.12</td><td>1.95</td><td>0</td></tr><tr><td>centralized</td><td>N1 轻度扰动</td><td>100.0% (94.0–100.0)</td><td>7.12</td><td>1.97</td><td>0</td></tr><tr><td>centralized</td><td>N2 中度扰动</td><td>73.3% (61.0–82.9)</td><td>7.12</td><td>1.98</td><td>0</td></tr><tr><td>centralized</td><td>N3 强压力扰动</td><td>13.3% (6.9–24.2)</td><td>10.72</td><td>1.98</td><td>0</td></tr><tr><td>independent</td><td>N0 标称环境</td><td>96.7% (88.6–99.1)</td><td>7.07</td><td>2.00</td><td>2</td></tr><tr><td>independent</td><td>N1 轻度扰动</td><td>96.7% (88.6–99.1)</td><td>7.07</td><td>2.00</td><td>2</td></tr><tr><td>independent</td><td>N2 中度扰动</td><td>70.0% (57.5–80.1)</td><td>7.07</td><td>2.00</td><td>2</td></tr><tr><td>independent</td><td>N3 强压力扰动</td><td>13.3% (6.9–24.2)</td><td>10.67</td><td>2.00</td><td>2</td></tr></tbody></table>
+<h2 id="3-结论">3. 结论</h2>
+<ul><li>全局代价矩阵分配把两臂天然分流到各自半区，避免共享走廊同时进入；独立贪心在中央目标出现时会把两臂都拉向同一侧，触发干涉与串行避碰等待，节拍与失败率上升。</li><li>下一步 L3：在双臂分配基础上加入越界目标的交接流程。</li></ul></main></div></body></html>

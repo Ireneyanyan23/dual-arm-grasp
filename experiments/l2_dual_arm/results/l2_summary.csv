@@ -1,0 +1,9 @@
+﻿policy,domain,trials,success_rate,success_ci95_low,success_ci95_high,mean_cycle_time_s,mean_assigned,cross_interference,collisions
+centralized,N0,60,100.0,93.98,100.0,7.12,1.95,0,0
+centralized,N1,60,100.0,93.98,100.0,7.12,1.97,0,0
+centralized,N2,60,73.33,60.99,82.87,7.12,1.98,0,0
+centralized,N3,60,13.33,6.91,24.17,10.72,1.98,0,0
+independent,N0,60,96.67,88.64,99.08,7.067,2.0,2,0
+independent,N1,60,96.67,88.64,99.08,7.067,2.0,2,0
+independent,N2,60,70.0,57.49,80.1,7.067,2.0,2,0
+independent,N3,60,13.33,6.91,24.17,10.667,2.0,2,0
