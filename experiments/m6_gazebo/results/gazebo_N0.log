@@ -1,42 +1,42 @@
-[INFO] [launch]: All log files can be found below /home/runner/.ros/log/2026-12-29-14-07-57-588797-runnervmqxpcs-13014
+[INFO] [launch]: All log files can be found below /home/runner/.ros/log/2026-12-29-15-12-30-255248-runnervmqxpcs-13530
 [INFO] [launch]: Default logging verbosity is set to INFO
-[INFO] [gzserver-1]: process started with pid [13037]
-[INFO] [robot_state_publisher-2]: process started with pid [13039]
-[INFO] [spawn_entity.py-3]: process started with pid [13041]
-[robot_state_publisher-2] [INFO] [1798553278.000390525] [robot_state_publisher]: got segment left_base_link
-[robot_state_publisher-2] [INFO] [1798553278.000502846] [robot_state_publisher]: got segment left_camera_link
-[robot_state_publisher-2] [INFO] [1798553278.000515379] [robot_state_publisher]: got segment left_finger_left
-[robot_state_publisher-2] [INFO] [1798553278.000524516] [robot_state_publisher]: got segment left_finger_right
-[robot_state_publisher-2] [INFO] [1798553278.000533292] [robot_state_publisher]: got segment left_gripper_base_link
-[robot_state_publisher-2] [INFO] [1798553278.000542349] [robot_state_publisher]: got segment left_link_1
-[robot_state_publisher-2] [INFO] [1798553278.000550705] [robot_state_publisher]: got segment left_link_2
-[robot_state_publisher-2] [INFO] [1798553278.000559221] [robot_state_publisher]: got segment left_link_3
-[robot_state_publisher-2] [INFO] [1798553278.000567617] [robot_state_publisher]: got segment left_link_4
-[robot_state_publisher-2] [INFO] [1798553278.000575672] [robot_state_publisher]: got segment left_link_5
-[robot_state_publisher-2] [INFO] [1798553278.000583577] [robot_state_publisher]: got segment left_tool0
-[robot_state_publisher-2] [INFO] [1798553278.000591672] [robot_state_publisher]: got segment overhead_camera_link
-[robot_state_publisher-2] [INFO] [1798553278.000600909] [robot_state_publisher]: got segment right_base_link
-[robot_state_publisher-2] [INFO] [1798553278.000610016] [robot_state_publisher]: got segment right_camera_link
-[robot_state_publisher-2] [INFO] [1798553278.000619344] [robot_state_publisher]: got segment right_finger_left
-[robot_state_publisher-2] [INFO] [1798553278.000627339] [robot_state_publisher]: got segment right_finger_right
-[robot_state_publisher-2] [INFO] [1798553278.000635895] [robot_state_publisher]: got segment right_gripper_base_link
-[robot_state_publisher-2] [INFO] [1798553278.000644170] [robot_state_publisher]: got segment right_link_1
-[robot_state_publisher-2] [INFO] [1798553278.000652806] [robot_state_publisher]: got segment right_link_2
-[robot_state_publisher-2] [INFO] [1798553278.000660992] [robot_state_publisher]: got segment right_link_3
-[robot_state_publisher-2] [INFO] [1798553278.000669718] [robot_state_publisher]: got segment right_link_4
-[robot_state_publisher-2] [INFO] [1798553278.000677983] [robot_state_publisher]: got segment right_link_5
-[robot_state_publisher-2] [INFO] [1798553278.000686419] [robot_state_publisher]: got segment right_tool0
-[robot_state_publisher-2] [INFO] [1798553278.000694284] [robot_state_publisher]: got segment world
-[spawn_entity.py-3] [INFO] [1798553278.370181115] [spawn_entity]: Spawn Entity started
-[spawn_entity.py-3] [INFO] [1798553278.370612573] [spawn_entity]: Loading entity published on topic /robot_description
-[spawn_entity.py-3] [INFO] [1798553278.372917611] [spawn_entity]: Waiting for entity xml on /robot_description
-[spawn_entity.py-3] [INFO] [1798553278.385645030] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
-[spawn_entity.py-3] [INFO] [1798553278.386189209] [spawn_entity]: Waiting for service /spawn_entity
+[INFO] [gzserver-1]: process started with pid [13553]
+[INFO] [robot_state_publisher-2]: process started with pid [13555]
+[INFO] [spawn_entity.py-3]: process started with pid [13557]
+[robot_state_publisher-2] [INFO] [1798557150.568482099] [robot_state_publisher]: got segment left_base_link
+[robot_state_publisher-2] [INFO] [1798557150.568580484] [robot_state_publisher]: got segment left_camera_link
+[robot_state_publisher-2] [INFO] [1798557150.568589507] [robot_state_publisher]: got segment left_finger_left
+[robot_state_publisher-2] [INFO] [1798557150.568595836] [robot_state_publisher]: got segment left_finger_right
+[robot_state_publisher-2] [INFO] [1798557150.568602086] [robot_state_publisher]: got segment left_gripper_base_link
+[robot_state_publisher-2] [INFO] [1798557150.568608595] [robot_state_publisher]: got segment left_link_1
+[robot_state_publisher-2] [INFO] [1798557150.568615175] [robot_state_publisher]: got segment left_link_2
+[robot_state_publisher-2] [INFO] [1798557150.568620763] [robot_state_publisher]: got segment left_link_3
+[robot_state_publisher-2] [INFO] [1798557150.568626642] [robot_state_publisher]: got segment left_link_4
+[robot_state_publisher-2] [INFO] [1798557150.568632510] [robot_state_publisher]: got segment left_link_5
+[robot_state_publisher-2] [INFO] [1798557150.568638349] [robot_state_publisher]: got segment left_tool0
+[robot_state_publisher-2] [INFO] [1798557150.568644218] [robot_state_publisher]: got segment overhead_camera_link
+[robot_state_publisher-2] [INFO] [1798557150.568650076] [robot_state_publisher]: got segment right_base_link
+[robot_state_publisher-2] [INFO] [1798557150.568655935] [robot_state_publisher]: got segment right_camera_link
+[robot_state_publisher-2] [INFO] [1798557150.568661733] [robot_state_publisher]: got segment right_finger_left
+[robot_state_publisher-2] [INFO] [1798557150.568667512] [robot_state_publisher]: got segment right_finger_right
+[robot_state_publisher-2] [INFO] [1798557150.568686450] [robot_state_publisher]: got segment right_gripper_base_link
+[robot_state_publisher-2] [INFO] [1798557150.568693420] [robot_state_publisher]: got segment right_link_1
+[robot_state_publisher-2] [INFO] [1798557150.568699739] [robot_state_publisher]: got segment right_link_2
+[robot_state_publisher-2] [INFO] [1798557150.568705398] [robot_state_publisher]: got segment right_link_3
+[robot_state_publisher-2] [INFO] [1798557150.568710836] [robot_state_publisher]: got segment right_link_4
+[robot_state_publisher-2] [INFO] [1798557150.568716624] [robot_state_publisher]: got segment right_link_5
+[robot_state_publisher-2] [INFO] [1798557150.568722313] [robot_state_publisher]: got segment right_tool0
+[robot_state_publisher-2] [INFO] [1798557150.568727801] [robot_state_publisher]: got segment world
+[spawn_entity.py-3] [INFO] [1798557150.873828545] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1798557150.874173644] [spawn_entity]: Loading entity published on topic /robot_description
 [gzserver-1] Gazebo multi-robot simulator, version 11.10.2
 [gzserver-1] Copyright (C) 2012 Open Source Robotics Foundation.
 [gzserver-1] Released under the Apache 2 License.
 [gzserver-1] http://gazebosim.org
 [gzserver-1] 
+[spawn_entity.py-3] [INFO] [1798557150.875875701] [spawn_entity]: Waiting for entity xml on /robot_description
+[spawn_entity.py-3] [INFO] [1798557150.887463488] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1798557150.887868705] [spawn_entity]: Waiting for service /spawn_entity
 [gzserver-1] [1;33m[Wrn] [gazebo_ros_init.cpp:178] [0m[1;33m
 [gzserver-1] #     # ####### ####### ###  #####  #######
 [gzserver-1] ##    # #     #    #     #  #     # #
@@ -53,212 +53,1353 @@
 [gzserver-1] [0m[1;33m
 [gzserver-1] [1;32m[Msg] [0m[1;32mWaiting for master.[0m[1;32m
 [gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mConnected to gazebo master @ [0m[1;32mhttp://127.0.0.1:11345[0m[1;32m
-[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mPublicized address: [0m[1;32m10.1.0.191[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mPublicized address: [0m[1;32m10.1.0.36[0m[1;32m
 [gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mLoading world file [[0m[1;32m/tmp/m6_world_N0.sdf[0m[1;32m][0m[1;32m
 [gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [PhysicsEngine.cc:248] [0m[1;33mSetParam failed for [[0m[1;33miterations[0m[1;33m] in physics engine [0m[1;33mode[0m[1;33m
 [gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [PresetManager.cc:82] [0m[1;33mCouldn't set parameter [[0m[1;33miterations[0m[1;33m] in physics engine[0m[1;33m
-[spawn_entity.py-3] [INFO] [1798553279.142018885] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-3] [INFO] [1798557151.643135633] [spawn_entity]: Calling service /spawn_entity
 [gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [Event.cc:61] [0m[1;33mWarning: Deleting a connection right after creation. [0m[1;33mMake sure to save the ConnectionPtr from a Connect call
-[gzserver-1] [0m[INFO] [1798553280.030276585] [m6.gazebo_ros_overhead_rgbd]: Publishing camera info to [/m6/overhead_depth/camera_info]
-[gzserver-1] [INFO] [1798553280.031173405] [m6.gazebo_ros_overhead_rgbd]: Publishing depth camera info to [/m6/overhead_depth/depth/camera_info]
-[gzserver-1] [INFO] [1798553280.031769732] [m6.gazebo_ros_overhead_rgbd]: Publishing pointcloud to [/m6/overhead_depth/points]
-[gzserver-1] [INFO] [1798553280.047524567] [gazebo_ros_state]: Publishing states of gazebo models at [/model_states]
-[gzserver-1] [INFO] [1798553280.048290502] [gazebo_ros_state]: Publishing states of gazebo links at [/link_states]
+[gzserver-1] [0m[INFO] [1798557152.563559975] [m6.gazebo_ros_overhead_rgbd]: Publishing camera info to [/m6/overhead_depth/camera_info]
+[gzserver-1] [INFO] [1798557152.564264914] [m6.gazebo_ros_overhead_rgbd]: Publishing depth camera info to [/m6/overhead_depth/depth/camera_info]
+[gzserver-1] [INFO] [1798557152.564636732] [m6.gazebo_ros_overhead_rgbd]: Publishing pointcloud to [/m6/overhead_depth/points]
+[gzserver-1] [INFO] [1798557152.576583287] [gazebo_ros_state]: Publishing states of gazebo models at [/model_states]
+[gzserver-1] [INFO] [1798557152.576956688] [gazebo_ros_state]: Publishing states of gazebo links at [/link_states]
 [gzserver-1] [1;33m[Wrn] [msgs.cc:1842] [0m[1;33mConversion of sensor type[[0m[1;33mforce_torque[0m[1;33m] not supported.[0m[1;33m
 [gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [msgs.cc:1842] [0m[1;33mConversion of sensor type[[0m[1;33mforce_torque[0m[1;33m] not supported.[0m[1;33m
 [gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [msgs.cc:1842] [0m[1;33mConversion of sensor type[[0m[1;33mforce_torque[0m[1;33m] not supported.[0m[1;33m
 [gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [msgs.cc:1842] [0m[1;33mConversion of sensor type[[0m[1;33mforce_torque[0m[1;33m] not supported.[0m[1;33m
-[spawn_entity.py-3] [INFO] [1798553280.206638973] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [dual_arm_m6_robot]
-[gzserver-1] [0m[1;33m[0m[1;33m[0m[INFO] [1798553280.229639818] [gazebo_ros2_control]: Loading gazebo_ros2_control plugin
-[gzserver-1] [INFO] [1798553280.235177945] [gazebo_ros2_control]: Starting gazebo_ros2_control plugin in namespace: /
-[gzserver-1] [INFO] [1798553280.235232247] [gazebo_ros2_control]: Starting gazebo_ros2_control plugin in ros 2 node: gazebo_ros2_control
-[gzserver-1] [INFO] [1798553280.238947997] [gazebo_ros2_control]: connected to service!! robot_state_publisher
-[gzserver-1] [INFO] [1798553280.239592519] [gazebo_ros2_control]: Received urdf from param server, parsing...
-[gzserver-1] [INFO] [1798553280.239651109] [gazebo_ros2_control]: Loading parameter files /home/runner/ws/install/dual_arm_control/share/dual_arm_control/config/controllers.yaml
-[gzserver-1] [INFO] [1798553280.249696816] [gazebo_ros2_control]: Loading joint: left_joint_1
-[gzserver-1] [INFO] [1798553280.249747039] [gazebo_ros2_control]: 	State:
-[gzserver-1] [INFO] [1798553280.249761978] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.249775984] [gazebo_ros2_control]: 		 velocity
-[gzserver-1] [INFO] [1798553280.249787145] [gazebo_ros2_control]: 	Command:
-[gzserver-1] [INFO] [1798553280.249797745] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.250192233] [gazebo_ros2_control]: Loading joint: left_joint_2
-[gzserver-1] [INFO] [1798553280.250215327] [gazebo_ros2_control]: 	State:
-[gzserver-1] [INFO] [1798553280.250226347] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.250236757] [gazebo_ros2_control]: 		 velocity
-[gzserver-1] [INFO] [1798553280.250253839] [gazebo_ros2_control]: 	Command:
-[gzserver-1] [INFO] [1798553280.250264519] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.250400714] [gazebo_ros2_control]: Loading joint: left_joint_3
-[gzserver-1] [INFO] [1798553280.250419699] [gazebo_ros2_control]: 	State:
-[gzserver-1] [INFO] [1798553280.250430670] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.250441069] [gazebo_ros2_control]: 		 velocity
-[gzserver-1] [INFO] [1798553280.250451599] [gazebo_ros2_control]: 	Command:
-[gzserver-1] [INFO] [1798553280.250461868] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.250587464] [gazebo_ros2_control]: Loading joint: left_joint_4
-[gzserver-1] [INFO] [1798553280.250607441] [gazebo_ros2_control]: 	State:
-[gzserver-1] [INFO] [1798553280.250618972] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.250629763] [gazebo_ros2_control]: 		 velocity
-[gzserver-1] [INFO] [1798553280.250640804] [gazebo_ros2_control]: 	Command:
-[gzserver-1] [INFO] [1798553280.250651303] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.251025814] [gazebo_ros2_control]: Loading joint: left_joint_5
-[gzserver-1] [INFO] [1798553280.251048387] [gazebo_ros2_control]: 	State:
-[gzserver-1] [INFO] [1798553280.251059718] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.251079265] [gazebo_ros2_control]: 		 velocity
-[gzserver-1] [INFO] [1798553280.251090285] [gazebo_ros2_control]: 	Command:
-[gzserver-1] [INFO] [1798553280.251101216] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.251258921] [gazebo_ros2_control]: Loading joint: left_joint_6
-[gzserver-1] [INFO] [1798553280.251279289] [gazebo_ros2_control]: 	State:
-[gzserver-1] [INFO] [1798553280.251290450] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.251300579] [gazebo_ros2_control]: 		 velocity
-[gzserver-1] [INFO] [1798553280.251311460] [gazebo_ros2_control]: 	Command:
-[gzserver-1] [INFO] [1798553280.251321448] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.251610049] [gazebo_ros2_control]: Loading joint: right_joint_1
-[gzserver-1] [INFO] [1798553280.251632952] [gazebo_ros2_control]: 	State:
-[gzserver-1] [INFO] [1798553280.251645746] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.251658580] [gazebo_ros2_control]: 		 velocity
-[gzserver-1] [INFO] [1798553280.251669640] [gazebo_ros2_control]: 	Command:
-[gzserver-1] [INFO] [1798553280.251680631] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.251905101] [gazebo_ros2_control]: Loading joint: right_joint_2
-[gzserver-1] [INFO] [1798553280.251955596] [gazebo_ros2_control]: 	State:
-[gzserver-1] [INFO] [1798553280.251971326] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.251983278] [gazebo_ros2_control]: 		 velocity
-[gzserver-1] [INFO] [1798553280.251994449] [gazebo_ros2_control]: 	Command:
-[gzserver-1] [INFO] [1798553280.252005820] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.252173745] [gazebo_ros2_control]: Loading joint: right_joint_3
-[gzserver-1] [INFO] [1798553280.252196908] [gazebo_ros2_control]: 	State:
-[gzserver-1] [INFO] [1798553280.252209071] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.252227485] [gazebo_ros2_control]: 		 velocity
-[gzserver-1] [INFO] [1798553280.252239307] [gazebo_ros2_control]: 	Command:
-[gzserver-1] [INFO] [1798553280.252250669] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.252406751] [gazebo_ros2_control]: Loading joint: right_joint_4
-[gzserver-1] [INFO] [1798553280.252427771] [gazebo_ros2_control]: 	State:
-[gzserver-1] [INFO] [1798553280.252439863] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.252451255] [gazebo_ros2_control]: 		 velocity
-[gzserver-1] [INFO] [1798553280.252462465] [gazebo_ros2_control]: 	Command:
-[gzserver-1] [INFO] [1798553280.252473476] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.252646550] [gazebo_ros2_control]: Loading joint: right_joint_5
-[gzserver-1] [INFO] [1798553280.252667941] [gazebo_ros2_control]: 	State:
-[gzserver-1] [INFO] [1798553280.252679752] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.252691254] [gazebo_ros2_control]: 		 velocity
-[gzserver-1] [INFO] [1798553280.252703457] [gazebo_ros2_control]: 	Command:
-[gzserver-1] [INFO] [1798553280.252714037] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.252930993] [gazebo_ros2_control]: Loading joint: right_joint_6
-[gzserver-1] [INFO] [1798553280.252955639] [gazebo_ros2_control]: 	State:
-[gzserver-1] [INFO] [1798553280.252967672] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.252979244] [gazebo_ros2_control]: 		 velocity
-[gzserver-1] [INFO] [1798553280.252990064] [gazebo_ros2_control]: 	Command:
-[gzserver-1] [INFO] [1798553280.253003569] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.253214494] [gazebo_ros2_control]: Loading joint: left_finger_left_joint
-[gzserver-1] [INFO] [1798553280.253237177] [gazebo_ros2_control]: 	State:
-[gzserver-1] [INFO] [1798553280.253250933] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.253263205] [gazebo_ros2_control]: 		 velocity
-[gzserver-1] [INFO] [1798553280.253275519] [gazebo_ros2_control]: 	Command:
-[gzserver-1] [INFO] [1798553280.253286820] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.253478138] [gazebo_ros2_control]: Loading joint: left_finger_right_joint
-[gzserver-1] [INFO] [1798553280.253500620] [gazebo_ros2_control]: 	State:
-[gzserver-1] [INFO] [1798553280.253512973] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.253525096] [gazebo_ros2_control]: 		 velocity
-[gzserver-1] [INFO] [1798553280.253536918] [gazebo_ros2_control]: 	Command:
-[gzserver-1] [INFO] [1798553280.253548199] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.253705354] [gazebo_ros2_control]: Loading joint: right_finger_left_joint
-[gzserver-1] [INFO] [1798553280.253726353] [gazebo_ros2_control]: 	State:
-[gzserver-1] [INFO] [1798553280.253737794] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.253750348] [gazebo_ros2_control]: 		 velocity
-[gzserver-1] [INFO] [1798553280.253761499] [gazebo_ros2_control]: 	Command:
-[gzserver-1] [INFO] [1798553280.253772469] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.253993844] [gazebo_ros2_control]: Loading joint: right_finger_right_joint
-[gzserver-1] [INFO] [1798553280.254017478] [gazebo_ros2_control]: 	State:
-[gzserver-1] [INFO] [1798553280.254030042] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.254041113] [gazebo_ros2_control]: 		 velocity
-[gzserver-1] [INFO] [1798553280.254052113] [gazebo_ros2_control]: 	Command:
-[gzserver-1] [INFO] [1798553280.254063705] [gazebo_ros2_control]: 		 position
-[gzserver-1] [INFO] [1798553280.254305488] [resource_manager]: Initialize hardware 'DualArmSystem' 
-[gzserver-1] [INFO] [1798553280.254492608] [resource_manager]: Successful initialization of hardware 'DualArmSystem'
-[gzserver-1] [INFO] [1798553280.254661956] [resource_manager]: 'configure' hardware 'DualArmSystem' 
-[gzserver-1] [INFO] [1798553280.254677595] [resource_manager]: Successful 'configure' of hardware 'DualArmSystem'
-[gzserver-1] [INFO] [1798553280.254695949] [resource_manager]: 'activate' hardware 'DualArmSystem' 
-[gzserver-1] [INFO] [1798553280.254706148] [resource_manager]: Successful 'activate' of hardware 'DualArmSystem'
-[gzserver-1] [INFO] [1798553280.254812758] [gazebo_ros2_control]: Loading controller_manager
-[gzserver-1] [WARN] [1798553280.275515161] [gazebo_ros2_control]:  Desired controller update period (0.01 s) is slower than the gazebo simulation period (0.001 s).
-[gzserver-1] [INFO] [1798553280.275719214] [gazebo_ros2_control]: Loaded gazebo_ros2_control.
-[gzserver-1] [INFO] [1798553280.287060844] [m6.gazebo_ros_left_ft]: ft_sensor plugin reporting wrench values to the frame [left_tool0]
-[gzserver-1] [INFO] [1798553280.288262685] [m6.gazebo_ros_left_ft]: Publishing wrenches on topic [/m6/wrench]
-[gzserver-1] [INFO] [1798553280.294199014] [m6.gazebo_ros_right_ft]: ft_sensor plugin reporting wrench values to the frame [right_tool0]
-[gzserver-1] [INFO] [1798553280.294499608] [m6.gazebo_ros_right_ft]: Publishing wrenches on topic [/m6/wrench]
-[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 13041]
-[INFO] [spawner-4]: process started with pid [13135]
-[INFO] [spawner-5]: process started with pid [13137]
-[INFO] [spawner-6]: process started with pid [13139]
-[INFO] [spawner-7]: process started with pid [13141]
-[INFO] [spawner-8]: process started with pid [13143]
-[spawner-8] [INFO] [1798553284.782481347] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[gzserver-1] [INFO] [1798553285.307727530] [controller_manager]: Loading controller 'left_arm_controller'
-[gzserver-1] [WARN] [1798553285.339704451] [left_arm_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
-[gzserver-1] [INFO] [1798553285.357943910] [controller_manager]: Loading controller 'joint_state_broadcaster'
-[gzserver-1] [INFO] [1798553285.385515436] [controller_manager]: Loading controller 'right_gripper_controller'
-[spawner-5] [INFO] [1798553285.386567517] [spawner_left_arm_controller]: [94mLoaded [1mleft_arm_controller[0m
-[gzserver-1] [WARN] [1798553285.406297636] [right_gripper_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
-[gzserver-1] [INFO] [1798553285.412034680] [controller_manager]: Configuring controller 'left_arm_controller'
-[gzserver-1] [INFO] [1798553285.412547620] [left_arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
-[gzserver-1] [INFO] [1798553285.412589078] [left_arm_controller]: Command interfaces are [position] and state interfaces are [position velocity].
-[gzserver-1] [INFO] [1798553285.412642939] [left_arm_controller]: Using 'splines' interpolation method.
-[spawner-8] [INFO] [1798553285.413483376] [spawner_right_gripper_controller]: [94mLoaded [1mright_gripper_controller[0m
-[gzserver-1] [INFO] [1798553285.416284727] [left_arm_controller]: Controller state will be published at 50.00 Hz.
-[gzserver-1] [INFO] [1798553285.426643821] [left_arm_controller]: Action status changes will be monitored at 20.00 Hz.
-[gzserver-1] [INFO] [1798553285.437647503] [controller_manager]: Loading controller 'right_arm_controller'
-[spawner-4] [INFO] [1798553285.439295635] [spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
-[gzserver-1] [WARN] [1798553285.459436391] [right_arm_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
-[gzserver-1] [INFO] [1798553285.461422259] [controller_manager]: Configuring controller 'right_gripper_controller'
-[gzserver-1] [INFO] [1798553285.461532846] [right_gripper_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
-[gzserver-1] [INFO] [1798553285.461554857] [right_gripper_controller]: Command interfaces are [position] and state interfaces are [position].
-[gzserver-1] [INFO] [1798553285.461572661] [right_gripper_controller]: Using 'splines' interpolation method.
-[gzserver-1] [INFO] [1798553285.462086563] [right_gripper_controller]: Controller state will be published at 50.00 Hz.
-[gzserver-1] [INFO] [1798553285.465166028] [right_gripper_controller]: Action status changes will be monitored at 20.00 Hz.
-[gzserver-1] [INFO] [1798553285.480143710] [controller_manager]: Loading controller 'left_gripper_controller'
-[spawner-6] [INFO] [1798553285.501825266] [spawner_right_arm_controller]: [94mLoaded [1mright_arm_controller[0m
-[gzserver-1] [WARN] [1798553285.503905067] [left_gripper_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
-[gzserver-1] [INFO] [1798553285.507420699] [controller_manager]: Configuring controller 'right_arm_controller'
-[gzserver-1] [INFO] [1798553285.507613179] [right_arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
-[gzserver-1] [INFO] [1798553285.507639158] [right_arm_controller]: Command interfaces are [position] and state interfaces are [position velocity].
-[gzserver-1] [INFO] [1798553285.507658003] [right_arm_controller]: Using 'splines' interpolation method.
-[gzserver-1] [INFO] [1798553285.508194828] [right_arm_controller]: Controller state will be published at 50.00 Hz.
-[gzserver-1] [INFO] [1798553285.510501026] [right_arm_controller]: Action status changes will be monitored at 20.00 Hz.
-[spawner-7] [INFO] [1798553285.536259965] [spawner_left_gripper_controller]: [94mLoaded [1mleft_gripper_controller[0m
-[gzserver-1] [INFO] [1798553285.546119223] [controller_manager]: Configuring controller 'joint_state_broadcaster'
-[gzserver-1] [INFO] [1798553285.546212969] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
-[spawner-8] [INFO] [1798553285.547744747] [spawner_right_gripper_controller]: [92mConfigured and activated [1mright_gripper_controller[0m
-[gzserver-1] [INFO] [1798553285.575283285] [controller_manager]: Configuring controller 'left_gripper_controller'
-[gzserver-1] [INFO] [1798553285.575417597] [left_gripper_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
-[gzserver-1] [INFO] [1798553285.575437714] [left_gripper_controller]: Command interfaces are [position] and state interfaces are [position].
-[gzserver-1] [INFO] [1798553285.575453073] [left_gripper_controller]: Using 'splines' interpolation method.
-[gzserver-1] [INFO] [1798553285.576222253] [left_gripper_controller]: Controller state will be published at 50.00 Hz.
-[spawner-5] [INFO] [1798553285.576495435] [spawner_left_arm_controller]: [92mConfigured and activated [1mleft_arm_controller[0m
-[gzserver-1] [INFO] [1798553285.579307550] [left_gripper_controller]: Action status changes will be monitored at 20.00 Hz.
-[gzserver-1] [1;33m[Wrn] [Publisher.cc:135] [0m[1;33mQueue limit reached for topic [0m[1;33m/gazebo/dual_arm_m6/pose/local/info[0m[1;33m, deleting message. [0m[1;33mThis warning is printed only once.[0m[1;33m
-[spawner-6] [INFO] [1798553285.620318886] [spawner_right_arm_controller]: [92mConfigured and activated [1mright_arm_controller[0m
-[spawner-7] [INFO] [1798553285.641033635] [spawner_left_gripper_controller]: [92mConfigured and activated [1mleft_gripper_controller[0m
-[spawner-4] [INFO] [1798553285.662207505] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mjoint_state_broadcaster[0m
-[INFO] [spawner-8]: process has finished cleanly [pid 13143]
-[INFO] [spawner-5]: process has finished cleanly [pid 13137]
-[INFO] [spawner-6]: process has finished cleanly [pid 13139]
-[INFO] [spawner-7]: process has finished cleanly [pid 13141]
-[INFO] [spawner-4]: process has finished cleanly [pid 13135]
-[gzserver-1] [0m[1;33m[0m[1;33m[0m[INFO] [1798553298.599125654] [controller_manager]: Configuring controller 'left_arm_controller'
-[gzserver-1] [ERROR] [1798553298.599204302] [controller_manager]: Controller 'left_arm_controller' can not be configured from 'active' state.
-[gzserver-1] [INFO] [1798553298.905535582] [controller_manager]: Configuring controller 'left_gripper_controller'
-[gzserver-1] [ERROR] [1798553298.905607997] [controller_manager]: Controller 'left_gripper_controller' can not be configured from 'active' state.
-[gzserver-1] [INFO] [1798553299.321812063] [controller_manager]: Configuring controller 'right_arm_controller'
-[gzserver-1] [ERROR] [1798553299.321908564] [controller_manager]: Controller 'right_arm_controller' can not be configured from 'active' state.
-[gzserver-1] [INFO] [1798553299.345357384] [controller_manager]: Configuring controller 'right_gripper_controller'
-[gzserver-1] [ERROR] [1798553299.345416986] [controller_manager]: Controller 'right_gripper_controller' can not be configured from 'active' state.
-[gzserver-1] [INFO] [1798553299.369610421] [controller_manager]: Configuring controller 'joint_state_broadcaster'
-[gzserver-1] [ERROR] [1798553299.369662759] [controller_manager]: Controller 'joint_state_broadcaster' can not be configured from 'active' state.
-[gzserver-1] [INFO] [1798553306.087479937] [controller_manager]: Configuring controller 'joint_state_broadcaster'
-[gzserver-1] [ERROR] [1798553306.087543966] [controller_manager]: Controller 'joint_state_broadcaster' can not be configured from 'active' state.
-[gzserver-1] [INFO] [1798553306.271617099] [controller_manager]: Configuring controller 'left_gripper_controller'
-[gzserver-1] [ERROR] [1798553306.271680518] [controller_manager]: Controller 'left_gripper_controller' can not be configured from 'active' state.
-[gzserver-1] [INFO] [1798553306.378417913] [controller_manager]: Configuring controller 'right_arm_controller'
-[gzserver-1] [ERROR] [1798553306.378472886] [controller_manager]: Controller 'right_arm_controller' can not be configured from 'active' state.
-[gzserver-1] [INFO] [1798553306.463211880] [controller_manager]: Configuring controller 'right_gripper_controller'
-[gzserver-1] [ERROR] [1798553306.463266913] [controller_manager]: Controller 'right_gripper_controller' can not be configured from 'active' state.
-[gzserver-1] [INFO] [1798553306.577452118] [controller_manager]: Configuring controller 'left_arm_controller'
-[gzserver-1] [ERROR] [1798553306.577523662] [controller_manager]: Controller 'left_arm_controller' can not be configured from 'active' state.
+[spawn_entity.py-3] [INFO] [1798557152.704544764] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [dual_arm_m6_robot]
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[INFO] [1798557152.720613779] [gazebo_ros2_control]: Loading gazebo_ros2_control plugin
+[gzserver-1] [INFO] [1798557152.725348957] [gazebo_ros2_control]: Starting gazebo_ros2_control plugin in namespace: /
+[gzserver-1] [INFO] [1798557152.725415525] [gazebo_ros2_control]: Starting gazebo_ros2_control plugin in ros 2 node: gazebo_ros2_control
+[gzserver-1] [INFO] [1798557152.728144056] [gazebo_ros2_control]: connected to service!! robot_state_publisher
+[gzserver-1] [INFO] [1798557152.729886214] [gazebo_ros2_control]: Received urdf from param server, parsing...
+[gzserver-1] [INFO] [1798557152.729932952] [gazebo_ros2_control]: Loading parameter files /home/runner/ws/install/dual_arm_control/share/dual_arm_control/config/controllers.yaml
+[gzserver-1] [INFO] [1798557152.737754919] [gazebo_ros2_control]: Loading joint: left_joint_1
+[gzserver-1] [INFO] [1798557152.737784924] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1798557152.737794518] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.737804322] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1798557152.737811773] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1798557152.737820015] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.737979150] [gazebo_ros2_control]: Loading joint: left_joint_2
+[gzserver-1] [INFO] [1798557152.737989084] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1798557152.737996215] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738003936] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1798557152.738011037] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1798557152.738018017] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738085396] [gazebo_ros2_control]: Loading joint: left_joint_3
+[gzserver-1] [INFO] [1798557152.738093328] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1798557152.738100368] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738108200] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1798557152.738115020] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1798557152.738121850] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738186525] [gazebo_ros2_control]: Loading joint: left_joint_4
+[gzserver-1] [INFO] [1798557152.738194237] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1798557152.738201217] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738208047] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1798557152.738214937] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1798557152.738221727] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738278831] [gazebo_ros2_control]: Loading joint: left_joint_5
+[gzserver-1] [INFO] [1798557152.738286282] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1798557152.738293513] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738301795] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1798557152.738309036] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1798557152.738315886] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738376686] [gazebo_ros2_control]: Loading joint: left_joint_6
+[gzserver-1] [INFO] [1798557152.738386130] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1798557152.738390887] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738395573] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1798557152.738400721] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1798557152.738405698] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738447480] [gazebo_ros2_control]: Loading joint: right_joint_1
+[gzserver-1] [INFO] [1798557152.738452808] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1798557152.738457575] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738462392] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1798557152.738467099] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1798557152.738472056] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738523963] [gazebo_ros2_control]: Loading joint: right_joint_2
+[gzserver-1] [INFO] [1798557152.738551613] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1798557152.738556621] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738561708] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1798557152.738566435] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1798557152.738571423] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738623680] [gazebo_ros2_control]: Loading joint: right_joint_3
+[gzserver-1] [INFO] [1798557152.738629428] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1798557152.738634435] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738640795] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1798557152.738645482] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1798557152.738650058] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738713762] [gazebo_ros2_control]: Loading joint: right_joint_4
+[gzserver-1] [INFO] [1798557152.738722385] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1798557152.738727392] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738732290] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1798557152.738737057] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1798557152.738741874] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738778548] [gazebo_ros2_control]: Loading joint: right_joint_5
+[gzserver-1] [INFO] [1798557152.738783956] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1798557152.738788643] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738793570] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1798557152.738797996] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1798557152.738802493] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738835902] [gazebo_ros2_control]: Loading joint: right_joint_6
+[gzserver-1] [INFO] [1798557152.738841120] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1798557152.738846999] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738851646] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1798557152.738856172] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1798557152.738860789] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738889972] [gazebo_ros2_control]: Loading joint: left_finger_left_joint
+[gzserver-1] [INFO] [1798557152.738895190] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1798557152.738900257] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738905575] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1798557152.738910312] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1798557152.738914969] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738964292] [gazebo_ros2_control]: Loading joint: left_finger_right_joint
+[gzserver-1] [INFO] [1798557152.738969920] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1798557152.738974827] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.738979514] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1798557152.738984421] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1798557152.738989449] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.739028997] [gazebo_ros2_control]: Loading joint: right_finger_left_joint
+[gzserver-1] [INFO] [1798557152.739034325] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1798557152.739039152] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.739044099] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1798557152.739048816] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1798557152.739053613] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.739092811] [gazebo_ros2_control]: Loading joint: right_finger_right_joint
+[gzserver-1] [INFO] [1798557152.739097908] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1798557152.739102786] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.739107503] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1798557152.739112260] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1798557152.739117027] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1798557152.739184416] [resource_manager]: Initialize hardware 'DualArmSystem' 
+[gzserver-1] [INFO] [1798557152.739279446] [resource_manager]: Successful initialization of hardware 'DualArmSystem'
+[gzserver-1] [INFO] [1798557152.739341838] [resource_manager]: 'configure' hardware 'DualArmSystem' 
+[gzserver-1] [INFO] [1798557152.739348227] [resource_manager]: Successful 'configure' of hardware 'DualArmSystem'
+[gzserver-1] [INFO] [1798557152.739356760] [resource_manager]: 'activate' hardware 'DualArmSystem' 
+[gzserver-1] [INFO] [1798557152.739362048] [resource_manager]: Successful 'activate' of hardware 'DualArmSystem'
+[gzserver-1] [INFO] [1798557152.739425191] [gazebo_ros2_control]: Loading controller_manager
+[gzserver-1] [WARN] [1798557152.755875142] [gazebo_ros2_control]:  Desired controller update period (0.01 s) is slower than the gazebo simulation period (0.001 s).
+[gzserver-1] [INFO] [1798557152.756017803] [gazebo_ros2_control]: Loaded gazebo_ros2_control.
+[gzserver-1] [INFO] [1798557152.764191683] [m6.gazebo_ros_left_ft]: ft_sensor plugin reporting wrench values to the frame [left_tool0]
+[gzserver-1] [INFO] [1798557152.765098149] [m6.gazebo_ros_left_ft]: Publishing wrenches on topic [/m6/wrench]
+[gzserver-1] [INFO] [1798557152.769297287] [m6.gazebo_ros_right_ft]: ft_sensor plugin reporting wrench values to the frame [right_tool0]
+[gzserver-1] [INFO] [1798557152.769567405] [m6.gazebo_ros_right_ft]: Publishing wrenches on topic [/m6/wrench]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 13557]
+[INFO] [spawner-4]: process started with pid [13654]
+[INFO] [spawner-5]: process started with pid [13656]
+[INFO] [spawner-6]: process started with pid [13658]
+[INFO] [spawner-7]: process started with pid [13660]
+[INFO] [spawner-8]: process started with pid [13662]
+[gzserver-1] [INFO] [1798557156.978271396] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[spawner-4] [INFO] [1798557157.075622839] [spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
+[gzserver-1] [INFO] [1798557157.079162736] [controller_manager]: Configuring controller 'joint_state_broadcaster'
+[gzserver-1] [INFO] [1798557157.079527894] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[spawner-7] [INFO] [1798557157.147304383] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[gzserver-1] [INFO] [1798557157.225207766] [controller_manager]: Loading controller 'left_arm_controller'
+[spawner-6] [INFO] [1798557157.229143632] [spawner_right_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-4] [INFO] [1798557157.231783787] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mjoint_state_broadcaster[0m
+[spawner-8] [INFO] [1798557157.246992640] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[gzserver-1] [WARN] [1798557157.316042676] [left_arm_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
+[spawner-5] [INFO] [1798557157.345385577] [spawner_left_arm_controller]: [94mLoaded [1mleft_arm_controller[0m
+[gzserver-1] [INFO] [1798557157.349103897] [controller_manager]: Configuring controller 'left_arm_controller'
+[gzserver-1] [INFO] [1798557157.349370830] [left_arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gzserver-1] [INFO] [1798557157.349415807] [left_arm_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[gzserver-1] [INFO] [1798557157.349469115] [left_arm_controller]: Using 'splines' interpolation method.
+[gzserver-1] [INFO] [1798557157.352067054] [left_arm_controller]: Controller state will be published at 50.00 Hz.
+[gzserver-1] [INFO] [1798557157.355496813] [left_arm_controller]: Action status changes will be monitored at 20.00 Hz.
+[spawner-5] [INFO] [1798557157.385456378] [spawner_left_arm_controller]: [92mConfigured and activated [1mleft_arm_controller[0m
+[INFO] [spawner-4]: process has finished cleanly [pid 13654]
+[gzserver-1] [INFO] [1798557157.482609058] [controller_manager]: Loading controller 'right_arm_controller'
+[gzserver-1] [WARN] [1798557157.512836673] [right_arm_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
+[gzserver-1] [INFO] [1798557157.522891961] [controller_manager]: Loading controller 'left_gripper_controller'
+[spawner-6] [INFO] [1798557157.523790130] [spawner_right_arm_controller]: [94mLoaded [1mright_arm_controller[0m
+[gzserver-1] [WARN] [1798557157.533260050] [left_gripper_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
+[INFO] [spawner-5]: process has finished cleanly [pid 13656]
+[gzserver-1] [INFO] [1798557157.548004264] [controller_manager]: Configuring controller 'right_arm_controller'
+[gzserver-1] [INFO] [1798557157.548211349] [right_arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gzserver-1] [INFO] [1798557157.548233922] [right_arm_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[gzserver-1] [INFO] [1798557157.548249775] [right_arm_controller]: Using 'splines' interpolation method.
+[gzserver-1] [INFO] [1798557157.548943197] [right_arm_controller]: Controller state will be published at 50.00 Hz.
+[gzserver-1] [INFO] [1798557157.553611882] [right_arm_controller]: Action status changes will be monitored at 20.00 Hz.
+[spawner-7] [INFO] [1798557157.553070449] [spawner_left_gripper_controller]: [94mLoaded [1mleft_gripper_controller[0m
+[gzserver-1] [INFO] [1798557157.564898675] [controller_manager]: Configuring controller 'left_gripper_controller'
+[gzserver-1] [INFO] [1798557157.564982328] [left_gripper_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gzserver-1] [INFO] [1798557157.564994586] [left_gripper_controller]: Command interfaces are [position] and state interfaces are [position].
+[gzserver-1] [INFO] [1798557157.565004551] [left_gripper_controller]: Using 'splines' interpolation method.
+[gzserver-1] [INFO] [1798557157.565519079] [left_gripper_controller]: Controller state will be published at 50.00 Hz.
+[gzserver-1] [INFO] [1798557157.566765506] [left_gripper_controller]: Action status changes will be monitored at 20.00 Hz.
+[spawner-6] [INFO] [1798557157.586584182] [spawner_right_arm_controller]: [92mConfigured and activated [1mright_arm_controller[0m
+[spawner-7] [INFO] [1798557157.611450687] [spawner_left_gripper_controller]: [92mConfigured and activated [1mleft_gripper_controller[0m
+[INFO] [spawner-6]: process has finished cleanly [pid 13658]
+[gzserver-1] [INFO] [1798557157.752564400] [controller_manager]: Loading controller 'right_gripper_controller'
+[gzserver-1] [WARN] [1798557157.761660585] [right_gripper_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
+[spawner-8] [INFO] [1798557157.768988419] [spawner_right_gripper_controller]: [94mLoaded [1mright_gripper_controller[0m
+[gzserver-1] [INFO] [1798557157.770355388] [controller_manager]: Configuring controller 'right_gripper_controller'
+[gzserver-1] [INFO] [1798557157.770441064] [right_gripper_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gzserver-1] [INFO] [1798557157.770455045] [right_gripper_controller]: Command interfaces are [position] and state interfaces are [position].
+[gzserver-1] [INFO] [1798557157.770466592] [right_gripper_controller]: Using 'splines' interpolation method.
+[gzserver-1] [INFO] [1798557157.772174925] [right_gripper_controller]: Controller state will be published at 50.00 Hz.
+[gzserver-1] [INFO] [1798557157.774788146] [right_gripper_controller]: Action status changes will be monitored at 20.00 Hz.
+[INFO] [spawner-7]: process has finished cleanly [pid 13660]
+[spawner-8] [INFO] [1798557157.799259022] [spawner_right_gripper_controller]: [92mConfigured and activated [1mright_gripper_controller[0m
+[INFO] [spawner-8]: process has finished cleanly [pid 13662]
+[gzserver-1] [INFO] [1798557159.220422025] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557159.220541790] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557160.037843955] [tolerances]: State tolerances failed for joint 0:
+[gzserver-1] [ERROR] [1798557160.037888471] [tolerances]: Position Error: 0.107543, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557160.037903453] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557160.072930360] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557160.072993693] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557160.073709783] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557160.073735671] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557160.196413434] [tolerances]: State tolerances failed for joint 0:
+[gzserver-1] [ERROR] [1798557160.196453233] [tolerances]: Position Error: 0.127928, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557160.196470218] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557160.225132880] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557160.225172007] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557160.837811670] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557160.837864838] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557161.324268927] [tolerances]: State tolerances failed for joint 0:
+[gzserver-1] [ERROR] [1798557161.324308656] [tolerances]: Position Error: -0.239748, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557161.324323728] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557161.339196093] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557161.339231705] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557161.339846366] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557161.339872565] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557161.942938504] [tolerances]: State tolerances failed for joint 1:
+[gzserver-1] [ERROR] [1798557161.942983190] [tolerances]: Position Error: 0.101688, Position Tolerance: 0.050000
+[gzserver-1] [ERROR] [1798557161.942994647] [tolerances]: State tolerances failed for joint 2:
+[gzserver-1] [ERROR] [1798557161.943001607] [tolerances]: Position Error: 0.206421, Position Tolerance: 0.050000
+[gzserver-1] [ERROR] [1798557161.943009689] [tolerances]: State tolerances failed for joint 3:
+[gzserver-1] [ERROR] [1798557161.943016299] [tolerances]: Position Error: 0.066486, Position Tolerance: 0.050000
+[gzserver-1] [ERROR] [1798557161.943024430] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557161.943031421] [tolerances]: Position Error: -0.440513, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557161.943042497] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557161.991312189] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557161.991359128] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557162.457011652] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557162.457062968] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557163.176712517] [tolerances]: State tolerances failed for joint 0:
+[gzserver-1] [ERROR] [1798557163.176762080] [tolerances]: Position Error: -0.154055, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557163.176775811] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557163.208626177] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557163.208682961] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557163.209403667] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557163.209432940] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557163.857095696] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557163.857140622] [tolerances]: Position Error: -0.086332, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557163.857154543] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557163.860657448] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557163.860706290] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557164.475511771] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557164.475565300] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557164.979412920] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557164.979452609] [tolerances]: Position Error: -0.080291, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557164.979466579] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557165.027041576] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557165.027090358] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557165.028173463] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557165.028200974] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557165.538021974] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557165.538066921] [tolerances]: Position Error: -0.080354, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557165.538082233] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557165.582625848] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557165.582691145] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557166.099840576] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557166.099900014] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557166.115901843] [tolerances]: State tolerances failed for joint 1:
+[gzserver-1] [ERROR] [1798557166.115934250] [tolerances]: Position Error: 0.112461, Position Tolerance: 0.050000
+[gzserver-1] [ERROR] [1798557166.115943434] [tolerances]: State tolerances failed for joint 2:
+[gzserver-1] [ERROR] [1798557166.115952447] [tolerances]: Position Error: 0.156839, Position Tolerance: 0.050000
+[gzserver-1] [ERROR] [1798557166.115959908] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557166.115966137] [tolerances]: Position Error: -0.212603, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557166.115976883] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557166.151430337] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557166.151482634] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557166.152121711] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557166.152152666] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557166.167272410] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557166.167302675] [tolerances]: Position Error: -0.055922, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557166.167318338] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557166.203707510] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557166.203757224] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557166.715651038] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557166.715722373] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557166.800233437] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557166.800274287] [tolerances]: Position Error: -0.050731, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557166.800290862] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557166.817638017] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557166.817686699] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557166.818628486] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557166.818650980] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557166.919101290] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557166.919141700] [tolerances]: Position Error: -0.050660, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557166.919155220] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557166.970168737] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557166.970221725] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557167.531026827] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557167.531084612] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557167.633706280] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557167.633752899] [tolerances]: Position Error: -0.051020, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557167.633766889] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557167.682736078] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557167.682780143] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557167.683489367] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557167.683516086] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557167.794706941] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557167.794750776] [tolerances]: Position Error: -0.052014, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557167.794763154] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557167.835167377] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557167.835215027] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557168.348118219] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557168.348171027] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557168.455534327] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557168.455578081] [tolerances]: Position Error: -0.052392, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557168.455591821] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557168.499862842] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557168.499913907] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557168.501157218] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557168.501179841] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557168.596700238] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557168.596744263] [tolerances]: Position Error: -0.050446, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557168.596757873] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557168.605529518] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557168.605575296] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557169.164454865] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557169.164508133] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557169.267719400] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557169.267761402] [tolerances]: Position Error: -0.051097, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557169.267776093] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557169.318366779] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557169.318419827] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557169.319362525] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557169.319392359] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557169.422833268] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557169.422879066] [tolerances]: Position Error: -0.052427, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557169.422894438] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557169.471192629] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557169.471241201] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557169.980770720] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557169.980827904] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557170.066782036] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557170.066825510] [tolerances]: Position Error: -0.050350, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557170.066840422] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557170.082610281] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557170.082651422] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557170.083336240] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557170.083360606] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557170.145687343] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557170.145727743] [tolerances]: Position Error: -0.050150, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557170.145740482] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557170.185237463] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557170.185292464] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557170.797796671] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557170.797844692] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557170.873554900] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557170.873595109] [tolerances]: Position Error: -0.052039, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557170.873609670] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557170.899804580] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557170.899845711] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557170.900373268] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557170.900400979] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557170.963251982] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557170.963287815] [tolerances]: Position Error: -0.050114, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557170.963300594] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557171.002084160] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557171.002131509] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557171.613008957] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557171.613065500] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557171.689911064] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557171.689951223] [tolerances]: Position Error: -0.052274, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557171.689964613] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557171.714757835] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557171.714802210] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557171.715621156] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557171.715649748] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557171.778449461] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557171.778491723] [tolerances]: Position Error: -0.050607, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557171.778503180] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557171.816832062] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557171.816879431] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557172.429825209] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557172.429880941] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557172.504715434] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557172.504764366] [tolerances]: Position Error: -0.053012, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557172.504779518] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557172.532468749] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557172.532512553] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557172.533488490] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557172.533511714] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557172.603558163] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557172.603598192] [tolerances]: Position Error: -0.051008, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557172.603612663] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557172.637174170] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557172.637217754] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557173.245040308] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557173.245094939] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557173.318783570] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557173.318827444] [tolerances]: Position Error: -0.053307, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557173.318841835] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557173.347126583] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557173.347172060] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557173.348018832] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557173.348050969] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557173.419714178] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557173.419760897] [tolerances]: Position Error: -0.051166, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557173.419776089] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557173.450486813] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557173.450541694] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557174.062771157] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557174.062822523] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557174.143462269] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557174.143503159] [tolerances]: Position Error: -0.053212, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557174.143514155] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557174.165985312] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557174.166027124] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557174.167526682] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557174.167557167] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557174.234789922] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557174.234834237] [tolerances]: Position Error: -0.051184, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557174.234849119] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557174.271317666] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557174.271363043] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557174.883356829] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557174.883414734] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557174.957314557] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557174.957363629] [tolerances]: Position Error: -0.053248, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557174.957382427] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557174.986075365] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557174.986131608] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557174.986824207] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557174.986844397] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557175.046354842] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557175.046403704] [tolerances]: Position Error: -0.051190, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557175.046417985] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557175.088916110] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557175.088970250] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557175.705810132] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557175.705859916] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557175.776686988] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557175.776736110] [tolerances]: Position Error: -0.053275, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557175.776889166] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557175.809399894] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557175.809455867] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557175.810315553] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557175.810346278] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557175.877314122] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557175.877354421] [tolerances]: Position Error: -0.051195, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557175.877376824] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557175.912424564] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557175.912485574] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557176.528667283] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557176.528739450] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557176.602057710] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557176.602109216] [tolerances]: Position Error: -0.053244, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557176.602128053] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557176.631174181] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557176.631213379] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557176.631879790] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557176.631909814] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557176.693802760] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557176.693849689] [tolerances]: Position Error: -0.051181, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557176.693870159] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557176.734571820] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557176.734625629] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557177.346701622] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557177.346751065] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557177.420296906] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557177.420342523] [tolerances]: Position Error: -0.053234, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557177.420359267] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557177.449385260] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557177.449442414] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557177.450480753] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557177.450512810] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557177.508906093] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557177.508949788] [tolerances]: Position Error: -0.051146, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557177.508967754] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557177.552937106] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557177.552987370] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557178.166859874] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557178.166914785] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557178.236989674] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557178.237042392] [tolerances]: Position Error: -0.053228, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557178.237061189] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557178.269270389] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557178.269320323] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557178.270032772] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557178.270062656] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557178.336381274] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557178.336430637] [tolerances]: Position Error: -0.051153, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557178.336450165] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557178.372355889] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557178.372395397] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557182.599214258] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557182.599282028] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557182.669920257] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557182.669967837] [tolerances]: Position Error: -0.053268, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557182.669983440] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557182.705009157] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557182.705779452] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557182.707995836] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557182.708023807] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557182.768694023] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557182.768737166] [tolerances]: Position Error: -0.051152, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557182.768751938] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557182.810411949] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557182.810460020] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557183.417624920] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557183.417698959] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557183.493029404] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557183.493072517] [tolerances]: Position Error: -0.053200, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557183.493085817] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557183.520131922] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557183.520178511] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557183.521063564] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557183.521089012] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557183.582156020] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557183.582197311] [tolerances]: Position Error: -0.051113, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557183.582211492] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557183.623368584] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557183.623420250] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557184.235043308] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557184.235098309] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557184.309294552] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557184.309338236] [tolerances]: Position Error: -0.053216, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557184.309351866] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557184.337642991] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557184.337701697] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557184.338634231] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557184.338661471] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557184.399693242] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557184.399735645] [tolerances]: Position Error: -0.051114, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557184.399751989] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557184.440805558] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557184.440857605] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557185.052070318] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557185.052127903] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557185.122330911] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557185.122382857] [tolerances]: Position Error: -0.053241, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557185.122398551] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557185.154469041] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557185.154516571] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557185.155248063] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557185.155279550] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557185.222554610] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557185.222600899] [tolerances]: Position Error: -0.051107, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557185.222613267] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557185.257444903] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557185.257482799] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557185.869141755] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557185.869196395] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557185.948299405] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557185.948349238] [tolerances]: Position Error: -0.053228, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557185.948364551] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557185.971537418] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557185.971579920] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557185.972204840] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557185.972231430] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557186.038748639] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557186.038793996] [tolerances]: Position Error: -0.051127, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557186.038812113] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557186.074591275] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557186.074632586] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557186.686160098] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557186.686211474] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557186.763914311] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557186.763956533] [tolerances]: Position Error: -0.053226, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557186.763971425] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557186.788533858] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557186.788577122] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557186.789308379] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557186.789338463] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557186.853905321] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557186.853950457] [tolerances]: Position Error: -0.051121, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557186.853965079] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557186.891776574] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557186.891835000] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557187.502427930] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557187.502480488] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557187.575342151] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557187.575380327] [tolerances]: Position Error: -0.053242, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557187.575400687] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557187.604848635] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557187.604889385] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557187.605575315] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557187.605598149] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557187.665933986] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557187.665974415] [tolerances]: Position Error: -0.051117, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557187.665989117] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557187.718862423] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557187.718917364] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557188.345885601] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557188.345928994] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [INFO] [1798557188.363466482] [controller_manager]: Configuring controller 'left_arm_controller'
+[gzserver-1] [ERROR] [1798557188.363522534] [controller_manager]: Controller 'left_arm_controller' can not be configured from 'active' state.
+[gzserver-1] [ERROR] [1798557188.444928471] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557188.444976221] [tolerances]: Position Error: -0.053211, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557188.444999035] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557188.450240590] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557188.450292396] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557188.456718154] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557188.456767817] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [INFO] [1798557188.495399846] [controller_manager]: Configuring controller 'right_arm_controller'
+[gzserver-1] [ERROR] [1798557188.495468507] [controller_manager]: Controller 'right_arm_controller' can not be configured from 'active' state.
+[gzserver-1] [ERROR] [1798557188.543351464] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557188.543398453] [tolerances]: Position Error: -0.051115, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557188.543418332] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557188.560260981] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557188.560313619] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557188.574459317] [controller_manager]: Configuring controller 'right_gripper_controller'
+[gzserver-1] [ERROR] [1798557188.574503221] [controller_manager]: Controller 'right_gripper_controller' can not be configured from 'active' state.
+[gzserver-1] [INFO] [1798557188.652127343] [controller_manager]: Configuring controller 'joint_state_broadcaster'
+[gzserver-1] [ERROR] [1798557188.652174112] [controller_manager]: Controller 'joint_state_broadcaster' can not be configured from 'active' state.
+[gzserver-1] [INFO] [1798557188.705721731] [controller_manager]: Configuring controller 'left_gripper_controller'
+[gzserver-1] [ERROR] [1798557188.705771375] [controller_manager]: Controller 'left_gripper_controller' can not be configured from 'active' state.
+[gzserver-1] [INFO] [1798557189.157881352] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557189.157938857] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557189.232693913] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557189.232736346] [tolerances]: Position Error: -0.053246, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557189.232750116] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557189.260535305] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557189.260585419] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557189.261326791] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557189.261357246] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557189.322998966] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557189.323039625] [tolerances]: Position Error: -0.051116, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557189.323054487] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557189.363603294] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557189.363643282] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557189.976313652] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557189.976368022] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557190.046525653] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557190.046570449] [tolerances]: Position Error: -0.053230, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557190.046584610] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557190.078897738] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557190.078951157] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557190.079535708] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557190.079559462] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557190.147000683] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557190.147046661] [tolerances]: Position Error: -0.051092, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557190.147061092] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557190.182095332] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557190.182147189] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557190.791970976] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557190.792022883] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557190.873317460] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557190.873363047] [tolerances]: Position Error: -0.053248, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557190.873379051] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557190.894513991] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557190.894548773] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557190.895264306] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557190.895285398] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557190.961159044] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557190.961201256] [tolerances]: Position Error: -0.051113, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557190.961289757] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557190.997632098] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557190.997696132] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557191.609030080] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557191.609083429] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557191.688295610] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557191.688335839] [tolerances]: Position Error: -0.053245, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557191.688352003] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557191.712314422] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557191.712354792] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557191.713392960] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557191.713421452] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557191.776609349] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557191.776651912] [tolerances]: Position Error: -0.051110, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557191.776665813] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557191.818783104] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557191.818836042] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557192.426142463] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557192.426195632] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557192.501025579] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557192.501070595] [tolerances]: Position Error: -0.053243, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557192.501085156] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557192.529392084] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557192.529446644] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557192.530492935] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557192.530516460] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557192.589918001] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557192.589959101] [tolerances]: Position Error: -0.051109, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557192.589973873] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557192.633845783] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557192.633901245] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557193.249254337] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557193.249310349] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557193.321876858] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557193.321921814] [tolerances]: Position Error: -0.053227, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557193.321936836] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557193.353549903] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557193.353604854] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557193.355121407] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557193.355160044] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557193.421626459] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557193.421683543] [tolerances]: Position Error: -0.051089, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557193.421699938] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557193.458038353] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557193.458088677] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557194.071942101] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557194.071996821] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557194.149981740] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557194.150024883] [tolerances]: Position Error: -0.053233, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557194.150038644] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557194.175173590] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557194.175224044] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557194.176055469] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557194.176088016] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557194.240328564] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557194.240378697] [tolerances]: Position Error: -0.051113, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557194.240395923] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557194.279078811] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557194.279127603] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557194.890462357] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557194.890537478] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557194.963938876] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557194.963983312] [tolerances]: Position Error: -0.053231, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557194.963996761] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557194.993456132] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557194.993501048] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557194.994455648] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557194.994484290] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557195.064410060] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557195.064459884] [tolerances]: Position Error: -0.051090, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557195.064475396] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557195.097462432] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557195.097515109] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557195.708368124] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557195.708428012] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557195.783586192] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557195.783635545] [tolerances]: Position Error: -0.053249, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557195.783650627] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557195.811169324] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557195.811222553] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557195.812069410] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557195.812100796] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557195.872715824] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557195.872759969] [tolerances]: Position Error: -0.051094, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557195.872775542] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557195.915174883] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557195.915220791] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557196.528991402] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557196.529044881] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557196.607966339] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557196.608006678] [tolerances]: Position Error: -0.053235, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557196.608021340] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557196.632071308] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557196.632124617] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557196.632966963] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557196.632989997] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557196.697321938] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557196.697376829] [tolerances]: Position Error: -0.051114, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557196.697395106] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557196.735848841] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557196.735903502] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557197.347596109] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557197.347655867] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557197.425369405] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557197.425414632] [tolerances]: Position Error: -0.053249, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557197.425429664] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557197.450378260] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557197.450431559] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557197.451245888] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557197.451274320] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557197.515196043] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557197.515238846] [tolerances]: Position Error: -0.051111, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557197.515253007] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557197.553914228] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557197.553959004] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557198.166171300] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557198.166239050] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557198.240930223] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557198.240976331] [tolerances]: Position Error: -0.053247, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557198.240991804] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557198.269067696] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557198.269108506] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557198.269825763] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557198.269848907] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557198.331749498] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557198.331797108] [tolerances]: Position Error: -0.051091, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557198.331809847] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557198.372919068] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557198.372974690] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557204.398844861] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557204.398903037] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557204.466809090] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557204.466857511] [tolerances]: Position Error: -0.053266, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557204.466874345] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557204.504494316] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557204.504560233] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557204.505295484] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557204.505325088] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557204.574340232] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557204.574391548] [tolerances]: Position Error: -0.051115, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557204.574406510] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557204.608333197] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557204.608379725] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557205.217231481] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557205.217288605] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557205.287707596] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557205.287749017] [tolerances]: Position Error: -0.053230, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557205.287764360] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557205.320848626] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557205.320905439] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557205.321725227] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557205.321748040] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557205.389440753] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557205.389482975] [tolerances]: Position Error: -0.051080, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557205.389495774] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557205.424653574] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557205.424720973] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557206.037971256] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557206.038029412] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557206.108225225] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557206.108270843] [tolerances]: Position Error: -0.053242, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557206.109010592] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557206.141303077] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557206.141356076] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557206.142074413] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557206.142107642] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557206.208284533] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557206.208332374] [tolerances]: Position Error: -0.051104, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557206.208347296] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557206.244919017] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557206.244976793] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557206.857900725] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557206.857959091] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557206.931933779] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557206.931984795] [tolerances]: Position Error: -0.053246, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557206.931999967] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557206.960898194] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557206.960946625] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557206.961611274] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557206.961630492] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557207.023723413] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557207.023772946] [tolerances]: Position Error: -0.051091, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557207.023796040] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557207.064847625] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557207.064893082] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557207.678142522] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557207.678196211] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557207.753069819] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557207.753113002] [tolerances]: Position Error: -0.053248, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557207.753126472] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557207.781377543] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557207.781427747] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557207.782004185] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557207.782029713] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557207.868836804] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557207.868882852] [tolerances]: Position Error: -0.051088, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557207.868902851] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557207.895426262] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557207.895483817] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557208.539466728] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557208.539523732] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557208.627592105] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557208.627633346] [tolerances]: Position Error: -0.053209, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557208.627650251] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557208.648242363] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557208.648282101] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557208.649035150] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557208.649065665] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [INFO] [1798557208.662410085] [controller_manager]: Configuring controller 'left_gripper_controller'
+[gzserver-1] [ERROR] [1798557208.662850574] [controller_manager]: Controller 'left_gripper_controller' can not be configured from 'active' state.
+[gzserver-1] [INFO] [1798557208.686425529] [controller_manager]: Configuring controller 'right_arm_controller'
+[gzserver-1] [ERROR] [1798557208.686465588] [controller_manager]: Controller 'right_arm_controller' can not be configured from 'active' state.
+[gzserver-1] [ERROR] [1798557208.707991310] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557208.708031019] [tolerances]: Position Error: -0.051108, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557208.708048064] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557208.720239430] [controller_manager]: Configuring controller 'joint_state_broadcaster'
+[gzserver-1] [ERROR] [1798557208.720292709] [controller_manager]: Controller 'joint_state_broadcaster' can not be configured from 'active' state.
+[gzserver-1] [INFO] [1798557208.751525700] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557208.752233442] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557208.765308506] [controller_manager]: Configuring controller 'right_gripper_controller'
+[gzserver-1] [ERROR] [1798557208.765356046] [controller_manager]: Controller 'right_gripper_controller' can not be configured from 'active' state.
+[gzserver-1] [INFO] [1798557209.355524309] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557209.355580081] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557209.430912410] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557209.430962954] [tolerances]: Position Error: -0.053261, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557209.430977035] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557209.458621216] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557209.458687123] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557209.459491368] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557209.459516264] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557209.521609528] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557209.521654615] [tolerances]: Position Error: -0.051098, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557209.521670738] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557209.562852219] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557209.562898087] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557210.172493651] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557210.172549093] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557210.245615816] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557210.245656536] [tolerances]: Position Error: -0.053253, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557210.245670266] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557210.275650618] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557210.275711978] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557210.276453671] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557210.276477325] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557210.345505566] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557210.345549911] [tolerances]: Position Error: -0.051089, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557210.345564553] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557210.380065647] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557210.380113327] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557211.189449901] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557211.189503700] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557211.260964908] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557211.261006980] [tolerances]: Position Error: -0.053248, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557211.261020370] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557211.292981954] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557211.293026350] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557211.293646102] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557211.293685891] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557211.360816457] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557211.360862815] [tolerances]: Position Error: -0.051113, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557211.360876746] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557211.396744768] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557211.396789934] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557211.666443340] [controller_manager]: Configuring controller 'left_arm_controller'
+[gzserver-1] [ERROR] [1798557211.666493654] [controller_manager]: Controller 'left_arm_controller' can not be configured from 'active' state.
+[gzserver-1] [INFO] [1798557212.006849947] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557212.006909605] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557212.080994137] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557212.081038602] [tolerances]: Position Error: -0.053225, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557212.081054756] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557212.110577769] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557212.110639120] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557212.112344781] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557212.112381846] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557212.181625629] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557212.181670525] [tolerances]: Position Error: -0.051086, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557212.181700169] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557212.215951144] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557212.216004523] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557212.826406715] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557212.826459884] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557212.897334133] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557212.897377137] [tolerances]: Position Error: -0.053232, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557212.897394011] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557212.929617045] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557212.929687069] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557212.930312149] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557212.930337236] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557212.998612719] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557212.998654420] [tolerances]: Position Error: -0.051089, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557212.998669482] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557213.033464433] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557213.033524792] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557213.645144343] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557213.645200555] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557213.722813427] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557213.722858003] [tolerances]: Position Error: -0.053236, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557213.722873716] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557213.748838600] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557213.748898678] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557213.750252121] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557213.750285130] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557213.812931799] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557213.812978127] [tolerances]: Position Error: -0.051113, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557213.812993800] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557213.853648715] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557213.853719860] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557214.463638821] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557214.463713291] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557214.540156025] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557214.540203995] [tolerances]: Position Error: -0.053233, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557214.540219127] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557214.567249366] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557214.567309224] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557214.568195543] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557214.568228973] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557214.631650633] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557214.631708027] [tolerances]: Position Error: -0.051093, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557214.631723069] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557214.671913691] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557214.671968862] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557215.283242182] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557215.283301118] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557215.356890812] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557215.356937100] [tolerances]: Position Error: -0.053234, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557215.356953004] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557215.386812204] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557215.386870780] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557215.387766396] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557215.387794988] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557215.458139852] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557215.458186821] [tolerances]: Position Error: -0.051108, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557215.458200240] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557215.491685331] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557215.491742655] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557216.101220729] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557216.101276230] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557216.177535144] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557216.177585077] [tolerances]: Position Error: -0.053232, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557216.177603755] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557216.205061118] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557216.205118352] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557216.205755429] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557216.205779604] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557216.268891153] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557216.268936459] [tolerances]: Position Error: -0.051093, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557216.268953715] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557216.309263740] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557216.309319141] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557216.920782438] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557216.920834835] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557216.998115526] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557216.998174252] [tolerances]: Position Error: -0.053252, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557216.998189114] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557217.024258096] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557217.024311945] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557217.025103198] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557217.025126933] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557217.090226795] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557217.090269198] [tolerances]: Position Error: -0.051113, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557217.090285482] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557217.128731892] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557217.128794844] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557217.741698734] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557217.741753895] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557217.821909197] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557217.821952410] [tolerances]: Position Error: -0.053248, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557217.821967432] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557217.845341478] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557217.845404060] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557217.846032173] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557217.846057901] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557217.910466311] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557217.910511528] [tolerances]: Position Error: -0.051109, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557217.910528693] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557217.949930027] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557217.949982664] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557218.561910810] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557218.561967363] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557218.639112584] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557218.639159553] [tolerances]: Position Error: -0.053231, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557218.639176167] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557218.665467912] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557218.665526428] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557218.666277062] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557218.666299545] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557218.729598068] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557218.729642013] [tolerances]: Position Error: -0.051109, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557218.729657105] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557218.770824340] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557218.770879341] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557219.379637206] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557219.379705877] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557219.457837808] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557219.457900611] [tolerances]: Position Error: -0.053246, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557219.457916174] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557219.483736361] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557219.483795017] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557219.484538194] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557219.484568709] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557219.544985926] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557219.545031253] [tolerances]: Position Error: -0.051108, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557219.545049780] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557219.588482522] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557219.588538404] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557220.199038284] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557220.199098302] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557220.274243683] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557220.274289651] [tolerances]: Position Error: -0.053245, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557220.274305254] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557220.303015935] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557220.303077425] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557220.303763354] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557220.303795371] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557220.365382263] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557220.365426548] [tolerances]: Position Error: -0.051107, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557220.365540025] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557220.407706444] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557220.407760293] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557226.836065508] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557226.836124165] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557226.910020434] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557226.910067122] [tolerances]: Position Error: -0.053262, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557226.910084087] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557226.942055376] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557226.942116166] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557226.942996762] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557226.943021919] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557227.007034280] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557227.007079737] [tolerances]: Position Error: -0.051114, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557227.007097112] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557227.049317988] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557227.049377295] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557227.662924074] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557227.662979015] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557227.742276154] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557227.742340288] [tolerances]: Position Error: -0.053228, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557227.742356392] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557227.769543689] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557227.769601013] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557227.771639143] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557227.771687575] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557227.831503168] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557227.831552160] [tolerances]: Position Error: -0.051081, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557227.831570127] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557227.875703433] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557227.875750562] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557228.484622214] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557228.484697996] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557228.563075586] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557228.563172058] [tolerances]: Position Error: -0.053225, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557228.563237134] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557228.590365309] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557228.590421932] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557228.591345381] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557228.591371690] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557228.656494721] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557228.656541530] [tolerances]: Position Error: -0.051091, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557228.656561620] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557228.695428914] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557228.695489843] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557229.307125269] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557229.307182273] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557229.382906232] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557229.382961133] [tolerances]: Position Error: -0.053233, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557229.382982775] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557229.411838969] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557229.411899227] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557229.412668570] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557229.412716630] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557229.475941507] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557229.475986474] [tolerances]: Position Error: -0.051112, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557229.476004600] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557229.518637847] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557229.518744464] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557230.202910739] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557230.202958119] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [INFO] [1798557230.204739861] [controller_manager]: Configuring controller 'left_arm_controller'
+[gzserver-1] [ERROR] [1798557230.204787021] [controller_manager]: Controller 'left_arm_controller' can not be configured from 'active' state.
+[gzserver-1] [ERROR] [1798557230.317551100] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557230.317597008] [tolerances]: Position Error: -0.053222, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557230.317631188] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557230.375481539] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557230.375541507] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557230.380888698] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557230.380938701] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557230.498824038] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557230.498870787] [tolerances]: Position Error: -0.051087, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557230.498887762] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557230.575002847] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557230.575056416] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557230.608180868] [controller_manager]: Configuring controller 'left_gripper_controller'
+[gzserver-1] [ERROR] [1798557230.608230771] [controller_manager]: Controller 'left_gripper_controller' can not be configured from 'active' state.
+[gzserver-1] [INFO] [1798557230.639092407] [controller_manager]: Configuring controller 'right_arm_controller'
+[gzserver-1] [ERROR] [1798557230.639156281] [controller_manager]: Controller 'right_arm_controller' can not be configured from 'active' state.
+[gzserver-1] [INFO] [1798557231.016810050] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557231.016864160] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557231.093922709] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557231.093967274] [tolerances]: Position Error: -0.053229, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557231.093981515] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557231.121153865] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557231.121204730] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557231.122053870] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557231.122085516] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557231.185360367] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557231.185404772] [tolerances]: Position Error: -0.051113, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557231.185420906] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557231.223586760] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557231.223638436] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557231.591845506] [controller_manager]: Configuring controller 'joint_state_broadcaster'
+[gzserver-1] [ERROR] [1798557231.591892866] [controller_manager]: Controller 'joint_state_broadcaster' can not be configured from 'active' state.
+[gzserver-1] [INFO] [1798557231.835094342] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557231.835139779] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557231.911727224] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557231.911768715] [tolerances]: Position Error: -0.053246, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557231.911784438] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557231.939908852] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557231.939966067] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557231.940668276] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557231.940712842] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557232.001542845] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557232.001605597] [tolerances]: Position Error: -0.051099, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557232.001622232] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557232.044625408] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557232.044698996] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557232.652448130] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557232.652502601] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557232.735685003] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557232.735724000] [tolerances]: Position Error: -0.053238, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557232.735742107] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557232.756414325] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557232.756468245] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557232.757490091] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557232.757518222] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557232.823254969] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557232.823295950] [tolerances]: Position Error: -0.051096, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557232.823309830] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557232.861276887] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557232.861337185] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557232.881126458] [controller_manager]: Configuring controller 'right_gripper_controller'
+[gzserver-1] [ERROR] [1798557232.881181559] [controller_manager]: Controller 'right_gripper_controller' can not be configured from 'active' state.
+[gzserver-1] [INFO] [1798557233.470125916] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557233.470181939] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557233.539488882] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557233.539532386] [tolerances]: Position Error: -0.053235, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557233.539548039] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557233.574291821] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557233.574346622] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557233.575215647] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557233.575251750] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557233.638288960] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557233.638334006] [tolerances]: Position Error: -0.051091, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557233.638349509] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557233.679455195] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557233.679505759] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557234.287471573] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557234.287524931] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557234.364609454] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557234.364656433] [tolerances]: Position Error: -0.053237, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557234.364685316] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557234.391475299] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557234.391532082] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557234.392265928] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557234.392299367] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557234.456025788] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557234.456073037] [tolerances]: Position Error: -0.051096, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557234.456090513] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557234.493816343] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557234.493866728] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557235.106558755] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557235.106614788] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557235.184014479] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557235.184062009] [tolerances]: Position Error: -0.053252, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557235.184076651] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557235.210655262] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557235.210718425] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557235.211323482] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557235.211355349] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557235.275060958] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557235.275107156] [tolerances]: Position Error: -0.051112, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557235.275121778] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557235.315641690] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557235.315711293] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557235.923293932] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557235.923345839] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557235.999168567] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557235.999246682] [tolerances]: Position Error: -0.053234, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557235.999261624] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557236.027699715] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557236.027752633] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557236.028438634] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557236.028468588] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557236.087997579] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557236.088044177] [tolerances]: Position Error: -0.051112, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557236.088058188] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557236.132878987] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557236.132930924] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557236.741732960] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557236.741792638] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557236.815948880] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557236.815995990] [tolerances]: Position Error: -0.053234, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557236.816010882] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557236.846111037] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557236.846164325] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557236.846883349] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557236.846912572] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557236.916583026] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557236.916630606] [tolerances]: Position Error: -0.051108, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557236.916644336] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557236.951087230] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557236.951141080] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557237.558897750] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557237.558955895] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557237.631794016] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557237.631837850] [tolerances]: Position Error: -0.053233, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557237.631852201] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557237.663304093] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557237.663349690] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557237.664125649] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557237.664154682] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557237.730425376] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557237.730469661] [tolerances]: Position Error: -0.051090, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557237.730485965] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557237.768448099] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557237.768508858] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557238.376397569] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557238.376455604] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557238.450036063] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557238.450082131] [tolerances]: Position Error: -0.053235, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557238.450095190] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557238.480921956] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557238.480979721] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557238.481694108] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557238.481722981] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557238.549547675] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557238.549594524] [tolerances]: Position Error: -0.051092, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557238.549609105] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557238.586000860] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557238.586057784] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557239.197248185] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557239.197303197] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557239.269037643] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557239.269081397] [tolerances]: Position Error: -0.053237, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557239.269095218] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557239.301465063] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557239.301519704] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557239.302151357] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557239.302176675] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557239.369000976] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557239.369051451] [tolerances]: Position Error: -0.051111, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557239.369066713] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557239.406445580] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557239.406500471] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557240.013612876] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557240.013668568] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557240.084046640] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557240.084094411] [tolerances]: Position Error: -0.053236, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557240.084109573] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557240.118098782] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557240.118150118] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557240.118885895] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557240.118917672] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557240.181864634] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557240.181909210] [tolerances]: Position Error: -0.051092, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557240.181925865] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557240.224530242] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557240.224589640] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557240.830261406] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557240.830322927] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557240.907100420] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557240.907146177] [tolerances]: Position Error: -0.053238, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557240.907162261] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557240.935254091] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557240.935301481] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557240.936330842] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557240.936354446] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557240.998093189] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557240.998136984] [tolerances]: Position Error: -0.051115, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557240.998149993] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557241.042830983] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557241.042886575] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557241.646518173] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557241.646571953] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557241.729558969] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557241.729608702] [tolerances]: Position Error: -0.053251, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557241.729627780] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557241.748024631] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557241.748067755] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557241.752118770] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557241.752148414] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557241.814950969] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557241.815003927] [tolerances]: Position Error: -0.051093, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557241.815018579] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557241.858175397] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557241.858225781] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557242.463898034] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557242.463952334] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557242.540789700] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557242.540835167] [tolerances]: Position Error: -0.053250, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557242.540850209] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557242.570562563] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557242.570608711] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively
+[gzserver-1] [INFO] [1798557242.572967156] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1798557242.572991201] [left_arm_controller]: Accepted new action goal
+[gzserver-1] [ERROR] [1798557242.640753348] [tolerances]: State tolerances failed for joint 4:
+[gzserver-1] [ERROR] [1798557242.640800518] [tolerances]: Position Error: -0.051089, Position Tolerance: 0.050000
+[gzserver-1] [WARN] [1798557242.640816692] [left_arm_controller]: Aborted due to state tolerance violation
+[gzserver-1] [INFO] [1798557242.679167770] [left_gripper_controller]: Received new action goal
+[gzserver-1] [ERROR] [1798557242.679221179] [left_gripper_controller]: Time between points 0 and 1 is not strictly increasing, it is 0.000000 and 0.000000 respectively

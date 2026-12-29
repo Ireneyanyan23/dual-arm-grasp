@@ -4,64 +4,64 @@
       "status": "PASS_COLLECTION",
       "trials": 20,
       "success_rate": 0.0,
-      "mean_pose_error_mm": null,
-      "mean_cycle_s": 0.0,
+      "mean_pose_error_mm": 581.423,
+      "mean_cycle_s": 0.62,
       "depth_stddev_m": null,
       "depth_stddev_expected_m": 0.0008,
       "depth_stddev_relative_err": null,
-      "peak_wrench_n": null,
+      "peak_wrench_n": 0.0,
       "ft_force_stddev_expected_n": 0.02,
-      "gazebo_errors": 20,
+      "gazebo_errors": 0,
       "failure_reasons": {
-        "GAZEBO_ERROR": 20
+        "PLACE_ERROR": 20
       }
     },
     "N1": {
       "status": "PASS_COLLECTION",
       "trials": 20,
       "success_rate": 0.0,
-      "mean_pose_error_mm": null,
-      "mean_cycle_s": 0.0,
+      "mean_pose_error_mm": 589.863,
+      "mean_cycle_s": 0.416,
       "depth_stddev_m": null,
       "depth_stddev_expected_m": 0.0015,
       "depth_stddev_relative_err": null,
-      "peak_wrench_n": null,
+      "peak_wrench_n": 0.0,
       "ft_force_stddev_expected_n": 0.05,
-      "gazebo_errors": 20,
+      "gazebo_errors": 0,
       "failure_reasons": {
-        "GAZEBO_ERROR": 20
+        "PLACE_ERROR": 20
       }
     },
     "N2": {
       "status": "PASS_COLLECTION",
       "trials": 20,
       "success_rate": 0.0,
-      "mean_pose_error_mm": null,
-      "mean_cycle_s": 0.0,
+      "mean_pose_error_mm": 584.497,
+      "mean_cycle_s": 0.428,
       "depth_stddev_m": null,
       "depth_stddev_expected_m": 0.0028,
       "depth_stddev_relative_err": null,
-      "peak_wrench_n": null,
+      "peak_wrench_n": 0.0,
       "ft_force_stddev_expected_n": 0.12,
-      "gazebo_errors": 20,
+      "gazebo_errors": 0,
       "failure_reasons": {
-        "GAZEBO_ERROR": 20
+        "PLACE_ERROR": 20
       }
     },
     "N3": {
       "status": "PASS_COLLECTION",
       "trials": 20,
       "success_rate": 0.0,
-      "mean_pose_error_mm": null,
-      "mean_cycle_s": 0.0,
+      "mean_pose_error_mm": 591.378,
+      "mean_cycle_s": 0.533,
       "depth_stddev_m": null,
       "depth_stddev_expected_m": 0.0045,
       "depth_stddev_relative_err": null,
-      "peak_wrench_n": null,
+      "peak_wrench_n": 0.0,
       "ft_force_stddev_expected_n": 0.25,
-      "gazebo_errors": 20,
+      "gazebo_errors": 0,
       "failure_reasons": {
-        "GAZEBO_ERROR": 20
+        "PLACE_ERROR": 20
       }
     }
   },
@@ -76,8 +76,8 @@
     {
       "domain": "N0",
       "check": "gazebo_service_health",
-      "pass": false,
-      "detail": "errors=20"
+      "pass": true,
+      "detail": "errors=0"
     },
     {
       "domain": "N1",
@@ -88,8 +88,8 @@
     {
       "domain": "N1",
       "check": "gazebo_service_health",
-      "pass": false,
-      "detail": "errors=20"
+      "pass": true,
+      "detail": "errors=0"
     },
     {
       "domain": "N2",
@@ -100,8 +100,8 @@
     {
       "domain": "N2",
       "check": "gazebo_service_health",
-      "pass": false,
-      "detail": "errors=20"
+      "pass": true,
+      "detail": "errors=0"
     },
     {
       "domain": "N3",
@@ -112,8 +112,8 @@
     {
       "domain": "N3",
       "check": "gazebo_service_health",
-      "pass": false,
-      "detail": "errors=20"
+      "pass": true,
+      "detail": "errors=0"
     }
   ]
 }

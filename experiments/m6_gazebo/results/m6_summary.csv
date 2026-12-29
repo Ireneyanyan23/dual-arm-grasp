@@ -1,5 +1,5 @@
 domain,status,trials,success_rate,mean_pose_error_mm,mean_cycle_s,depth_stddev_m,depth_stddev_expected_m,depth_stddev_relative_err,peak_wrench_n,gazebo_errors
-N0,PASS_COLLECTION,20,0.0,,0.0,,0.0008,,,20
-N1,PASS_COLLECTION,20,0.0,,0.0,,0.0015,,,20
-N2,PASS_COLLECTION,20,0.0,,0.0,,0.0028,,,20
-N3,PASS_COLLECTION,20,0.0,,0.0,,0.0045,,,20
+N0,PASS_COLLECTION,20,0.0,581.423,0.62,,0.0008,,0.0,0
+N1,PASS_COLLECTION,20,0.0,589.863,0.416,,0.0015,,0.0,0
+N2,PASS_COLLECTION,20,0.0,584.497,0.428,,0.0028,,0.0,0
+N3,PASS_COLLECTION,20,0.0,591.378,0.533,,0.0045,,0.0,0

@@ -1,21 +1,21 @@
-[INFO] [1798553300.515337238] [m6_trial_runner]: M6 N2 0: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.516959457] [m6_trial_runner]: M6 N2 1: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.519274723] [m6_trial_runner]: M6 N2 2: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.520702698] [m6_trial_runner]: M6 N2 3: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.522000789] [m6_trial_runner]: M6 N2 4: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.523212990] [m6_trial_runner]: M6 N2 5: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.524449897] [m6_trial_runner]: M6 N2 6: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.526760504] [m6_trial_runner]: M6 N2 7: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.528332248] [m6_trial_runner]: M6 N2 8: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.529806710] [m6_trial_runner]: M6 N2 9: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.531533787] [m6_trial_runner]: M6 N2 10: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.532724127] [m6_trial_runner]: M6 N2 11: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.534149065] [m6_trial_runner]: M6 N2 12: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.535420908] [m6_trial_runner]: M6 N2 13: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.536525376] [m6_trial_runner]: M6 N2 14: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.537604307] [m6_trial_runner]: M6 N2 15: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.538788515] [m6_trial_runner]: M6 N2 16: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.540103418] [m6_trial_runner]: M6 N2 17: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.541946741] [m6_trial_runner]: M6 N2 18: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
-[INFO] [1798553300.543146168] [m6_trial_runner]: M6 N2 19: GAZEBO_ERROR err=Nonemm detail='SpawnEntity_Request' object has no attribute 'entity_xml'
+[INFO] [1798557205.025093534] [m6_trial_runner]: M6 N2 0: PLACE_ERROR err=552.067mm
+[INFO] [1798557205.821556633] [m6_trial_runner]: M6 N2 1: PLACE_ERROR err=631.887mm
+[INFO] [1798557206.641561773] [m6_trial_runner]: M6 N2 2: PLACE_ERROR err=632.619mm
+[INFO] [1798557207.460317393] [m6_trial_runner]: M6 N2 3: PLACE_ERROR err=610.074mm
+[INFO] [1798557208.290911574] [m6_trial_runner]: M6 N2 4: PLACE_ERROR err=625.319mm
+[INFO] [1798557209.141522310] [m6_trial_runner]: M6 N2 5: PLACE_ERROR err=575.548mm
+[INFO] [1798557209.958554541] [m6_trial_runner]: M6 N2 6: PLACE_ERROR err=553.292mm
+[INFO] [1798557210.775016251] [m6_trial_runner]: M6 N2 7: PLACE_ERROR err=589.632mm
+[INFO] [1798557211.792453018] [m6_trial_runner]: M6 N2 8: PLACE_ERROR err=597.165mm
+[INFO] [1798557212.610485086] [m6_trial_runner]: M6 N2 9: PLACE_ERROR err=618.824mm
+[INFO] [1798557213.429207885] [m6_trial_runner]: M6 N2 10: PLACE_ERROR err=498.509mm
+[INFO] [1798557214.247636352] [m6_trial_runner]: M6 N2 11: PLACE_ERROR err=659.411mm
+[INFO] [1798557215.066922928] [m6_trial_runner]: M6 N2 12: PLACE_ERROR err=618.937mm
+[INFO] [1798557215.885861851] [m6_trial_runner]: M6 N2 13: PLACE_ERROR err=673.567mm
+[INFO] [1798557216.704101282] [m6_trial_runner]: M6 N2 14: PLACE_ERROR err=492.289mm
+[INFO] [1798557217.524150523] [m6_trial_runner]: M6 N2 15: PLACE_ERROR err=530.965mm
+[INFO] [1798557218.344588221] [m6_trial_runner]: M6 N2 16: PLACE_ERROR err=610.402mm
+[INFO] [1798557219.163913572] [m6_trial_runner]: M6 N2 17: PLACE_ERROR err=549.025mm
+[INFO] [1798557219.982174724] [m6_trial_runner]: M6 N2 18: PLACE_ERROR err=569.677mm
+[INFO] [1798557220.802806542] [m6_trial_runner]: M6 N2 19: PLACE_ERROR err=500.726mm
 M6 N2: 20 trials -> /home/runner/work/dual-arm-grasp/dual-arm-grasp/experiments/m6_gazebo/results/m6_trials.jsonl

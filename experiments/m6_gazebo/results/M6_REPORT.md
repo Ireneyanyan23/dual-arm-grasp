@@ -21,23 +21,23 @@
 
 | 域 | 状态 | 样本 | M6 成功率 | L1/V2 成功率 | 位姿误差 mm | 深度 σ(实测/配置) m | 接触力峰值 N |
 |---|---|---|---|---|---|---|---|
-| N0 | PASS_COLLECTION | 20 | 0.0% | — | None | None / 0.0008 | None |
-| N1 | PASS_COLLECTION | 20 | 0.0% | — | None | None / 0.0015 | None |
-| N2 | PASS_COLLECTION | 20 | 0.0% | — | None | None / 0.0028 | None |
-| N3 | PASS_COLLECTION | 20 | 0.0% | — | None | None / 0.0045 | None |
+| N0 | PASS_COLLECTION | 20 | 0.0% | — | 581.423 | None / 0.0008 | 0.0 |
+| N1 | PASS_COLLECTION | 20 | 0.0% | — | 589.863 | None / 0.0015 | 0.0 |
+| N2 | PASS_COLLECTION | 20 | 0.0% | — | 584.497 | None / 0.0028 | 0.0 |
+| N3 | PASS_COLLECTION | 20 | 0.0% | — | 591.378 | None / 0.0045 | 0.0 |
 
 ## 4. 预注册验收门禁
 
 | 域 | 检查项 | 结果 | 详情 |
 |---|---|---|---|
 | N0 | depth_noise_fidelity | 未通过 | rel_err=None |
-| N0 | gazebo_service_health | 未通过 | errors=20 |
+| N0 | gazebo_service_health | 通过 | errors=0 |
 | N1 | depth_noise_fidelity | 未通过 | rel_err=None |
-| N1 | gazebo_service_health | 未通过 | errors=20 |
+| N1 | gazebo_service_health | 通过 | errors=0 |
 | N2 | depth_noise_fidelity | 未通过 | rel_err=None |
-| N2 | gazebo_service_health | 未通过 | errors=20 |
+| N2 | gazebo_service_health | 通过 | errors=0 |
 | N3 | depth_noise_fidelity | 未通过 | rel_err=None |
-| N3 | gazebo_service_health | 未通过 | errors=20 |
+| N3 | gazebo_service_health | 通过 | errors=0 |
 
 ## 5. 复现命令
 
