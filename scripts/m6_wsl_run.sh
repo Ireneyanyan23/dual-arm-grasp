@@ -30,9 +30,12 @@ import config; print(config.DOMAINS['$DOMAIN'].ft_force_stddev_n)")
   LAUNCH_PID=$!
 
   # Wait for Gazebo + ros2_control controllers to become available.
+  READY=0
   for _ in $(seq 1 90); do
     if ros2 service list 2>/dev/null | grep -q '/gazebo/spawn_sdf_model' && \
+       ros2 service list 2>/dev/null | grep -q '/gazebo/get_model_state' && \
        ros2 action list 2>/dev/null | grep -q '/left_arm_controller/follow_joint_trajectory'; then
+      READY=1
       break
     fi
     if ! kill -0 "$LAUNCH_PID" 2>/dev/null; then
@@ -49,6 +52,13 @@ import config; print(config.DOMAINS['$DOMAIN'].ft_force_stddev_n)")
     fi
     sleep 1
   done
+  if [ "$READY" -ne 1 ]; then
+    echo "[M6] Timed out waiting for Gazebo services/controllers in domain $DOMAIN"
+    echo "[M6] --- gazebo_${DOMAIN}.log (tail 60) ---"
+    tail -n 60 "$RESULTS/gazebo_${DOMAIN}.log" || true
+    kill "$LAUNCH_PID" 2>/dev/null || true
+    exit 3
+  fi
 
   python3 "$REPO/src/dual_arm_bringup/scripts/m6_trial_runner.py" \
     --domain "$DOMAIN" --trials-per-domain "$TRIALS" \
