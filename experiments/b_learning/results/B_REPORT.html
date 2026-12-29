@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双臂抓取控制系统 — 校招项目设计方案</title><style>
+:root{--bg:#ffffff;--fg:#1f2937;--muted:#6b7280;--border:#e5e7eb;--soft:#f8fafc;--blue:#1d4ed8;--blue-soft:#eff6ff;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.layout{display:flex;max-width:1440px;margin:0 auto}
+nav{width:250px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--border);background:var(--soft)}
+nav .title{font-weight:600;font-size:15px;margin-bottom:18px;color:var(--blue)}
+nav a{display:block;color:var(--muted);text-decoration:none;font-size:13px;padding:4px 8px;border-radius:6px;line-height:1.4}
+nav a:hover{background:var(--blue-soft);color:var(--blue)}
+nav a.lvl3{padding-left:20px;font-size:12px}
+main{flex:1;min-width:0;padding:36px 56px 80px}
+h1,h2,h3,h4{font-weight:600;line-height:1.35;margin:1.6em 0 .6em}
+h1{font-size:28px;margin-top:0;padding-bottom:14px;border-bottom:2px solid var(--blue)}
+h2{font-size:20px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3{font-size:16px}
+p{margin:.7em 0}
+ul,ol{margin:.6em 0 .6em 1.4em;padding:0}
+li{margin:.25em 0}
+code{background:var(--soft);border:1px solid var(--border);padding:1px 5px;border-radius:4px;font:13px/1.5 "SFMono-Regular",Consolas,monospace}
+pre{background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:8px;overflow-x:auto;font:13px/1.6 "SFMono-Regular",Consolas,monospace}
+pre code{background:none;border:none;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+tr:nth-child(even) td{background:#fcfdff}
+blockquote{margin:1em 0;padding:10px 16px;border-left:3px solid var(--warn);background:var(--warn-bg);color:#78350f;border-radius:0 6px 6px 0}
+blockquote p{margin:.3em 0}
+hr{border:none;border-top:1px solid var(--border);margin:2em 0}
+a{color:var(--blue)}
+@media(max-width:960px){nav{display:none}main{padding:24px 20px}}
+@media print{nav{display:none}main{padding:0}}
+</style></head><body><div class="layout"><nav><div class="title">目录 · DESIGN</div><a class="lvl2" href="#1-实验契约与诚实边界">1. 实验契约与诚实边界</a><a class="lvl2" href="#2-量化结果与帕累托前沿">2. 量化结果与帕累托前沿</a><a class="lvl2" href="#3-训练与分析">3. 训练与分析</a><a class="lvl2" href="#4-下一步-接入-lerobot-正式实现">4. 下一步（接入 LeRobot 正式实现）</a></nav><main><h1 id="b-增量实验-传统规划-vs-act-diffusion-policy-成功率-节拍帕累托前沿">B 增量实验：传统规划 vs ACT / Diffusion Policy（成功率-节拍帕累托前沿）</h1>
+<h2 id="1-实验契约与诚实边界">1. 实验契约与诚实边界</h2>
+<ul><li><strong>完全同 seed、同场景</strong>：与 L1 一致（<code>seed_base=20261228</code>，N0–N3 × 60 次/组），使用同一 <code>Observation/Action</code> 接口、同一 <code>execute_action</code> 物理/感知/滑移判定器。</li><li><strong>示范数据</strong>：从同一仿真器的<strong>特权专家</strong>（V2 在干净 6D 位姿下）采集 400 条演示，覆盖 N0–N3；学生只接收带噪 <code>Observation</code>，学习从噪声观测直接输出抓取动作（不使用手工视觉伺服、无重试）。</li><li><strong>结构同构的最小实现</strong>：ACT-like = K=4 动作分块 + CVAE 潜变量 + 单次前向；Diffusion-like = DDPM 条件噪声预测 + 10 步迭代去噪。均为<strong>纯标准库小 MLP</strong>，训练 25 轮，非 LeRobot 官方 Transformer/CNN 实现、无预训练权重。真实项目应替换为 <code>lerobot.policies.act</code> / <code>lerobot.policies.diffusion</code> 与真机示范数据，推理耗时会随模型规模上升。</li><li><strong>闭环推理计时</strong>：学习策略按 10 Hz 闭环运行，在 5.7 s 运动相内累积 <code>单次实测前向 × 10 × 5.7</code> 计入节拍；几何基线为一次规划 + 控制器内伺服。下表同时给出单次实测前向耗时；另在敏感性分析中列出 LeRobot 官方模型规模的估算推理耗时（非本实验实测）。</li></ul>
+<h2 id="2-量化结果与帕累托前沿">2. 量化结果与帕累托前沿</h2>
+<table><thead><tr><th>策略</th><th>域</th><th>成功率 (95% CI)</th><th>均值节拍 s</th><th>单次推理 ms</th><th>闭环推理 s</th><th>位姿误差 mm</th><th>碰撞</th><th>帕累托</th></tr></thead><tbody><tr><td>geo_v2</td><td>N0 标称环境</td><td>100.0% (94.0–100.0)</td><td>6.37</td><td>0.00</td><td>0.000</td><td>1.41</td><td>0</td><td></td></tr><tr><td>act_tiny</td><td>N0 标称环境</td><td>100.0% (94.0–100.0)</td><td>6.02</td><td>0.40</td><td>0.023</td><td>3.17</td><td>0</td><td>★ 非支配</td></tr><tr><td>diffusion_tiny</td><td>N0 标称环境</td><td>100.0% (94.0–100.0)</td><td>6.15</td><td>2.58</td><td>0.147</td><td>3.18</td><td>0</td><td></td></tr><tr><td>geo_v2</td><td>N1 轻度扰动</td><td>98.3% (91.1–99.7)</td><td>6.70</td><td>0.00</td><td>0.000</td><td>3.48</td><td>0</td><td>★ 非支配</td></tr><tr><td>act_tiny</td><td>N1 轻度扰动</td><td>85.0% (73.9–91.9)</td><td>6.05</td><td>0.40</td><td>0.023</td><td>6.35</td><td>0</td><td>★ 非支配</td></tr><tr><td>diffusion_tiny</td><td>N1 轻度扰动</td><td>85.0% (73.9–91.9)</td><td>6.18</td><td>2.58</td><td>0.147</td><td>6.35</td><td>0</td><td></td></tr><tr><td>geo_v2</td><td>N2 中度扰动</td><td>71.7% (59.2–81.5)</td><td>9.78</td><td>0.00</td><td>0.000</td><td>10.73</td><td>0</td><td>★ 非支配</td></tr><tr><td>act_tiny</td><td>N2 中度扰动</td><td>41.7% (30.1–54.3)</td><td>6.10</td><td>0.40</td><td>0.023</td><td>12.45</td><td>0</td><td>★ 非支配</td></tr><tr><td>diffusion_tiny</td><td>N2 中度扰动</td><td>41.7% (30.1–54.3)</td><td>6.22</td><td>2.58</td><td>0.147</td><td>12.46</td><td>0</td><td></td></tr><tr><td>geo_v2</td><td>N3 强压力扰动</td><td>30.0% (19.9–42.5)</td><td>9.71</td><td>0.00</td><td>0.000</td><td>31.60</td><td>0</td><td>★ 非支配</td></tr><tr><td>act_tiny</td><td>N3 强压力扰动</td><td>16.7% (9.3–28.0)</td><td>6.17</td><td>0.40</td><td>0.023</td><td>20.59</td><td>0</td><td>★ 非支配</td></tr><tr><td>diffusion_tiny</td><td>N3 强压力扰动</td><td>15.0% (8.1–26.1)</td><td>6.30</td><td>2.58</td><td>0.147</td><td>20.59</td><td>0</td><td></td></tr></tbody></table>
+<p>!<a href="b_pareto.svg" target="_blank" rel="noopener">成功率-节拍帕累托前沿</a></p>
+<h2 id="3-训练与分析">3. 训练与分析</h2>
+<ul><li>训练损失（首轮→末轮）：<code>act_tiny</code>: 0.03264 → 0.00046；<code>diffusion_tiny</code>: 0.01486 → 0.00012。</li><li><strong>为什么学习型策略没有无条件碾压 V2</strong>：显式几何规划+腕部视觉伺服属于利用物理结构的强先验，在 60 次/域的纯仿真示范规模下样本效率极高；学习型策略的价值在于面对<strong>未建模的感知/接触变化</strong>时能通过示范数据自适应，但需要更大规模示范、真实数据微调与更长的训练，且推理成本更高。</li><li><strong>帕累托解读</strong>：虚线连接各域中“成功率更高且节拍更短”的非支配策略；落在前沿上的策略才是该域的可选部署点，未落前沿的策略应在工程选型中被淘汰。</li><li><strong>部署规模敏感性</strong>：若换成 LeRobot 官方 ACT（约 25 ms/步）与 Diffusion（8 步去噪约 120 ms/步），按 10 Hz 闭环折算的累积推理开销分别约 1.43 s 与 6.84 s；这是选型估算，需在实际边缘 GPU 上复测。</li></ul>
+<h2 id="4-下一步-接入-lerobot-正式实现">4. 下一步（接入 LeRobot 正式实现）</h2>
+<ol><li>用 <code>lerobot</code> 统一数据集格式重采示范（顶视 + 腕部双视角、50–200 条/任务起），直接替换 <code>ActionChunkingPolicy</code> / <code>ConditionalDiffusionPolicy</code> 两个类，评测器不变。</li><li>加入闭环视觉伺服（每 100 ms 重规划一次）与失败样本 DAgger 回流。</li><li>在 WSL2 Gazebo / Isaac Lab 中复跑同 seed，用真实渲染噪声与接触动力学验证前沿是否保持。</li></ol></main></div></body></html>
