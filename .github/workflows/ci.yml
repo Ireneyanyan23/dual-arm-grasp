@@ -1,0 +1,46 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  core-unit-tests:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Run pure-Python core unit tests
+        run: python -m unittest discover -s core -p "test_*.py" -v
+      - name: Run L1 experiment unit tests
+        run: python -m unittest discover -s experiments/l1_single_arm -p "test_*.py" -v
+      - name: Run L1 paired evaluation and bad-case replay
+        run: |
+          python experiments/l1_single_arm/run_l1.py --trials-per-domain 60
+          python experiments/l1_single_arm/replay_failures.py
+      - name: Run B/L2/L3 experiment unit tests
+        run: |
+          python -m unittest discover -s experiments/b_learning -p "test_*.py" -v
+          python -m unittest discover -s experiments/l2_dual_arm -p "test_*.py" -v
+          python -m unittest discover -s experiments/l3_handover -p "test_*.py" -v
+      - name: Run B Pareto and L2/L3 evaluations
+        run: |
+          python experiments/b_learning/run_b.py --demos-per-domain 40 --epochs 8 --trials-per-domain 20
+          python experiments/l2_dual_arm/run_l2.py --trials-per-domain 20
+          python experiments/l3_handover/run_l3.py --trials-per-domain 20
+      - name: Compile all Python sources
+        run: python -m compileall -q core src experiments
+
+  ros2-build:
+    runs-on: ubuntu-22.04
+    container: ros:humble-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y ros-humble-moveit python3-colcon-common-extensions
+      - name: Build workspace
+        shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          colcon build --symlink-install --event-handlers console_direct+

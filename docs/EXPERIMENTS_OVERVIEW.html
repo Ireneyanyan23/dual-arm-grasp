@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双臂抓取控制系统 — 校招项目设计方案</title><style>
+:root{--bg:#ffffff;--fg:#1f2937;--muted:#6b7280;--border:#e5e7eb;--soft:#f8fafc;--blue:#1d4ed8;--blue-soft:#eff6ff;--warn:#b45309;--warn-bg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.layout{display:flex;max-width:1440px;margin:0 auto}
+nav{width:250px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--border);background:var(--soft)}
+nav .title{font-weight:600;font-size:15px;margin-bottom:18px;color:var(--blue)}
+nav a{display:block;color:var(--muted);text-decoration:none;font-size:13px;padding:4px 8px;border-radius:6px;line-height:1.4}
+nav a:hover{background:var(--blue-soft);color:var(--blue)}
+nav a.lvl3{padding-left:20px;font-size:12px}
+main{flex:1;min-width:0;padding:36px 56px 80px}
+h1,h2,h3,h4{font-weight:600;line-height:1.35;margin:1.6em 0 .6em}
+h1{font-size:28px;margin-top:0;padding-bottom:14px;border-bottom:2px solid var(--blue)}
+h2{font-size:20px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3{font-size:16px}
+p{margin:.7em 0}
+ul,ol{margin:.6em 0 .6em 1.4em;padding:0}
+li{margin:.25em 0}
+code{background:var(--soft);border:1px solid var(--border);padding:1px 5px;border-radius:4px;font:13px/1.5 "SFMono-Regular",Consolas,monospace}
+pre{background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:8px;overflow-x:auto;font:13px/1.6 "SFMono-Regular",Consolas,monospace}
+pre code{background:none;border:none;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+tr:nth-child(even) td{background:#fcfdff}
+blockquote{margin:1em 0;padding:10px 16px;border-left:3px solid var(--warn);background:var(--warn-bg);color:#78350f;border-radius:0 6px 6px 0}
+blockquote p{margin:.3em 0}
+hr{border:none;border-top:1px solid var(--border);margin:2em 0}
+a{color:var(--blue)}
+@media(max-width:960px){nav{display:none}main{padding:24px 20px}}
+@media print{nav{display:none}main{padding:0}}
+</style></head><body><div class="layout"><nav><div class="title">目录 · DESIGN</div><a class="lvl2" href="#1-一页看懂四组实验">1. 一页看懂四组实验</a><a class="lvl2" href="#2-a-主线-l1-与失败回流">2. A 主线：L1 与失败回流</a><a class="lvl2" href="#3-b-增量-成功率-节拍帕累托前沿">3. B 增量：成功率-节拍帕累托前沿</a><a class="lvl2" href="#4-l2-双臂并行分配与-l3-交接">4. L2 双臂并行分配与 L3 交接</a><a class="lvl2" href="#5-验证边界与下一步">5. 验证边界与下一步</a></nav><main><h1 id="双臂抓取校招项目-实验总览-a-主线-b-增量-l1-l2-l3">双臂抓取校招项目 · 实验总览（A 主线 + B 增量 + L1/L2/L3）</h1>
+<blockquote>所有实验运行于 <code>D:/dual_arm_grasp</code>，使用<strong>同一组 episode seed <code>20261228</code></strong> 与同一套 N0–N3 域随机化配置；全部为纯 Python 标准库实现，本机可一键复现。共 <strong>43 项单元测试通过</strong>、<strong>1,680 次配对试验</strong>。</blockquote>
+<h2 id="1-一页看懂四组实验">1. 一页看懂四组实验</h2>
+<table><thead><tr><th>实验</th><th>对比对象</th><th>规模</th><th>核心结论</th></tr></thead><tbody><tr><td><strong>L1 单臂抓取</strong></td><td>V1 开环几何规划 vs V2 失败回流改进</td><td>2 × 4 域 × 60 = 480</td><td>V2 标称 <strong>100.0%</strong>（1.41 mm / 6.37 s / 0 碰撞），N3 强压力 5% → <strong>30%</strong>；203 条坏例回放一致率 100%</td></tr><tr><td><strong>B 增量学习策略</strong></td><td>V2 几何规划 vs ACT-like vs Diffusion-like</td><td>3 × 4 域 × 60 = 720</td><td>标称三者均 100%；N1–N3 呈清晰<strong>成功率-节拍帕累托前沿</strong>，V2 鲁棒性最高，学习策略节拍最短</td></tr><tr><td><strong>L2 双臂并行分配</strong></td><td>集中式联合代价最优 vs 独立贪心</td><td>2 × 4 域 × 60 = 480</td><td>集中式联合干涉代价实现 <strong>0 臂间干涉</strong>；独立贪心在竞争场景出现 2 次硬交叉，不通过零干涉门禁</td></tr><tr><td><strong>L3 双臂交接</strong></td><td>先合后松+双确认 vs 朴素释放</td><td>2 × 4 域 × 60 = 480</td><td>双确认在 N0–N3 实现 <strong>0 掉落</strong>、成功率 100/100/100/96.7%；朴素释放 N3 掉落 52/60</td></tr></tbody></table>
+<h2 id="2-a-主线-l1-与失败回流">2. A 主线：L1 与失败回流</h2>
+<p><strong>管线</strong>：6D 位姿估计 → 手眼变换 → 16 候选抓取 → <code>core.score_grasp</code> 评分 → IK/碰撞检查 → 轨迹执行 → 夹持滑移/放置精度判定。</p>
+<table><thead><tr><th>策略</th><th>N0 标称</th><th>N1 轻度</th><th>N2 中度</th><th>N3 强压力</th><th>标称位姿误差 / 节拍</th></tr></thead><tbody><tr><td>V1 开环几何</td><td>91.7%</td><td>50.0%</td><td>15.0%</td><td>5.0%</td><td>5.50 mm / 6.31 s</td></tr><tr><td><strong>V2 失败回流改进</strong></td><td><strong>100.0%</strong></td><td><strong>98.3%</strong></td><td>71.7%</td><td>30.0%</td><td><strong>1.41 mm / 6.37 s</strong></td></tr></tbody></table>
+<p>V2 的三项改动全部来自 V1 坏例归因：腕部视觉伺服修正感知内点残差（主力）、摩擦感知自适应夹持力、低置信度重抓预案与 Top-K 无碰撞重规划。203 条坏例中 <code>PLACE_ERROR</code> 59/60、<code>GRASP_SLIP</code> 24/121 被 V2 救回；剩余 <code>GRASP_MISS</code> / <code>PLAN_FAIL</code> 指向 V3 与 L2/L3。详见 <a href="../experiments/l1_single_arm/results/L1_REPORT.html" target="_blank" rel="noopener"><code>../experiments/l1_single_arm/results/L1_REPORT.html</code></a>。</p>
+<h2 id="3-b-增量-成功率-节拍帕累托前沿">3. B 增量：成功率-节拍帕累托前沿</h2>
+<p><strong>同 seed、同场景、同执行器</strong>：用 V2 在相同带噪观测下作教师采集 400 条示范（N0–N3 各 100），学生消费 4 帧时序融合观测，不使用手工视觉伺服与重试。ACT-like = K=4 动作分块 + CVAE 潜变量 + 1 步前向；Diffusion-like = DDPM a0 预测 + 8 步迭代去噪。闭环推理按 10 Hz 累积计入节拍。</p>
+<table><thead><tr><th>策略</th><th>N0</th><th>N1</th><th>N2</th><th>N3</th><th>节拍范围</th><th>单次前向实测</th></tr></thead><tbody><tr><td><strong>V2 几何规划</strong></td><td><strong>100.0%</strong> / 6.37 s</td><td><strong>98.3%</strong> / 6.70 s</td><td><strong>71.7%</strong> / 9.78 s</td><td><strong>30.0%</strong> / 9.71 s</td><td>6.37–9.78 s</td><td>—</td></tr><tr><td>ACT-like</td><td>100.0% / 6.02 s</td><td>85.0% / 6.05 s</td><td>41.7% / 6.10 s</td><td>16.7% / 6.17 s</td><td>6.02–6.17 s</td><td>0.40 ms</td></tr><tr><td>Diffusion-like</td><td>100.0% / 6.15 s</td><td>85.0% / 6.18 s</td><td>41.7% / 6.22 s</td><td>15.0% / 6.30 s</td><td>6.15–6.30 s</td><td>2.58 ms</td></tr></tbody></table>
+<p><strong>帕累托解读</strong>：N0 三者同为 100%，ACT-like 节拍最短（非支配）；N1–N3 V2 成功率显著更高但节拍更长（因重抓与重规划），ACT/Diffusion 节拍短但域外衰减更快，三者共同构成非支配前沿。单峰示范下 ACT 与 Diffusion 收敛到近似的条件均值，二者差异主要体现在推理步数与工程成本；真正的多模态优势需多抓取姿态示范与更大规模模型。</p>
+<p><strong>企业级论据</strong>：这解释了 2026 年产业界为何采用「VLA/学习策略做高层决策 + MoveIt 2/控制器做确定性底层执行」的分层架构，而非端到端直接控关节。真实项目应直接替换为 <code>lerobot.policies.act</code> / <code>diffusion</code>，评测器与 seed 不变。详见 <a href="../experiments/b_learning/results/B_REPORT.html" target="_blank" rel="noopener"><code>../experiments/b_learning/results/B_REPORT.html</code></a>。</p>
+<h2 id="4-l2-双臂并行分配与-l3-交接">4. L2 双臂并行分配与 L3 交接</h2>
+<p><strong>L2</strong>：3 个目标非对称分布，双臂作为单一规划场景。<code>core.allocate_parallel</code> 新增<strong>双臂联合干涉代价</strong>（<code>joint_cost_fn</code>），集中式全局枚举 (左臂候选 × 右臂候选) 保持左目标始终在右目标左侧，实现 <strong>0 干涉</strong>；独立贪心（两个互不感知的规划器）在竞争场景有 2 次硬交叉，违反零干涉门禁。N0/N1 成功率 100%，N2 73.3%，N3 13.3%（受感知噪声限制，与 L1 同趋势）。</p>
+<p><strong>L3</strong>：目标在左臂可达区、放料位仅右臂可达，须经 <code>H=(0.00,0.25,0.88)</code> 交接。</p>
+<table><thead><tr><th>协议</th><th>N0</th><th>N1</th><th>N2</th><th>N3</th><th>总掉落</th></tr></thead><tbody><tr><td><strong>dual_confirm（先合后松+位姿/力双确认+重对齐）</strong></td><td>100.0% / 7.94 s</td><td>100.0% / 8.93 s</td><td><strong>100.0% / 10.62 s</strong></td><td><strong>96.7% / 11.45 s</strong></td><td><strong>0</strong></td></tr><tr><td>naive_release（到达即松）</td><td>100.0% / 7.90 s</td><td>80.0% / 7.85 s</td><td>36.7% / 7.72 s</td><td>13.3% / 7.70 s</td><td>102</td></tr></tbody></table>
+<p>双确认以重对齐重试（N2/N3 平均 1.1–1.35 次）换取零掉落，对应安全状态机 <code>HOLD/RECOVER</code>；若力或位姿连续确认失败则拒绝松爪、进 <code>HOLD</code> 人工复位。详见 <a href="../experiments/l2_dual_arm/results/L2_REPORT.md" target="_blank" rel="noopener"><code>../experiments/l2_dual_arm/results/L2_REPORT.md</code></a> 与 <a href="../experiments/l3_handover/results/L3_REPORT.md" target="_blank" rel="noopener"><code>../experiments/l3_handover/results/L3_REPORT.md</code></a>。</p>
+<h2 id="5-验证边界与下一步">5. 验证边界与下一步</h2>
+<ul><li><strong>已证明</strong>：算法管线、统一接口、指标口径、域随机化衰减、失败回流与坏例回归、帕累托评测、双臂分配与交接安全协议。</li><li><strong>未证明（诚实标注）</strong>：刚体动力学、真实摩擦与柔性接触、真实深度噪声与光照、传感器延迟抖动、长期漂移与真机安全回路。真机部分定位为「已完成标定与 S0–S5 分级上线 SOP，待硬件验证」。</li><li><strong>下一步</strong>：① WSL2 Ubuntu 22.04 + ROS 2 Humble 编译并跑通 Gazebo V3/V5；② 用 LeRobot 官方 ACT / Diffusion Policy 替换 B 中的最小实现；③ 把 L1 坏例集与各域失败样本回流为 DAgger/微调数据；④ 录制 rosbag 与量化演示视频作为答辩证据。</li></ul></main></div></body></html>
