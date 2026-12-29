@@ -5,10 +5,9 @@ The runner is the ROS 2 bridge between the deterministic L1 episode plan and
 Gazebo Classic rigid-body physics:
 
   * spawns an SDF object with exact mass and Coulomb mu for each episode
-    (``gazebo_msgs/srv/SpawnModel`` + ``DeleteModel``);
-  * injects object pose / jitter via ``gazebo_msgs/srv/SetModelState``;
+    (``gazebo_msgs/srv/SpawnEntity`` + ``DeleteEntity``);
   * commands left arm + gripper through ``ros2_control`` FollowJointTrajectory;
-  * records ground-truth object poses (``GetModelState``), wrist F/T wrench
+  * records ground-truth object poses (``GetEntityState``), wrist F/T wrench
     (``/m6/wrench/left``) and RGB-D depth statistics (``/m6/camera/depth``);
   * writes one JSONL record per trial with the same field schema as L1 plus
     physics telemetry, consumed by ``experiments/m6_gazebo/analyze.py``.
@@ -130,7 +129,7 @@ class M6Runner:
         import rclpy
         from rclpy.node import Node
         from rclpy.action import ActionClient
-        from gazebo_msgs.srv import SpawnModel, DeleteModel, SetModelState, GetModelState
+        from gazebo_msgs.srv import SpawnEntity, DeleteEntity, GetEntityState
         from control_msgs.action import FollowJointTrajectory
         from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
         from geometry_msgs.msg import Pose
@@ -139,10 +138,9 @@ class M6Runner:
         class RunnerNode(Node):
             def __init__(outer) -> None:
                 super().__init__('m6_trial_runner')
-                outer.spawn_cli = outer.create_client(SpawnModel, '/gazebo/spawn_sdf_model')
-                outer.delete_cli = outer.create_client(DeleteModel, '/gazebo/delete_model')
-                outer.state_cli = outer.create_client(SetModelState, '/gazebo/set_model_state')
-                outer.get_cli = outer.create_client(GetModelState, '/gazebo/get_model_state')
+                outer.spawn_cli = outer.create_client(SpawnEntity, '/spawn_entity')
+                outer.delete_cli = outer.create_client(DeleteEntity, '/delete_entity')
+                outer.get_cli = outer.create_client(GetEntityState, '/get_entity_state')
                 outer.traj_cli = ActionClient(
                     outer, FollowJointTrajectory,
                     '/left_arm_controller/follow_joint_trajectory')
@@ -168,7 +166,12 @@ class M6Runner:
                 rclpy.spin_until_future_complete(outer, fut, timeout_sec=10.0)
                 if fut.result() is None:
                     raise RuntimeError(f'Gazebo service timeout: {service_name}')
-                return fut.result()
+                res = fut.result()
+                if hasattr(res, 'success') and not res.success:
+                    raise RuntimeError(
+                        f'Gazebo service {service_name} failed: '
+                        f'{getattr(res, "status_message", "")}')
+                return res
 
             def send_joints(outer, cli, names: list[str], points: list[list[float]],
                             duration_s: float) -> bool:
@@ -200,15 +203,15 @@ class M6Runner:
                 rec = self._base_record(ep)
                 name = f"{ep['object_id']}_m6"
                 try:
-                    spawn = SpawnModel.Request()
-                    spawn.model_name = name
-                    spawn.model_xml = episode_sdf(ep)
+                    spawn = SpawnEntity.Request()
+                    spawn.name = name
+                    spawn.sdf = episode_sdf(ep)
                     spawn.robot_namespace = '/m6'
                     spawn.initial_pose = Pose()
                     spawn.initial_pose.position.x = ep['true_pose_xyz'][0]
                     spawn.initial_pose.position.y = ep['true_pose_xyz'][1]
                     spawn.initial_pose.position.z = ep['true_pose_xyz'][2]
-                    node.call(node.spawn_cli, spawn, '/gazebo/spawn_sdf_model')
+                    node.call(node.spawn_cli, spawn, '/spawn_entity')
 
                     # Scripted pick-and-place under real ODE contact physics.
                     q_close = self._closure_for_opening(ep)
@@ -221,12 +224,12 @@ class M6Runner:
                     node.send_joints(node.grip_cli, LEFT_GRIP_JOINTS,
                                      [q_close, GRIP_OPEN], 0.5)
 
-                    state = GetModelState.Request()
-                    state.model_name = name
-                    final = node.call(node.get_cli, state, '/gazebo/get_model_state')
-                    fx = final.pose.position.x
-                    fy = final.pose.position.y
-                    fz = final.pose.position.z
+                    state = GetEntityState.Request()
+                    state.name = name
+                    final = node.call(node.get_cli, state, '/get_entity_state')
+                    fx = final.state.pose.position.x
+                    fy = final.state.pose.position.y
+                    fz = final.state.pose.position.z
                     err = math.sqrt((fx - m6.PLACE_TARGET[0]) ** 2
                                     + (fy - m6.PLACE_TARGET[1]) ** 2
                                     + (fz - m6.PLACE_TARGET[2]) ** 2)
@@ -247,9 +250,9 @@ class M6Runner:
                                 'error': str(exc), 'cycle_time_s': round(time.monotonic() - t0, 3)})
                 finally:
                     try:
-                        deleter = DeleteModel.Request()
-                        deleter.model_name = name
-                        node.call(node.delete_cli, deleter, '/gazebo/delete_model')
+                        deleter = DeleteEntity.Request()
+                        deleter.name = name
+                        node.call(node.delete_cli, deleter, '/delete_entity')
                     except Exception:
                         pass
                     node.wrench_samples.clear()

@@ -54,8 +54,8 @@ import config; print(config.DOMAINS['$DOMAIN'].ft_force_stddev_n)")
   # Wait for Gazebo + ros2_control controllers to become available.
   READY=0
   for _ in $(seq 1 90); do
-    if ros2 service list 2>/dev/null | grep -q '/gazebo/spawn_sdf_model' && \
-       ros2 service list 2>/dev/null | grep -q '/gazebo/get_model_state' && \
+    if ros2 service list 2>/dev/null | grep -q '/spawn_entity' && \
+       ros2 service list 2>/dev/null | grep -q '/get_entity_state' && \
        ros2 action list 2>/dev/null | grep -q '/left_arm_controller/follow_joint_trajectory'; then
       READY=1
       break
