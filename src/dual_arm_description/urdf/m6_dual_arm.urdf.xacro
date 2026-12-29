@@ -41,9 +41,11 @@
   <xacro:finger_pad_contact link_name="right_finger_left"/>
   <xacro:finger_pad_contact link_name="right_finger_right"/>
 
-  <!-- Wrist F/T sensor attached to tool0 link: publishes wrench on /m6/wrench. -->
+  <!-- Wrist F/T: joint-level force_torque sensor + model-level ROS plugin.
+       Gazebo 11 only allows force_torque sensors on joints, while
+       libgazebo_ros_ft_sensor.so is a ModelPlugin taking <joint_name>. -->
   <xacro:macro name="wrist_ft" params="prefix">
-    <gazebo reference="${prefix}_tool0">
+    <gazebo reference="${prefix}_joint_6">
       <sensor name="${prefix}_wrist_ft" type="force_torque">
         <always_on>true</always_on>
         <update_rate>100</update_rate>
@@ -62,13 +64,16 @@
             <stddev>${ft_torque_stddev}</stddev>
           </noise>
         </torque>
-        <plugin filename="libgazebo_ros_ft_sensor.so" name="gazebo_ros_${prefix}_ft">
-          <ros>
-            <namespace>/m6</namespace>
-            <remapping>~/wrench:=wrench/${prefix}</remapping>
-          </ros>
-        </plugin>
       </sensor>
+    </gazebo>
+    <gazebo>
+      <plugin filename="libgazebo_ros_ft_sensor.so" name="gazebo_ros_${prefix}_ft">
+        <ros>
+          <namespace>/m6</namespace>
+          <remapping>~/wrench:=wrench/${prefix}</remapping>
+        </ros>
+        <joint_name>${prefix}_joint_6</joint_name>
+      </plugin>
     </gazebo>
   </xacro:macro>
 

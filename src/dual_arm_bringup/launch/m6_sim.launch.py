@@ -17,17 +17,19 @@ from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 
 
-class StripXmlDeclaration(Substitution):
-    """Remove the leading <?xml ...?> line so gazebo_ros2_control can parse
-    robot_description as a ROS 2 CLI parameter override."""
+class SingleLineRobotDescription(Substitution):
+    """Produce a comment-free single-line XML string so gazebo_ros2_control can
+    pass robot_description via a ROS 2 CLI --param override."""
 
     def __init__(self, command):
         self.command = command
 
     def perform(self, context):
+        import re
         text = self.command.perform(context)
-        return '\n'.join(line for line in text.splitlines()
-                         if not line.lstrip().startswith('<?xml'))
+        text = re.sub(r'<\?xml[^>]*\?>', '', text)
+        text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
+        return ' '.join(line.strip() for line in text.splitlines() if line.strip())
 
 
 def generate_launch_description():
@@ -78,7 +80,7 @@ def generate_launch_description():
             }.items(),
         ),
         Node(package='robot_state_publisher', executable='robot_state_publisher',
-             parameters=[{'robot_description': ParameterValue(StripXmlDeclaration(Command([
+             parameters=[{'robot_description': ParameterValue(SingleLineRobotDescription(Command([
                  'xacro ', urdf, ' ft_force_stddev:=', ft_stddev])), value_type=str)},
                          {'use_sim_time': True}]),
         Node(package='gazebo_ros', executable='spawn_entity.py',
