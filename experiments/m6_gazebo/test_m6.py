@@ -84,8 +84,8 @@ class M6WorldModelTests(unittest.TestCase):
         for token in ('<mu>0.80</mu>',
                       '<kp>5000000</kp>', '<kd>1000</kd>',
                       '<type>gaussian</type>', '<stddev>0.0008</stddev>',
-                      'libgazebo_ros_camera.so', 'libgazebo_ros_factory.so',
-                      'libgazebo_ros_state.so', 'source_tray', 'place_tray',
+                      'libgazebo_ros_camera.so', 'libgazebo_ros_state.so',
+                      'source_tray', 'place_tray',
                       'distractor_01', 'distractor_02'):
             self.assertIn(token, text)
 

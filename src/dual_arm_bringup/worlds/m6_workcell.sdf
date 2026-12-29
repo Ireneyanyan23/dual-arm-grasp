@@ -5,8 +5,8 @@
      D435i-like depth noise and wrist force/torque sensing. -->
 <sdf version="1.7">
   <world name="dual_arm_m6">
-    <!-- ROS 2 Humble gazebo_ros service plugins (spawn/delete/get/set model state). -->
-    <plugin filename="libgazebo_ros_factory.so" name="gazebo_ros_factory"/>
+    <!-- gazebo_ros factory is auto-loaded by gazebo.launch.py (-s); state plugin
+         exposes /gazebo/get_model_state and /gazebo/set_model_state. -->
     <plugin filename="libgazebo_ros_state.so" name="gazebo_ros_state"/>
     <gravity>0 0 -9.81</gravity>
 

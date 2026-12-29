@@ -33,6 +33,9 @@ set +u  # ROS 2 setup scripts are incompatible with nounset
 source /opt/ros/humble/setup.bash
 source "$WS/install/setup.bash"
 set -u
+# Headless CI has no ALSA device; force OpenAL null backend and software GL.
+export ALSOFT_DRIVERS=null
+export LIBGL_ALWAYS_SOFTWARE=1
 
 for DOMAIN in N0 N1 N2 N3; do
   echo "[M6] === Domain $DOMAIN ($TRIALS trials) ==="
