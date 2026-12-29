@@ -13,7 +13,11 @@ on:
   push:
     paths:
       - 'scripts/m6_wsl_run.sh'
+      - 'scripts/m6_wsl_setup.sh'
       - 'src/dual_arm_bringup/worlds/m6_workcell.sdf'
+      - 'src/dual_arm_bringup/launch/m6_sim.launch.py'
+      - 'src/dual_arm_bringup/scripts/m6_trial_runner.py'
+      - 'src/dual_arm_description/urdf/m6_dual_arm.urdf.xacro'
 
 permissions:
   contents: write

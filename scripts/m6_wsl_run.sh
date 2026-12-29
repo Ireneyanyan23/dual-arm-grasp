@@ -104,3 +104,4 @@ python3 "$REPO/experiments/m6_gazebo/analyze.py" --strict
 echo "[M6] DONE: $RESULTS/M6_REPORT.md"
 # M6 diagnostic results are written to experiments/m6_gazebo/results/m6_diagnostics.log
 # Headless ALSA/OpenAL null driver set above for GitHub Actions runners
+# Auto-replay triggered on M6 physics/launch/world changes
