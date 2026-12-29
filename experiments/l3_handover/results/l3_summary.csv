@@ -1,0 +1,9 @@
+﻿policy,domain,trials,success_rate,success_ci95_low,success_ci95_high,mean_cycle_time_s,drops,mean_retries,mean_pose_error_mm,collisions
+dual_confirm,N0,60,100.0,93.98,100.0,7.94,0,0.02,1.42,0
+dual_confirm,N1,60,100.0,93.98,100.0,8.93,0,0.42,2.23,0
+dual_confirm,N2,60,100.0,93.98,100.0,10.615,0,1.1,2.62,0
+dual_confirm,N3,60,96.67,88.64,99.08,11.45,0,1.35,3.45,0
+naive_release,N0,60,100.0,93.98,100.0,7.9,0,0.0,1.45,0
+naive_release,N1,60,80.0,68.22,88.17,7.85,12,0.0,3.23,0
+naive_release,N2,60,36.67,25.62,49.32,7.722,38,0.0,5.68,0
+naive_release,N3,60,13.33,6.91,24.17,7.703,52,0.0,8.1,0
