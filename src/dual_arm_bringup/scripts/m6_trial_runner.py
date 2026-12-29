@@ -257,9 +257,12 @@ class M6Runner:
                 self.output.parent.mkdir(parents=True, exist_ok=True)
                 with self.output.open('a', encoding='utf-8') as fp:
                     fp.write(json.dumps(rec, ensure_ascii=False) + '\n')
+                detail = ''
+                if rec['failure_reason'] == 'GAZEBO_ERROR':
+                    detail = f" detail={str(rec.get('error', ''))[:300]}"
                 node.get_logger().info(
                     f"M6 {self.domain} {rec['trial_index']}: "
-                    f"{rec['failure_reason']} err={rec.get('pose_error_mm')}mm")
+                    f"{rec['failure_reason']} err={rec.get('pose_error_mm')}mm{detail}")
         finally:
             node.destroy_node()
             rclpy.shutdown()
@@ -323,7 +326,7 @@ def main() -> None:
         # M6Runner.run() appends one JSONL line per trial; all domains share
         # the same output file so analyze.py can build one consolidated report.
         count = M6Runner(d, args.trials_per_domain, args.seed, args.output).run()
-        print(f'M6 {d}: {count} trials -> {out}')
+        print(f'M6 {d}: {count} trials -> {args.output}')
 
 
 if __name__ == '__main__':
