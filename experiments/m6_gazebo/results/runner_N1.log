@@ -1,21 +1,181 @@
-[INFO] [1798557183.224495253] [m6_trial_runner]: M6 N1 0: PLACE_ERROR err=590.701mm
-[INFO] [1798557184.020792375] [m6_trial_runner]: M6 N1 1: PLACE_ERROR err=571.216mm
-[INFO] [1798557184.838728179] [m6_trial_runner]: M6 N1 2: PLACE_ERROR err=584.771mm
-[INFO] [1798557185.655130795] [m6_trial_runner]: M6 N1 3: PLACE_ERROR err=545.184mm
-[INFO] [1798557186.472370735] [m6_trial_runner]: M6 N1 4: PLACE_ERROR err=653.756mm
-[INFO] [1798557187.289152144] [m6_trial_runner]: M6 N1 5: PLACE_ERROR err=601.984mm
-[INFO] [1798557188.112097240] [m6_trial_runner]: M6 N1 6: PLACE_ERROR err=554.818mm
-[INFO] [1798557188.944258194] [m6_trial_runner]: M6 N1 7: PLACE_ERROR err=656.901mm
-[INFO] [1798557189.761309265] [m6_trial_runner]: M6 N1 8: PLACE_ERROR err=549.541mm
-[INFO] [1798557190.578556906] [m6_trial_runner]: M6 N1 9: PLACE_ERROR err=540.24mm
-[INFO] [1798557191.395166493] [m6_trial_runner]: M6 N1 10: PLACE_ERROR err=635.668mm
-[INFO] [1798557192.212033369] [m6_trial_runner]: M6 N1 11: PLACE_ERROR err=678.171mm
-[INFO] [1798557193.032229754] [m6_trial_runner]: M6 N1 12: PLACE_ERROR err=554.32mm
-[INFO] [1798557193.853920410] [m6_trial_runner]: M6 N1 13: PLACE_ERROR err=651.411mm
-[INFO] [1798557194.675058101] [m6_trial_runner]: M6 N1 14: PLACE_ERROR err=543.568mm
-[INFO] [1798557195.492491497] [m6_trial_runner]: M6 N1 15: PLACE_ERROR err=555.834mm
-[INFO] [1798557196.311754212] [m6_trial_runner]: M6 N1 16: PLACE_ERROR err=669.294mm
-[INFO] [1798557197.131867108] [m6_trial_runner]: M6 N1 17: PLACE_ERROR err=549.595mm
-[INFO] [1798557197.950962107] [m6_trial_runner]: M6 N1 18: PLACE_ERROR err=512.631mm
-[INFO] [1798557198.769292558] [m6_trial_runner]: M6 N1 19: PLACE_ERROR err=597.66mm
+[INFO] [1798623886.719814885] [m6_trial_runner]:   [preclose] obj xyz=(-0.3139,0.1242,0.7975) rpy_deg=(-0.0,+0.0,+0.0)
+[INFO] [1798623886.720174007] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.3203,0.1108,0.9513) rpy_deg=(-176.4,-0.8,+1.0) cmd=(-0.3139,0.1242,0.9325)
+[INFO] [1798623890.841645928] [m6_trial_runner]:   [grip] xyz=(-0.2511,0.1526,0.7975) rpy_deg=(-0.0,+0.0,+37.0) tool0_z=0.9513 offset=(+0.0628,+0.0285)
+[INFO] [1798623890.841936346] [m6_trial_runner]:   [grip] tool0 xyz=(-0.3203,0.1107,0.9513) rpy_deg=(-176.5,-0.8,+1.0)
+[INFO] [1798623890.842372154] [m6_trial_runner]:   [grip] fingers q=(-0.00014,-0.00001) gap=-0.00015 cmd_close=0.02150 objw=0.0450
+[INFO] [1798623894.612380160] [m6_trial_runner]:   [break] xyz=(-0.2511,0.1526,0.7975) rpy_deg=(-0.0,+0.0,+37.0) tool0_z=0.9975
+[INFO] [1798623894.612762356] [m6_trial_runner]:   [break] fingers gap=-0.00035
+[INFO] [1798623896.866646046] [m6_trial_runner]:   [lift] xyz=(-0.2511,0.1526,0.7975) rpy_deg=(-0.0,+0.0,+37.0) tool0_z=1.1608
+[INFO] [1798623914.792313792] [m6_trial_runner]: M6 N1 0: PLACE_ERROR err=522.347mm
+[INFO] [1798623923.646629573] [m6_trial_runner]:   [preclose] obj xyz=(-0.2941,0.1266,0.7880) rpy_deg=(-0.0,+0.0,+0.0)
+[INFO] [1798623923.649382805] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.3008,0.1148,0.9412) rpy_deg=(-176.7,-0.7,+0.7) cmd=(-0.2941,0.1266,0.9230)
+[INFO] [1798623927.776254689] [m6_trial_runner]:   [grip] xyz=(-0.2331,0.1480,0.7880) rpy_deg=(-0.0,+0.0,-5.6) tool0_z=0.9412 offset=(+0.0610,+0.0214)
+[INFO] [1798623927.776603254] [m6_trial_runner]:   [grip] tool0 xyz=(-0.3008,0.1148,0.9412) rpy_deg=(-176.7,-0.7,+0.7)
+[INFO] [1798623927.776781363] [m6_trial_runner]:   [grip] fingers q=(-0.00014,0.00001) gap=-0.00013 cmd_close=0.01400 objw=0.0300
+[INFO] [1798623931.615691276] [m6_trial_runner]:   [break] xyz=(-0.2331,0.1480,0.7880) rpy_deg=(-0.0,+0.0,-5.6) tool0_z=0.9873
+[INFO] [1798623931.616178791] [m6_trial_runner]:   [break] fingers gap=-0.00013
+[INFO] [1798623933.871800571] [m6_trial_runner]:   [lift] xyz=(-0.2331,0.1480,0.7880) rpy_deg=(-0.0,+0.0,-5.6) tool0_z=1.1618
+[INFO] [1798623961.001553984] [m6_trial_runner]: M6 N1 1: PLACE_ERROR err=506.598mm
+[INFO] [1798623969.712850989] [m6_trial_runner]:   [preclose] obj xyz=(-0.3130,0.1421,0.8050) rpy_deg=(+0.0,+0.0,+0.0)
+[INFO] [1798623969.713384880] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.3204,0.1286,0.9592) rpy_deg=(-176.6,-0.6,+0.8) cmd=(-0.3130,0.1421,0.9400)
+[INFO] [1798623973.848594067] [m6_trial_runner]:   [grip] xyz=(-0.2116,0.1739,0.7970) rpy_deg=(+90.0,+65.7,-21.9) tool0_z=0.9592 offset=(+0.1014,+0.0319)
+[INFO] [1798623973.848898145] [m6_trial_runner]:   [grip] tool0 xyz=(-0.3204,0.1286,0.9592) rpy_deg=(-176.6,-0.6,+0.8)
+[INFO] [1798623973.849156134] [m6_trial_runner]:   [grip] fingers q=(-0.00012,-0.00031) gap=-0.00044 cmd_close=0.02100 objw=0.0440
+[INFO] [1798623977.731037466] [m6_trial_runner]:   [break] xyz=(-0.2117,0.1739,0.7970) rpy_deg=(+90.0,+65.6,-21.9) tool0_z=1.0051
+[INFO] [1798623977.731680876] [m6_trial_runner]:   [break] fingers gap=-0.00042
+[INFO] [1798623979.987003120] [m6_trial_runner]:   [lift] xyz=(-0.2117,0.1739,0.7970) rpy_deg=(+90.0,+65.6,-21.9) tool0_z=1.1593
+[INFO] [1798624017.126943773] [m6_trial_runner]: M6 N1 2: PLACE_ERROR err=478.573mm
+[INFO] [1798624025.913630681] [m6_trial_runner]:   [preclose] obj xyz=(-0.2626,0.1145,0.7975) rpy_deg=(-0.0,+0.0,+0.0)
+[INFO] [1798624025.916367178] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.2673,0.1006,0.9538) rpy_deg=(-176.2,-0.4,+0.6) cmd=(-0.2626,0.1145,0.9325)
+[INFO] [1798624030.046150842] [m6_trial_runner]:   [grip] xyz=(-0.2230,0.1553,0.7975) rpy_deg=(-180.0,+0.0,-83.6) tool0_z=0.9538 offset=(+0.0396,+0.0408)
+[INFO] [1798624030.046561812] [m6_trial_runner]:   [grip] tool0 xyz=(-0.2673,0.1005,0.9538) rpy_deg=(-176.2,-0.5,+0.7)
+[INFO] [1798624030.047014485] [m6_trial_runner]:   [grip] fingers q=(-0.00015,0.00002) gap=-0.00014 cmd_close=0.02150 objw=0.0450
+[INFO] [1798624033.863242729] [m6_trial_runner]:   [break] xyz=(-0.2230,0.1553,0.7975) rpy_deg=(-180.0,+0.0,-83.6) tool0_z=1.0006
+[INFO] [1798624033.863549141] [m6_trial_runner]:   [break] fingers gap=-0.00013
+[INFO] [1798624036.170043562] [m6_trial_runner]:   [lift] xyz=(-0.2230,0.1553,0.7975) rpy_deg=(-180.0,+0.0,-83.6) tool0_z=1.1633
+[INFO] [1798624082.041014647] [m6_trial_runner]: M6 N1 3: PLACE_ERROR err=494.651mm
+[INFO] [1798624090.877896629] [m6_trial_runner]:   [preclose] obj xyz=(-0.3901,0.1676,0.7880) rpy_deg=(-0.0,+0.0,+0.0)
+[INFO] [1798624090.878170272] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.4030,0.1558,0.9364) rpy_deg=(-177.3,-1.1,+0.9) cmd=(-0.3901,0.1676,0.9230)
+[INFO] [1798624095.003970194] [m6_trial_runner]:   [grip] xyz=(-0.3185,0.1816,0.7880) rpy_deg=(-0.0,+0.0,-11.9) tool0_z=0.9354 offset=(+0.0716,+0.0140)
+[INFO] [1798624095.004858815] [m6_trial_runner]:   [grip] tool0 xyz=(-0.4029,0.1557,0.9354) rpy_deg=(-177.3,-1.1,+0.9)
+[INFO] [1798624095.005095873] [m6_trial_runner]:   [grip] fingers q=(-0.00010,-0.00002) gap=-0.00011 cmd_close=0.01400 objw=0.0300
+[INFO] [1798624098.893943797] [m6_trial_runner]:   [break] xyz=(-0.3185,0.1816,0.7880) rpy_deg=(-0.0,+0.0,-11.9) tool0_z=0.9799
+[INFO] [1798624098.894747980] [m6_trial_runner]:   [break] fingers gap=-0.00012
+[INFO] [1798624101.164110476] [m6_trial_runner]:   [lift] xyz=(-0.3185,0.1816,0.7880) rpy_deg=(-0.0,+0.0,-11.9) tool0_z=1.1557
+[INFO] [1798624155.982798383] [m6_trial_runner]: M6 N1 4: PLACE_ERROR err=580.775mm
+[INFO] [1798624164.693929881] [m6_trial_runner]:   [preclose] obj xyz=(-0.3265,0.1266,0.8050) rpy_deg=(-0.0,-0.0,+0.0)
+[INFO] [1798624164.694789959] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.3334,0.1120,0.9591) rpy_deg=(-176.5,-0.5,+0.8) cmd=(-0.3265,0.1266,0.9400)
+[INFO] [1798624168.825516861] [m6_trial_runner]:   [grip] xyz=(-0.2728,0.1562,0.8050) rpy_deg=(-180.0,-0.0,-112.0) tool0_z=0.9592 offset=(+0.0536,+0.0296)
+[INFO] [1798624168.825780369] [m6_trial_runner]:   [grip] tool0 xyz=(-0.3330,0.1122,0.9592) rpy_deg=(-176.4,-0.7,+1.0)
+[INFO] [1798624168.825982394] [m6_trial_runner]:   [grip] fingers q=(-0.00013,0.00000) gap=-0.00013 cmd_close=0.02100 objw=0.0440
+[INFO] [1798624172.595286208] [m6_trial_runner]:   [break] xyz=(-0.2728,0.1562,0.8050) rpy_deg=(-180.0,-0.0,-112.0) tool0_z=1.0053
+[INFO] [1798624172.595822958] [m6_trial_runner]:   [break] fingers gap=-0.00023
+[INFO] [1798624174.901585828] [m6_trial_runner]:   [lift] xyz=(-0.2728,0.1562,0.8050) rpy_deg=(-180.0,-0.0,-112.0) tool0_z=1.1600
+[INFO] [1798624237.353414864] [m6_trial_runner]: M6 N1 5: PLACE_ERROR err=542.282mm
+[INFO] [1798624246.095769926] [m6_trial_runner]:   [preclose] obj xyz=(-0.2972,0.2085,0.7975) rpy_deg=(-0.0,+0.0,+0.0)
+[INFO] [1798624246.099068773] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.3073,0.2000,0.9494) rpy_deg=(-177.3,-1.0,+0.7) cmd=(-0.2972,0.2085,0.9325)
+[INFO] [1798624250.236167259] [m6_trial_runner]:   [grip] xyz=(-0.2557,0.2306,0.8302) rpy_deg=(+17.4,+78.2,+40.7) tool0_z=0.9497 offset=(+0.0415,+0.0221)
+[INFO] [1798624250.236400892] [m6_trial_runner]:   [grip] tool0 xyz=(-0.3072,0.1996,0.9497) rpy_deg=(-177.6,-1.3,+1.0)
+[INFO] [1798624250.237036271] [m6_trial_runner]:   [grip] fingers q=(0.00211,0.04457) gap=0.04668 cmd_close=0.02150 objw=0.0450
+[INFO] [1798624254.166532778] [m6_trial_runner]:   [break] xyz=(-0.2246,0.2132,0.7975) rpy_deg=(+90.0,+0.0,+160.9) tool0_z=0.9939
+[INFO] [1798624254.166808665] [m6_trial_runner]:   [break] fingers gap=-0.00011
+[INFO] [1798624256.474154777] [m6_trial_runner]:   [lift] xyz=(-0.2246,0.2132,0.7975) rpy_deg=(+90.0,+0.0,+160.9) tool0_z=1.1581
+[INFO] [1798624329.398784306] [m6_trial_runner]: M6 N1 6: PLACE_ERROR err=482.52mm
+[INFO] [1798624338.210783554] [m6_trial_runner]:   [preclose] obj xyz=(-0.3539,0.2360,0.7880) rpy_deg=(-0.0,+0.0,+1.3)
+[INFO] [1798624338.211433585] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.4215,0.2452,0.9342) rpy_deg=(-177.6,-1.7,+1.3) cmd=(-0.4052,0.2542,0.9230)
+[INFO] [1798624342.338041276] [m6_trial_runner]:   [grip] xyz=(-0.3413,0.2556,0.7880) rpy_deg=(-0.0,+0.0,+8.0) tool0_z=0.9342 offset=(+0.0639,+0.0014)
+[INFO] [1798624342.338356632] [m6_trial_runner]:   [grip] tool0 xyz=(-0.4215,0.2452,0.9342) rpy_deg=(-177.6,-1.7,+1.2)
+[INFO] [1798624342.338569122] [m6_trial_runner]:   [grip] fingers q=(-0.00007,-0.00025) gap=-0.00032 cmd_close=0.01400 objw=0.0300
+[INFO] [1798624346.165575525] [m6_trial_runner]:   [break] xyz=(-0.3413,0.2556,0.7880) rpy_deg=(-0.0,+0.0,+8.0) tool0_z=0.9768
+[INFO] [1798624346.165855267] [m6_trial_runner]:   [break] fingers gap=-0.00021
+[INFO] [1798624348.473277331] [m6_trial_runner]:   [lift] xyz=(-0.3413,0.2556,0.7880) rpy_deg=(-0.0,+0.0,+8.0) tool0_z=1.1474
+[INFO] [1798624430.069117066] [m6_trial_runner]: M6 N1 7: PLACE_ERROR err=593.116mm
+[INFO] [1798624438.783887586] [m6_trial_runner]:   [preclose] obj xyz=(-0.2651,0.1086,0.8050) rpy_deg=(+0.0,+0.0,+0.0)
+[INFO] [1798624438.784199166] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.2687,0.0929,0.9629) rpy_deg=(-175.8,-0.5,+1.0) cmd=(-0.2651,0.1086,0.9400)
+[INFO] [1798624442.902781284] [m6_trial_runner]:   [grip] xyz=(-0.2228,0.1361,0.8099) rpy_deg=(+14.9,+6.1,+139.8) tool0_z=0.9628 offset=(+0.0423,+0.0275)
+[INFO] [1798624442.903064781] [m6_trial_runner]:   [grip] tool0 xyz=(-0.2687,0.0929,0.9628) rpy_deg=(-175.8,-0.5,+1.0)
+[INFO] [1798624442.903278213] [m6_trial_runner]:   [grip] fingers q=(-0.00015,-0.00029) gap=-0.00044 cmd_close=0.02100 objw=0.0440
+[INFO] [1798624446.732008887] [m6_trial_runner]:   [break] xyz=(-0.2231,0.1369,0.8050) rpy_deg=(-0.0,+0.0,+145.4) tool0_z=1.0101
+[INFO] [1798624446.732301168] [m6_trial_runner]:   [break] fingers gap=-0.00044
+[INFO] [1798624449.041351237] [m6_trial_runner]:   [lift] xyz=(-0.2231,0.1369,0.8050) rpy_deg=(-0.0,+0.0,+145.4) tool0_z=1.1633
+[INFO] [1798624539.571849324] [m6_trial_runner]: M6 N1 8: PLACE_ERROR err=500.492mm
+[INFO] [1798624548.287725134] [m6_trial_runner]:   [preclose] obj xyz=(-0.2725,0.1626,0.7975) rpy_deg=(-0.0,+0.0,+0.0)
+[INFO] [1798624548.289106589] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.2798,0.1522,0.9514) rpy_deg=(-176.9,-0.8,+0.7) cmd=(-0.2725,0.1626,0.9325)
+[INFO] [1798624552.409395936] [m6_trial_runner]:   [grip] xyz=(-0.2337,0.2074,0.7975) rpy_deg=(-179.6,+90.0,-40.2) tool0_z=0.9514 offset=(+0.0387,+0.0447)
+[INFO] [1798624552.410000868] [m6_trial_runner]:   [grip] tool0 xyz=(-0.2798,0.1522,0.9514) rpy_deg=(-176.9,-0.8,+0.7)
+[INFO] [1798624552.410221271] [m6_trial_runner]:   [grip] fingers q=(-0.00013,-0.00017) gap=-0.00030 cmd_close=0.02150 objw=0.0450
+[INFO] [1798624556.280761476] [m6_trial_runner]:   [break] xyz=(-0.2337,0.2074,0.7975) rpy_deg=(-179.6,+90.0,-40.2) tool0_z=0.9969
+[INFO] [1798624556.281339138] [m6_trial_runner]:   [break] fingers gap=-0.00012
+[INFO] [1798624558.545262643] [m6_trial_runner]:   [lift] xyz=(-0.2337,0.2074,0.7975) rpy_deg=(-179.6,+90.0,-40.2) tool0_z=1.1611
+[INFO] [1798624656.774548818] [m6_trial_runner]: M6 N1 9: PLACE_ERROR err=492.544mm
+[INFO] [1798624665.493336546] [m6_trial_runner]:   [preclose] obj xyz=(-0.3720,0.1693,0.7880) rpy_deg=(-0.0,+0.0,+0.0)
+[INFO] [1798624665.493591931] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.3836,0.1583,0.9364) rpy_deg=(-177.1,-1.3,+1.1) cmd=(-0.3720,0.1693,0.9230)
+[INFO] [1798624669.616030696] [m6_trial_runner]:   [grip] xyz=(-0.3049,0.1780,0.7880) rpy_deg=(-0.0,+0.0,+24.9) tool0_z=0.9364 offset=(+0.0671,+0.0087)
+[INFO] [1798624669.616315645] [m6_trial_runner]:   [grip] tool0 xyz=(-0.3836,0.1582,0.9364) rpy_deg=(-177.1,-1.3,+1.1)
+[INFO] [1798624669.616520384] [m6_trial_runner]:   [grip] fingers q=(-0.00011,0.00001) gap=-0.00010 cmd_close=0.01400 objw=0.0300
+[INFO] [1798624673.438397748] [m6_trial_runner]:   [break] xyz=(-0.3049,0.1780,0.7880) rpy_deg=(-0.0,+0.0,+24.9) tool0_z=0.9810
+[INFO] [1798624673.438914947] [m6_trial_runner]:   [break] fingers gap=-0.00013
+[INFO] [1798624675.750149104] [m6_trial_runner]:   [lift] xyz=(-0.3049,0.1780,0.7880) rpy_deg=(-0.0,+0.0,+24.9) tool0_z=1.1575
+[INFO] [1798624785.594519823] [m6_trial_runner]: M6 N1 10: PLACE_ERROR err=568.264mm
+[INFO] [1798624794.385420491] [m6_trial_runner]:   [preclose] obj xyz=(-0.3770,0.1684,0.8268) rpy_deg=(+2.3,-6.9,-32.2)
+[INFO] [1798624794.386309211] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.4294,0.1596,0.9539) rpy_deg=(-177.9,-1.7,-3.4) cmd=(-0.4164,0.1742,0.9400)
+[INFO] [1798624798.515625970] [m6_trial_runner]:   [grip] xyz=(-0.3623,0.1545,0.8050) rpy_deg=(-0.0,-0.0,-40.7) tool0_z=0.9538 offset=(+0.0541,-0.0197)
+[INFO] [1798624798.515920705] [m6_trial_runner]:   [grip] tool0 xyz=(-0.4275,0.1608,0.9538) rpy_deg=(-177.6,-2.6,-0.1)
+[INFO] [1798624798.516152955] [m6_trial_runner]:   [grip] fingers q=(-0.00647,-0.00249) gap=-0.00896 cmd_close=0.02100 objw=0.0440
+[INFO] [1798624802.394591698] [m6_trial_runner]:   [break] xyz=(-0.3594,0.1544,0.8050) rpy_deg=(-0.0,-0.0,-40.3) tool0_z=0.9967
+[INFO] [1798624802.395192854] [m6_trial_runner]:   [break] fingers gap=-0.00010
+[INFO] [1798624804.649960147] [m6_trial_runner]:   [lift] xyz=(-0.3594,0.1544,0.8050) rpy_deg=(-0.0,-0.0,-40.3) tool0_z=1.1526
+[INFO] [1798624925.082632565] [m6_trial_runner]: M6 N1 11: PLACE_ERROR err=626.565mm
+[INFO] [1798624933.852048956] [m6_trial_runner]:   [preclose] obj xyz=(-0.2885,0.1685,0.7975) rpy_deg=(-0.0,+0.0,+0.0)
+[INFO] [1798624933.852316480] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.2966,0.1581,0.9507) rpy_deg=(-177.0,-0.8,+0.7) cmd=(-0.2885,0.1685,0.9325)
+[INFO] [1798624937.991052509] [m6_trial_runner]:   [grip] xyz=(-0.2816,0.1871,0.8291) rpy_deg=(+4.4,-5.6,+5.8) tool0_z=0.9509 offset=(+0.0069,+0.0186)
+[INFO] [1798624937.991721247] [m6_trial_runner]:   [grip] tool0 xyz=(-0.2969,0.1576,0.9509) rpy_deg=(-177.2,-0.8,+0.8)
+[INFO] [1798624937.991925566] [m6_trial_runner]:   [grip] fingers q=(0.00125,0.04519) gap=0.04644 cmd_close=0.02150 objw=0.0450
+[INFO] [1798624941.861335102] [m6_trial_runner]:   [break] xyz=(-0.2242,0.1725,0.7975) rpy_deg=(-90.0,+0.0,-152.5) tool0_z=0.9960
+[INFO] [1798624941.861617277] [m6_trial_runner]:   [break] fingers gap=-0.00017
+[INFO] [1798624944.171052713] [m6_trial_runner]:   [lift] xyz=(-0.2242,0.1725,0.7975) rpy_deg=(-90.0,+0.0,-152.5) tool0_z=1.1599
+[INFO] [1798625072.023665307] [m6_trial_runner]: M6 N1 12: PLACE_ERROR err=491.037mm
+[INFO] [1798625080.776260405] [m6_trial_runner]:   [preclose] obj xyz=(-0.3957,0.2149,0.7880) rpy_deg=(-0.0,+0.0,+0.0)
+[INFO] [1798625080.777221455] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.4102,0.2048,0.9348) rpy_deg=(-177.4,-1.5,+1.2) cmd=(-0.3957,0.2149,0.9230)
+[INFO] [1798625084.907289265] [m6_trial_runner]:   [grip] xyz=(-0.3527,0.2373,0.7880) rpy_deg=(-0.0,+0.0,-32.4) tool0_z=0.9348 offset=(+0.0431,+0.0224)
+[INFO] [1798625084.907641696] [m6_trial_runner]:   [grip] tool0 xyz=(-0.4102,0.2048,0.9348) rpy_deg=(-177.4,-1.5,+1.2)
+[INFO] [1798625084.907858604] [m6_trial_runner]:   [grip] fingers q=(-0.00008,-0.00003) gap=-0.00011 cmd_close=0.01400 objw=0.0300
+[INFO] [1798625088.689326852] [m6_trial_runner]:   [break] xyz=(-0.3527,0.2373,0.7880) rpy_deg=(-0.0,+0.0,-32.4) tool0_z=0.9783
+[INFO] [1798625088.689595918] [m6_trial_runner]:   [break] fingers gap=-0.00018
+[INFO] [1798625090.948864705] [m6_trial_runner]:   [lift] xyz=(-0.3527,0.2373,0.7880) rpy_deg=(-0.0,+0.0,-32.4) tool0_z=1.1514
+[INFO] [1798625227.372828670] [m6_trial_runner]: M6 N1 13: PLACE_ERROR err=606.038mm
+[INFO] [1798625236.126449241] [m6_trial_runner]:   [preclose] obj xyz=(-0.2640,0.1233,0.8050) rpy_deg=(-0.0,-0.0,+0.0)
+[INFO] [1798625236.126702343] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.2685,0.1090,0.9620) rpy_deg=(-176.1,-0.7,+1.0) cmd=(-0.2640,0.1233,0.9400)
+[INFO] [1798625240.257311910] [m6_trial_runner]:   [grip] xyz=(-0.2182,0.1506,0.8050) rpy_deg=(-0.0,+0.0,-42.6) tool0_z=0.9620 offset=(+0.0458,+0.0273)
+[INFO] [1798625240.257587606] [m6_trial_runner]:   [grip] tool0 xyz=(-0.2685,0.1089,0.9620) rpy_deg=(-176.1,-0.7,+1.0)
+[INFO] [1798625240.257793487] [m6_trial_runner]:   [grip] fingers q=(-0.00014,-0.00022) gap=-0.00036 cmd_close=0.02100 objw=0.0440
+[INFO] [1798625244.099454605] [m6_trial_runner]:   [break] xyz=(-0.2182,0.1517,0.8050) rpy_deg=(-0.0,-0.0,-42.4) tool0_z=1.0085
+[INFO] [1798625244.099782029] [m6_trial_runner]:   [break] fingers gap=-0.00035
+[INFO] [1798625246.359296039] [m6_trial_runner]:   [lift] xyz=(-0.2182,0.1517,0.8050) rpy_deg=(-0.0,-0.0,-42.4) tool0_z=1.1623
+[INFO] [1798625391.361146176] [m6_trial_runner]: M6 N1 14: PLACE_ERROR err=491.184mm
+[INFO] [1798625400.098264150] [m6_trial_runner]:   [preclose] obj xyz=(-0.2850,0.1493,0.7975) rpy_deg=(-0.0,+0.0,+0.0)
+[INFO] [1798625400.098555589] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.2918,0.1379,0.9515) rpy_deg=(-176.7,-0.9,+1.0) cmd=(-0.2850,0.1493,0.9325)
+[INFO] [1798625404.234987822] [m6_trial_runner]:   [grip] xyz=(-0.2231,0.1719,0.7975) rpy_deg=(-0.0,+0.0,+105.0) tool0_z=0.9515 offset=(+0.0619,+0.0225)
+[INFO] [1798625404.235634098] [m6_trial_runner]:   [grip] tool0 xyz=(-0.2918,0.1379,0.9515) rpy_deg=(-176.7,-0.9,+1.0)
+[INFO] [1798625404.235850164] [m6_trial_runner]:   [grip] fingers q=(-0.00013,-0.00022) gap=-0.00036 cmd_close=0.02150 objw=0.0450
+[INFO] [1798625408.101324057] [m6_trial_runner]:   [break] xyz=(-0.2231,0.1719,0.7975) rpy_deg=(-0.0,+0.0,+105.0) tool0_z=0.9973
+[INFO] [1798625408.101682188] [m6_trial_runner]:   [break] fingers gap=-0.00043
+[INFO] [1798625410.416030726] [m6_trial_runner]:   [lift] xyz=(-0.2231,0.1719,0.7975) rpy_deg=(-0.0,+0.0,+105.0) tool0_z=1.1613
+[INFO] [1798625564.807837609] [m6_trial_runner]: M6 N1 15: PLACE_ERROR err=490.16mm
+[INFO] [1798625573.461847979] [m6_trial_runner]:   [preclose] obj xyz=(-0.3607,0.2253,0.7880) rpy_deg=(-0.0,+0.0,-6.6)
+[INFO] [1798625573.462123725] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.4255,0.2016,0.9373) rpy_deg=(-177.1,-3.3,+3.6) cmd=(-0.4132,0.2110,0.9230)
+[INFO] [1798625577.580357502] [m6_trial_runner]:   [grip] xyz=(-0.3398,0.2265,0.7880) rpy_deg=(-0.0,+0.0,+8.8) tool0_z=0.9347 offset=(+0.0734,+0.0155)
+[INFO] [1798625577.581018770] [m6_trial_runner]:   [grip] tool0 xyz=(-0.4264,0.2007,0.9347) rpy_deg=(-177.6,-2.8,+1.1)
+[INFO] [1798625577.581251081] [m6_trial_runner]:   [grip] fingers q=(-0.00686,-0.00315) gap=-0.01001 cmd_close=0.01400 objw=0.0300
+[INFO] [1798625581.496425036] [m6_trial_runner]:   [break] xyz=(-0.3356,0.2267,0.7880) rpy_deg=(-0.0,+0.0,+8.8) tool0_z=0.9772
+[INFO] [1798625581.496982126] [m6_trial_runner]:   [break] fingers gap=-0.00040
+[INFO] [1798625583.805268642] [m6_trial_runner]:   [lift] xyz=(-0.3356,0.2267,0.7880) rpy_deg=(-0.0,+0.0,+8.8) tool0_z=1.1493
+[INFO] [1798625746.278057931] [m6_trial_runner]: M6 N1 16: PLACE_ERROR err=590.319mm
+[INFO] [1798625755.103199618] [m6_trial_runner]:   [preclose] obj xyz=(-0.2824,0.1637,0.8050) rpy_deg=(+0.0,+0.0,+0.0)
+[INFO] [1798625755.103774347] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.2899,0.1522,0.9595) rpy_deg=(-176.8,-0.7,+0.7) cmd=(-0.2824,0.1637,0.9400)
+[INFO] [1798625759.225979960] [m6_trial_runner]:   [grip] xyz=(-0.2407,0.1843,0.8320) rpy_deg=(-173.5,-3.0,+13.8) tool0_z=0.9596 offset=(+0.0417,+0.0206)
+[INFO] [1798625759.226258942] [m6_trial_runner]:   [grip] tool0 xyz=(-0.2900,0.1521,0.9596) rpy_deg=(-176.8,-0.7,+0.9)
+[INFO] [1798625759.226470111] [m6_trial_runner]:   [grip] fingers q=(0.00017,0.04306) gap=0.04323 cmd_close=0.02100 objw=0.0440
+[INFO] [1798625763.052877654] [m6_trial_runner]:   [break] xyz=(-0.2169,0.2086,0.8083) rpy_deg=(+117.8,+11.5,-61.0) tool0_z=1.0051
+[INFO] [1798625763.053580145] [m6_trial_runner]:   [break] fingers gap=-0.00042
+[INFO] [1798625765.363645181] [m6_trial_runner]:   [lift] xyz=(-0.2169,0.2086,0.8083) rpy_deg=(+117.8,+11.5,-61.0) tool0_z=1.1606
+[INFO] [1798625941.655338976] [m6_trial_runner]: M6 N1 17: PLACE_ERROR err=475.801mm
+[INFO] [1798625950.427640167] [m6_trial_runner]:   [preclose] obj xyz=(-0.2554,0.2181,0.7954) rpy_deg=(-1.2,-3.7,-11.6)
+[INFO] [1798625950.428343389] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.2637,0.1990,0.9545) rpy_deg=(-177.4,-0.3,+1.7) cmd=(-0.2538,0.2055,0.9325)
+[INFO] [1798625954.545273758] [m6_trial_runner]:   [grip] xyz=(-0.2468,0.2081,0.7951) rpy_deg=(-0.2,-2.7,-30.7) tool0_z=0.9548 offset=(+0.0070,+0.0026)
+[INFO] [1798625954.545648454] [m6_trial_runner]:   [grip] tool0 xyz=(-0.2628,0.1988,0.9548) rpy_deg=(-177.7,-1.0,+0.6)
+[INFO] [1798625954.545856468] [m6_trial_runner]:   [grip] fingers q=(0.02931,0.00347) gap=0.03278 cmd_close=0.02150 objw=0.0450
+[INFO] [1798625958.479474655] [m6_trial_runner]:   [break] xyz=(-0.2380,0.1941,0.7975) rpy_deg=(-0.0,+0.0,-36.1) tool0_z=0.9951
+[INFO] [1798625958.479781548] [m6_trial_runner]:   [break] fingers gap=-0.00017
+[INFO] [1798625960.801202968] [m6_trial_runner]:   [lift] xyz=(-0.2380,0.1941,0.7975) rpy_deg=(-0.0,+0.0,-36.1) tool0_z=1.1599
+[INFO] [1798626142.617228092] [m6_trial_runner]: M6 N1 18: PLACE_ERROR err=499.344mm
+[INFO] [1798626151.347156979] [m6_trial_runner]:   [preclose] obj xyz=(-0.3274,0.1461,0.7880) rpy_deg=(-0.0,+0.0,+0.0)
+[INFO] [1798626151.347428108] [m6_trial_runner]:   [preclose] tool0 xyz=(-0.3364,0.1349,0.9402) rpy_deg=(-177.0,-0.8,+0.8) cmd=(-0.3274,0.1461,0.9230)
+[INFO] [1798626155.478402402] [m6_trial_runner]:   [grip] xyz=(-0.3622,0.1271,0.7880) rpy_deg=(-0.2,-0.0,+0.8) tool0_z=0.9391 offset=(-0.0349,-0.0190)
+[INFO] [1798626155.478691608] [m6_trial_runner]:   [grip] tool0 xyz=(-0.3364,0.1347,0.9391) rpy_deg=(-177.0,-0.8,+0.8)
+[INFO] [1798626155.478895396] [m6_trial_runner]:   [grip] fingers q=(0.03028,0.00017) gap=0.03045 cmd_close=0.01400 objw=0.0300
+[INFO] [1798626159.310528421] [m6_trial_runner]:   [break] xyz=(-0.2631,0.1481,0.7880) rpy_deg=(-0.0,+0.0,+48.2) tool0_z=0.9846
+[INFO] [1798626159.310909266] [m6_trial_runner]:   [break] fingers gap=-0.00019
+[INFO] [1798626161.647194135] [m6_trial_runner]:   [lift] xyz=(-0.2631,0.1481,0.7880) rpy_deg=(-0.0,+0.0,+48.2) tool0_z=1.1588
+[INFO] [1798626349.039131322] [m6_trial_runner]: M6 N1 19: PLACE_ERROR err=535.232mm
 M6 N1: 20 trials -> /home/runner/work/dual-arm-grasp/dual-arm-grasp/experiments/m6_gazebo/results/m6_trials.jsonl

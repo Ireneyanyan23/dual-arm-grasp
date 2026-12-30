@@ -1,8 +1,8 @@
-[INFO] [launch]: All log files can be found below /home/runner/.ros/log/2026-12-29-15-13-01-297794-runnervmqxpcs-13770
+[INFO] [launch]: All log files can be found below /home/runner/.ros/log/2026-12-30-09-44-36-766455-runnervmqxpcs-13520
 [INFO] [launch]: Default logging verbosity is set to INFO
-[INFO] [gzserver-1]: process started with pid [13774]
-[INFO] [robot_state_publisher-2]: process started with pid [13776]
-[INFO] [spawn_entity.py-3]: process started with pid [13778]
+[INFO] [gzserver-1]: process started with pid [13524]
+[INFO] [robot_state_publisher-2]: process started with pid [13526]
+[INFO] [spawn_entity.py-3]: process started with pid [13528]
 [gzserver-1] Gazebo multi-robot simulator, version 11.10.2
 [gzserver-1] Copyright (C) 2012 Open Source Robotics Foundation.
 [gzserver-1] Released under the Apache 2 License.
@@ -12,62 +12,62 @@
 [gzserver-1] [0m[1;31m
 [gzserver-1] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [Master.cc:96] [0m[1;31mEXCEPTION: [0m[1;31mUnable to start server[bind: Address already in use]. There is probably another Gazebo process running.
 [gzserver-1] [0m[1;31m
-[robot_state_publisher-2] [INFO] [1798557182.059526421] [robot_state_publisher]: got segment left_base_link
-[robot_state_publisher-2] [INFO] [1798557182.059655091] [robot_state_publisher]: got segment left_camera_link
-[robot_state_publisher-2] [INFO] [1798557182.059664444] [robot_state_publisher]: got segment left_finger_left
-[robot_state_publisher-2] [INFO] [1798557182.059683743] [robot_state_publisher]: got segment left_finger_right
-[robot_state_publisher-2] [INFO] [1798557182.060290156] [robot_state_publisher]: got segment left_gripper_base_link
-[robot_state_publisher-2] [INFO] [1798557182.060299780] [robot_state_publisher]: got segment left_link_1
-[robot_state_publisher-2] [INFO] [1798557182.060306911] [robot_state_publisher]: got segment left_link_2
-[robot_state_publisher-2] [INFO] [1798557182.060313580] [robot_state_publisher]: got segment left_link_3
-[robot_state_publisher-2] [INFO] [1798557182.060320190] [robot_state_publisher]: got segment left_link_4
-[robot_state_publisher-2] [INFO] [1798557182.060326630] [robot_state_publisher]: got segment left_link_5
-[robot_state_publisher-2] [INFO] [1798557182.060333289] [robot_state_publisher]: got segment left_tool0
-[robot_state_publisher-2] [INFO] [1798557182.060339849] [robot_state_publisher]: got segment overhead_camera_link
-[robot_state_publisher-2] [INFO] [1798557182.060346899] [robot_state_publisher]: got segment right_base_link
-[robot_state_publisher-2] [INFO] [1798557182.060353599] [robot_state_publisher]: got segment right_camera_link
-[robot_state_publisher-2] [INFO] [1798557182.060360690] [robot_state_publisher]: got segment right_finger_left
-[robot_state_publisher-2] [INFO] [1798557182.060367159] [robot_state_publisher]: got segment right_finger_right
-[robot_state_publisher-2] [INFO] [1798557182.060374140] [robot_state_publisher]: got segment right_gripper_base_link
-[robot_state_publisher-2] [INFO] [1798557182.060380930] [robot_state_publisher]: got segment right_link_1
-[robot_state_publisher-2] [INFO] [1798557182.060387539] [robot_state_publisher]: got segment right_link_2
-[robot_state_publisher-2] [INFO] [1798557182.060393959] [robot_state_publisher]: got segment right_link_3
-[robot_state_publisher-2] [INFO] [1798557182.060400248] [robot_state_publisher]: got segment right_link_4
-[robot_state_publisher-2] [INFO] [1798557182.060406718] [robot_state_publisher]: got segment right_link_5
-[robot_state_publisher-2] [INFO] [1798557182.060413608] [robot_state_publisher]: got segment right_tool0
-[robot_state_publisher-2] [INFO] [1798557182.060419867] [robot_state_publisher]: got segment world
-[spawn_entity.py-3] [INFO] [1798557182.133320953] [spawn_entity]: Spawn Entity started
-[spawn_entity.py-3] [INFO] [1798557182.133790494] [spawn_entity]: Loading entity published on topic /robot_description
-[spawn_entity.py-3] [INFO] [1798557182.135849085] [spawn_entity]: Waiting for entity xml on /robot_description
-[spawn_entity.py-3] [INFO] [1798557182.147243815] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
-[spawn_entity.py-3] [INFO] [1798557182.147533552] [spawn_entity]: Waiting for service /spawn_entity
-[ERROR] [gzserver-1]: process has died [pid 13774, exit code 255, cmd 'gzserver /tmp/m6_world_N1.sdf -slibgazebo_ros_init.so -slibgazebo_ros_factory.so -slibgazebo_ros_force_system.so --verbose'].
+[ERROR] [gzserver-1]: process has died [pid 13524, exit code 255, cmd 'gzserver /tmp/m6_world_N1.sdf -slibgazebo_ros_init.so -slibgazebo_ros_factory.so -slibgazebo_ros_force_system.so --verbose'].
 [gzserver-1] [1;36m[0m[1;32m[0m
 [gzserver-1] [0m[1;31m[0m[1;31m[0m[1;33m[0m[1;31m[0m
-[spawn_entity.py-3] [INFO] [1798557182.652704135] [spawn_entity]: Calling service /spawn_entity
-[spawn_entity.py-3] [INFO] [1798557182.718051042] [spawn_entity]: Spawn status: Entity [dual_arm_m6_robot] already exists.
-[spawn_entity.py-3] [ERROR] [1798557182.718430161] [spawn_entity]: Spawn service failed. Exiting.
-[ERROR] [spawn_entity.py-3]: process has died [pid 13778, exit code 1, cmd '/opt/ros/humble/lib/gazebo_ros/spawn_entity.py -topic /robot_description -entity dual_arm_m6_robot -x 0 -y 0 -z 0 --ros-args'].
-[INFO] [spawner-4]: process started with pid [13817]
-[INFO] [spawner-5]: process started with pid [13819]
-[INFO] [spawner-6]: process started with pid [13821]
-[INFO] [spawner-7]: process started with pid [13823]
-[INFO] [spawner-8]: process started with pid [13825]
-[spawner-8] [INFO] [1798557188.315571517] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-5] [WARN] [1798557188.334406816] [spawner_left_arm_controller]: [93mController already loaded, skipping load_controller[0m
-[spawner-6] [WARN] [1798557188.358574353] [spawner_right_arm_controller]: [93mController already loaded, skipping load_controller[0m
-[spawner-5] [ERROR] [1798557188.366142573] [spawner_left_arm_controller]: [91mFailed to configure controller[0m
-[spawner-4] [INFO] [1798557188.397598158] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-7] [INFO] [1798557188.431971715] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
-[spawner-6] [ERROR] [1798557188.498265150] [spawner_right_arm_controller]: [91mFailed to configure controller[0m
-[spawner-8] [WARN] [1798557188.572473252] [spawner_right_gripper_controller]: [93mController already loaded, skipping load_controller[0m
-[spawner-8] [ERROR] [1798557188.575126374] [spawner_right_gripper_controller]: [91mFailed to configure controller[0m
-[ERROR] [spawner-5]: process has died [pid 13819, exit code 1, cmd '/opt/ros/humble/lib/controller_manager/spawner left_arm_controller --controller-manager /controller_manager --ros-args'].
-[spawner-4] [WARN] [1798557188.650612332] [spawner_joint_state_broadcaster]: [93mController already loaded, skipping load_controller[0m
-[spawner-4] [ERROR] [1798557188.652887362] [spawner_joint_state_broadcaster]: [91mFailed to configure controller[0m
-[ERROR] [spawner-6]: process has died [pid 13821, exit code 1, cmd '/opt/ros/humble/lib/controller_manager/spawner right_arm_controller --controller-manager /controller_manager --ros-args'].
-[spawner-7] [WARN] [1798557188.703740534] [spawner_left_gripper_controller]: [93mController already loaded, skipping load_controller[0m
-[spawner-7] [ERROR] [1798557188.706560917] [spawner_left_gripper_controller]: [91mFailed to configure controller[0m
-[ERROR] [spawner-8]: process has died [pid 13825, exit code 1, cmd '/opt/ros/humble/lib/controller_manager/spawner right_gripper_controller --controller-manager /controller_manager --ros-args'].
-[ERROR] [spawner-4]: process has died [pid 13817, exit code 1, cmd '/opt/ros/humble/lib/controller_manager/spawner joint_state_broadcaster --controller-manager /controller_manager --ros-args'].
-[ERROR] [spawner-7]: process has died [pid 13823, exit code 1, cmd '/opt/ros/humble/lib/controller_manager/spawner left_gripper_controller --controller-manager /controller_manager --ros-args'].
+[robot_state_publisher-2] [INFO] [1798623877.458668843] [robot_state_publisher]: got segment left_base_link
+[robot_state_publisher-2] [INFO] [1798623877.458779470] [robot_state_publisher]: got segment left_camera_link
+[robot_state_publisher-2] [INFO] [1798623877.458785409] [robot_state_publisher]: got segment left_finger_left
+[robot_state_publisher-2] [INFO] [1798623877.458789485] [robot_state_publisher]: got segment left_finger_right
+[robot_state_publisher-2] [INFO] [1798623877.458792810] [robot_state_publisher]: got segment left_gripper_base_link
+[robot_state_publisher-2] [INFO] [1798623877.458796345] [robot_state_publisher]: got segment left_link_1
+[robot_state_publisher-2] [INFO] [1798623877.458799560] [robot_state_publisher]: got segment left_link_2
+[robot_state_publisher-2] [INFO] [1798623877.458802845] [robot_state_publisher]: got segment left_link_3
+[robot_state_publisher-2] [INFO] [1798623877.458806090] [robot_state_publisher]: got segment left_link_4
+[robot_state_publisher-2] [INFO] [1798623877.458809275] [robot_state_publisher]: got segment left_link_5
+[robot_state_publisher-2] [INFO] [1798623877.458812530] [robot_state_publisher]: got segment left_tool0
+[robot_state_publisher-2] [INFO] [1798623877.458815845] [robot_state_publisher]: got segment overhead_camera_link
+[robot_state_publisher-2] [INFO] [1798623877.458819490] [robot_state_publisher]: got segment right_base_link
+[robot_state_publisher-2] [INFO] [1798623877.458822765] [robot_state_publisher]: got segment right_camera_link
+[robot_state_publisher-2] [INFO] [1798623877.458826030] [robot_state_publisher]: got segment right_finger_left
+[robot_state_publisher-2] [INFO] [1798623877.458829275] [robot_state_publisher]: got segment right_finger_right
+[robot_state_publisher-2] [INFO] [1798623877.458832710] [robot_state_publisher]: got segment right_gripper_base_link
+[robot_state_publisher-2] [INFO] [1798623877.458836255] [robot_state_publisher]: got segment right_link_1
+[robot_state_publisher-2] [INFO] [1798623877.458839621] [robot_state_publisher]: got segment right_link_2
+[robot_state_publisher-2] [INFO] [1798623877.458842845] [robot_state_publisher]: got segment right_link_3
+[robot_state_publisher-2] [INFO] [1798623877.458846281] [robot_state_publisher]: got segment right_link_4
+[robot_state_publisher-2] [INFO] [1798623877.458849315] [robot_state_publisher]: got segment right_link_5
+[robot_state_publisher-2] [INFO] [1798623877.458852360] [robot_state_publisher]: got segment right_tool0
+[robot_state_publisher-2] [INFO] [1798623877.458855615] [robot_state_publisher]: got segment world
+[spawn_entity.py-3] [INFO] [1798623877.504247615] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1798623877.504501798] [spawn_entity]: Loading entity published on topic /robot_description
+[spawn_entity.py-3] [INFO] [1798623877.506435034] [spawn_entity]: Waiting for entity xml on /robot_description
+[spawn_entity.py-3] [INFO] [1798623877.526061413] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1798623877.526265991] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-3] [INFO] [1798623878.032533692] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-3] [INFO] [1798623878.059149672] [spawn_entity]: Spawn status: Entity [dual_arm_m6_robot] already exists.
+[spawn_entity.py-3] [ERROR] [1798623878.059400170] [spawn_entity]: Spawn service failed. Exiting.
+[ERROR] [spawn_entity.py-3]: process has died [pid 13528, exit code 1, cmd '/opt/ros/humble/lib/gazebo_ros/spawn_entity.py -topic /robot_description -entity dual_arm_m6_robot -x 0 -y 0 -z 0 --ros-args'].
+[INFO] [spawner-4]: process started with pid [13569]
+[INFO] [spawner-5]: process started with pid [13571]
+[INFO] [spawner-6]: process started with pid [13573]
+[INFO] [spawner-7]: process started with pid [13575]
+[INFO] [spawner-8]: process started with pid [13577]
+[spawner-5] [WARN] [1798623883.586541604] [spawner_left_arm_controller]: [93mController already loaded, skipping load_controller[0m
+[spawner-5] [ERROR] [1798623883.593719138] [spawner_left_arm_controller]: [91mFailed to configure controller[0m
+[spawner-6] [WARN] [1798623883.623131754] [spawner_right_arm_controller]: [93mController already loaded, skipping load_controller[0m
+[spawner-7] [INFO] [1798623883.654428151] [spawner_left_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-8] [INFO] [1798623883.673711161] [spawner_right_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-4] [INFO] [1798623883.715064474] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-6] [ERROR] [1798623883.715664338] [spawner_right_arm_controller]: [91mFailed to configure controller[0m
+[ERROR] [spawner-5]: process has died [pid 13571, exit code 1, cmd '/opt/ros/humble/lib/controller_manager/spawner left_arm_controller --controller-manager /controller_manager --ros-args'].
+[ERROR] [spawner-6]: process has died [pid 13573, exit code 1, cmd '/opt/ros/humble/lib/controller_manager/spawner right_arm_controller --controller-manager /controller_manager --ros-args'].
+[spawner-7] [WARN] [1798623883.909489409] [spawner_left_gripper_controller]: [93mController already loaded, skipping load_controller[0m
+[spawner-7] [ERROR] [1798623883.915184958] [spawner_left_gripper_controller]: [91mFailed to configure controller[0m
+[spawner-8] [WARN] [1798623883.925723320] [spawner_right_gripper_controller]: [93mController already loaded, skipping load_controller[0m
+[spawner-8] [ERROR] [1798623884.016580468] [spawner_right_gripper_controller]: [91mFailed to configure controller[0m
+[ERROR] [spawner-7]: process has died [pid 13575, exit code 1, cmd '/opt/ros/humble/lib/controller_manager/spawner left_gripper_controller --controller-manager /controller_manager --ros-args'].
+[ERROR] [spawner-8]: process has died [pid 13577, exit code 1, cmd '/opt/ros/humble/lib/controller_manager/spawner right_gripper_controller --controller-manager /controller_manager --ros-args'].
+[spawner-4] [WARN] [1798623884.222822414] [spawner_joint_state_broadcaster]: [93mController already loaded, skipping load_controller[0m
+[spawner-4] [ERROR] [1798623884.227267673] [spawner_joint_state_broadcaster]: [91mFailed to configure controller[0m
+[ERROR] [spawner-4]: process has died [pid 13569, exit code 1, cmd '/opt/ros/humble/lib/controller_manager/spawner joint_state_broadcaster --controller-manager /controller_manager --ros-args'].
