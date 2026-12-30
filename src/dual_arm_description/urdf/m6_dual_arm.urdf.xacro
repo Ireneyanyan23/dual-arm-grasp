@@ -6,33 +6,35 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="dual_arm_m6_robot">
   <xacro:include filename="$(find dual_arm_description)/urdf/dual_arm.urdf.xacro"/>
 
-  <xacro:property name="pad_mu" default="0.78"/>
-  <xacro:property name="pad_mu2" default="0.55"/>
-  <xacro:property name="pad_kp" default="2000000"/>
-  <xacro:property name="pad_kd" default="600"/>
-  <xacro:property name="pad_max_vel" default="0.02"/>
+  <!-- M6 root-cause fix: the previous <gazebo><surface>...</surface></gazebo>
+       block is SDF syntax, not URDF-extension syntax. gazebo's URDF converter
+       copies it verbatim to the LINK level of the SDF, outside <collision>,
+       where Gazebo silently ignores it (verified with `gz sdf -p`: the
+       collision surface came out as empty <ode/> elements). The pads therefore
+       ran with default friction/contact and could not hold any object.
+       The URDF extension must use the flat tags below, which the converter
+       writes INTO the collision surface. -->
+  <xacro:property name="pad_mu" default="2.0"/>
+  <xacro:property name="pad_mu2" default="2.0"/>
+  <!-- World sets contact_surface_layer = 1 mm, so the first 1 mm of pad/object
+       overlap is force-free. Grip over-travel must therefore exceed 1 mm;
+       with kp = 20 kN/m a 2 mm over-travel yields ~20 N per pad, i.e. far more
+       friction than the 0.09-0.18 kg M6 objects need, without ejecting them. -->
+  <xacro:property name="pad_kp" default="2000"/>
+  <xacro:property name="pad_kd" default="150"/>
+  <xacro:property name="pad_max_vel" default="0.05"/>
   <xacro:property name="ft_force_stddev" default="0.02"/>
   <xacro:property name="ft_torque_stddev" default="0.002"/>
 
-  <!-- Compliant rubber contact pads on both fingers of each gripper. -->
+  <!-- High-friction contact pads. Custom kp/kd were removed: in Gazebo's ODE
+       the kp/kd->ERP/CFM mapping makes soft contacts force-free and stiff
+       contacts eject the object, so neither can hold a light cube under
+       position-controlled closure. The default contact model plus high
+       friction and a full-height grip is far more stable. -->
   <xacro:macro name="finger_pad_contact" params="link_name">
     <gazebo reference="${link_name}">
-      <surface>
-        <friction>
-          <ode>
-            <mu>${pad_mu}</mu>
-            <mu2>${pad_mu2}</mu2>
-            <fdir1>1 0 0</fdir1>
-          </ode>
-        </friction>
-        <contact>
-          <ode>
-            <kp>${pad_kp}</kp>
-            <kd>${pad_kd}</kd>
-            <max_vel>${pad_max_vel}</max_vel>
-          </ode>
-        </contact>
-      </surface>
+      <mu1>${pad_mu}</mu1>
+      <mu2>${pad_mu2}</mu2>
     </gazebo>
   </xacro:macro>
 

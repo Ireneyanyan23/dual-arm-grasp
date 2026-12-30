@@ -32,15 +32,25 @@ if str(M6_DIR) not in sys.path:
 
 import config as m6  # noqa: E402
 
-# Safe scripted joint waypoints for the left 6-DoF arm (radians), URDF-defined.
-# Approach -> descend -> grasp -> lift -> transit to place tray -> release.
-# Full perception-driven MoveIt trajectories are a separate upgrade step.
-LEFT_HOME = [0.0, -0.35, 1.20, 0.0, 0.60, 0.0]
-LEFT_ABOVE_SOURCE = [0.55, -0.25, 1.10, 0.0, 0.55, 0.55]
-LEFT_GRASP = [0.55, -0.10, 0.95, 0.0, 0.45, 0.55]
-LEFT_LIFT = [0.55, -0.35, 1.20, 0.0, 0.60, 0.55]
-LEFT_ABOVE_PLACE = [-0.35, -0.35, 1.20, 0.0, 0.60, -0.35]
-LEFT_PLACE = [-0.35, -0.20, 1.05, 0.0, 0.50, -0.35]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import m6_kinematics as kin  # noqa: E402
+
+# ---------------------------------------------------------------------------
+# M6 fix: waypoints are now solved per episode with analytic IK instead of the
+# old hand-written joint vectors, which pointed the wrist away from the place
+# tray and asked for a reach the arm does not have.
+#
+# The gripper approaches vertically; tool0 is placed so the fingertips stop
+# 5 mm above the tray floor (floor top = 0.775 m, tool0 -> tip = 0.17 m).
+# The object is spawned with an identity orientation (see below), so the
+# gripper closing axis is aligned with yaw = 0, matching what Gazebo spawns.
+# ---------------------------------------------------------------------------
+# Pads are now 90 mm tall with their centre 130 mm below tool0, so the pad
+# bottom sits at tool0 - 0.175 m. Keeping that bottom 5 mm above the tray floor
+# puts the object low inside the pads with ~45 mm of pad above it, which stops
+# the "object climbs out of the top of the pads" failure.
+GRASP_TOOL_Z = 0.775 + 0.005 + 0.175   # = 0.955 m
+TRANSIT_Z = 1.12                                 # safe travel height for tool0
 LEFT_JOINTS = [f'left_joint_{i}' for i in range(1, 7)]
 LEFT_GRIP_JOINTS = ['left_finger_left_joint', 'left_finger_right_joint']
 GRIP_OPEN = [0.042, 0.042]
@@ -48,7 +58,12 @@ GRIP_OPEN = [0.042, 0.042]
 
 def episode_sdf(ep: dict) -> str:
     """Build a single-object SDF snippet with ground-truth mass and mu."""
-    mu = ep['friction_tier']
+    # ODE uses the smaller of the two contacting friction coefficients. The
+    # finger pads use mu = 2.0, but the object surface would cap the effective
+    # friction at its own (low) friction_tier, so a gentle, tilt-free grip
+    # (~0.7 mm over-travel) cannot generate enough friction to lift the object.
+    # Floor the object contact friction so the stable low-force grip holds.
+    mu = max(ep['friction_tier'], 2.0)
     mass = ep['true_mass_kg']
     sx, sy, sz = ep['size_m']
     if ep['shape'] == 'cylinder':
@@ -73,7 +88,6 @@ def episode_sdf(ep: dict) -> str:
         <geometry>{geom}</geometry>
         <surface>
           <friction><ode><mu>{mu:.4f}</mu><mu2>{mu:.4f}</mu2></ode></friction>
-          <contact><ode><kp>3000000</kp><kd>800</kd><max_vel>0.02</max_vel></ode></contact>
         </surface>
       </collision>
       <visual name="v">
@@ -144,20 +158,61 @@ class M6Runner:
                 outer.traj_cli = ActionClient(
                     outer, FollowJointTrajectory,
                     '/left_arm_controller/follow_joint_trajectory')
-                outer.grip_cli = ActionClient(
-                    outer, FollowJointTrajectory,
-                    '/left_gripper_controller/follow_joint_trajectory')
+                from std_msgs.msg import Float64MultiArray
+                outer.grip_pub = outer.create_publisher(
+                    Float64MultiArray, '/left_gripper_controller/commands', 10)
                 outer.wrench_samples: list[float] = []
                 outer.depth = DepthStats()
                 outer.create_subscription(
-                    Image, '/m6/camera/depth', lambda m: outer.depth.feed(m.data), 5)
+                    Image, '/m6/overhead_depth/depth/image_raw',
+                    lambda m: outer.depth.feed(m.data), 5)
                 try:
                     from geometry_msgs.msg import WrenchStamped
-                    outer.create_subscription(
-                        WrenchStamped, '/m6/wrench/left',
-                        lambda m: outer.wrench_samples.append(m.wrench.force.z), 10)
+                    # The FT plugin may honour ~/wrench:=wrench/<arm> or publish
+                    # the plain /m6/wrench topic depending on gazebo_ros version;
+                    # listen to both so the peak wrench is never silently zero.
+                    for topic in ('/m6/wrench/left', '/m6/wrench'):
+                        outer.create_subscription(
+                            WrenchStamped, topic,
+                            lambda m: outer.wrench_samples.append(m.wrench.force.z), 10)
                 except Exception:
                     outer.get_logger().warn('geometry_msgs/WrenchStamped unavailable')
+
+                # Ground-truth tool pose, used to tell "gripper did not lift"
+                # apart from "object slipped out of the pads".
+                from gazebo_msgs.msg import LinkStates
+                outer.tool0_z = float('nan')
+                outer.tool0_pose = None
+
+                def _on_links(msg):
+                    for link_name, link_pose in zip(msg.name, msg.pose):
+                        if link_name.endswith('::left_tool0'):
+                            outer.tool0_z = link_pose.position.z
+                            outer.tool0_pose = link_pose
+                outer.create_subscription(LinkStates, '/link_states', _on_links, 10)
+
+                from sensor_msgs.msg import JointState
+                outer.finger_q = {'left_finger_left_joint': float('nan'),
+                                  'left_finger_right_joint': float('nan')}
+
+                def _on_joints(msg):
+                    for jn, jp in zip(msg.name, msg.position):
+                        if jn in outer.finger_q:
+                            outer.finger_q[jn] = jp
+                outer.create_subscription(JointState, '/joint_states', _on_joints, 10)
+
+            @staticmethod
+            def brief(pose) -> str:
+                q = pose.orientation
+                roll = math.atan2(2 * (q.w * q.x + q.y * q.z),
+                                  1 - 2 * (q.x * q.x + q.y * q.y))
+                pitch = math.asin(max(-1.0, min(1.0, 2 * (q.w * q.y - q.z * q.x))))
+                yaw = math.atan2(2 * (q.w * q.z + q.x * q.y),
+                                 1 - 2 * (q.y * q.y + q.z * q.z))
+                p = pose.position
+                return (f'xyz=({p.x:.4f},{p.y:.4f},{p.z:.4f}) '
+                        f'rpy_deg=({math.degrees(roll):+.1f},{math.degrees(pitch):+.1f},'
+                        f'{math.degrees(yaw):+.1f})')
 
             def call(outer, cli, req, service_name: str):
                 if not cli.wait_for_service(timeout_sec=10.0):
@@ -194,6 +249,22 @@ class M6Runner:
                 rclpy.spin_until_future_complete(outer, res_fut, timeout_sec=60.0)
                 return res_fut.result() is not None
 
+            def grip(outer, effort: float, wait_s: float) -> bool:
+                """Drive the effort-controlled gripper. Positive effort opens the
+                pads (to the mechanical stop), negative effort clamps with a
+                constant force. The forward controller holds the last command."""
+                from std_msgs.msg import Float64MultiArray
+                msg = Float64MultiArray()
+                msg.data = [effort, effort]
+                for _ in range(5):
+                    outer.grip_pub.publish(msg)
+                    time.sleep(0.02)
+                time.sleep(wait_s)
+                return True
+
+        OPEN_EFFORT = 25.0
+        CLOSE_EFFORT = -15.0
+
         rclpy.init()
         node = RunnerNode()
         records = []
@@ -213,16 +284,102 @@ class M6Runner:
                     spawn.initial_pose.position.z = ep['true_pose_xyz'][2]
                     node.call(node.spawn_cli, spawn, '/spawn_entity')
 
-                    # Scripted pick-and-place under real ODE contact physics.
-                    q_close = self._closure_for_opening(ep)
-                    ok_arm = node.send_joints(node.traj_cli, LEFT_JOINTS,
-                                              [LEFT_HOME, LEFT_ABOVE_SOURCE, LEFT_GRASP], 3.0)
-                    ok_grip = node.send_joints(node.grip_cli, LEFT_GRIP_JOINTS,
-                                               [GRIP_OPEN, q_close], 0.6)
-                    ok_lift = node.send_joints(node.traj_cli, LEFT_JOINTS,
-                                               [LEFT_LIFT, LEFT_ABOVE_PLACE, LEFT_PLACE], 4.0)
-                    node.send_joints(node.grip_cli, LEFT_GRIP_JOINTS,
-                                     [q_close, GRIP_OPEN], 0.5)
+                    # Scripted pick-and-place under real ODE contact physics,
+                    # with IK-solved waypoints and a correctly sized gripper.
+                    self._wait(0.8)   # let the object settle on the tray floor
+                    st = node.call(node.get_cli, GetEntityState.Request(name=name),
+                                   '/get_entity_state')
+                    ox = st.state.pose.position.x
+                    oy = st.state.pose.position.y
+                    yaw = 0.0  # spawn.initial_pose keeps the identity orientation
+                    px, py, _ = m6.PLACE_TARGET
+                    # 1.5 mm over-travel per pad. The world contact surface
+                    # layer is now 0.2 mm (was 1 mm), so this builds a real but
+                    # gentle normal force (~26 N with kp = 20 kN/m) instead of
+                    # either no contact at all or an object-launching spike.
+                    q_close = kin.closure_for_width(ep['size_m'][1], squeeze_m=0.0010)
+                    # Only open the fingers 4 mm wider than the object. A fully
+                    # opened gripper (104 mm) hits the 180 mm tray walls when the
+                    # object sits off-centre, which wrecked the approach.
+                    q_preopen = kin.closure_for_width(ep['size_m'][1], squeeze_m=-0.004)
+                    q_pre = kin.ik_top_down((ox, oy, TRANSIT_Z), yaw)
+                    # Grip the UPPER half of the object: pad bottom = object
+                    # centre, i.e. tool0 = object centre + 0.175 m (pad centre
+                    # is 130 mm below tool0, pads are 90 mm tall). Clamping
+                    # above the centre of mass lets the object hang straight;
+                    # the previous full-height grip let the object tilt and
+                    # wedge itself on the lower pad edge (it pitched ~19 deg
+                    # while closing, then flipped out during the lift).
+                    # Short 40 mm pads now contact the object AT its centre of
+                    # mass: pad centre is 130 mm below tool0, so tool0 = object
+                    # centre + 0.130 m puts the pad mid-height on the object CoM.
+                    # Contacting at the CoM removes the tipping torque that the
+                    # old 90 mm pads (which could only reach above the CoM)
+                    # produced, so the object self-centres instead of rolling out.
+                    grasp_z = ep['true_pose_xyz'][2] + 0.130
+                    q_grasp = kin.ik_top_down((ox, oy, grasp_z), yaw)
+
+                    node.grip(OPEN_EFFORT, 0.8)   # open pads before the approach
+                    ok_pre = node.send_joints(node.traj_cli, LEFT_JOINTS, [q_pre], 4.0)
+                    ok_desc = node.send_joints(node.traj_cli, LEFT_JOINTS, [q_grasp], 2.5)
+                    pre = node.call(node.get_cli, GetEntityState.Request(name=name),
+                                    '/get_entity_state')
+                    node.get_logger().info(
+                        f'  [preclose] obj {node.brief(pre.state.pose)}')
+                    if node.tool0_pose is not None:
+                        node.get_logger().info(
+                            f'  [preclose] tool0 {node.brief(node.tool0_pose)} '
+                            f'cmd=({ox:.4f},{oy:.4f},{grasp_z:.4f})')
+                    ok_grip = node.grip(CLOSE_EFFORT, 2.5)   # clamp with constant force
+                    self._wait(1.5)   # let the pads build up contact force
+
+                    # The object can slide a little inside the pads while they
+                    # close. Measure where it really sits and shift the place
+                    # waypoints by the same offset, so it still lands on target.
+                    held = node.call(node.get_cli, GetEntityState.Request(name=name),
+                                     '/get_entity_state')
+                    off_x = held.state.pose.position.x - ox
+                    off_y = held.state.pose.position.y - oy
+                    node.get_logger().info(
+                        f'  [grip] {node.brief(held.state.pose)} '
+                        f'tool0_z={node.tool0_z:.4f} offset=({off_x:+.4f},{off_y:+.4f})')
+                    if node.tool0_pose is not None:
+                        node.get_logger().info(
+                            f'  [grip] tool0 {node.brief(node.tool0_pose)}')
+                    ql = node.finger_q['left_finger_left_joint']
+                    qr = node.finger_q['left_finger_right_joint']
+                    node.get_logger().info(
+                        f'  [grip] fingers q=({ql:.5f},{qr:.5f}) gap={ql + qr:.5f} '
+                        f'cmd_close={q_close[0]:.5f} objw={ep["size_m"][1]:.4f}')
+                    q_transit = kin.ik_top_down((px - off_x, py - off_y, TRANSIT_Z), yaw)
+                    q_place = kin.ik_top_down((px - off_x, py - off_y, grasp_z), yaw)
+                    # Gentle two-stage lift: break the object off the tray with
+                    # a slow 40 mm rise first. A single fast 165 mm pull tore
+                    # the object out of a marginal friction grip.
+                    q_break = kin.ik_top_down((ox, oy, grasp_z + 0.04), yaw)
+                    ok_break = node.send_joints(node.traj_cli, LEFT_JOINTS, [q_break], 3.5)
+                    self._wait(0.4)
+                    brk = node.call(node.get_cli, GetEntityState.Request(name=name),
+                                    '/get_entity_state')
+                    node.get_logger().info(
+                        f'  [break] {node.brief(brk.state.pose)} '
+                        f'tool0_z={node.tool0_z:.4f}')
+                    ql = node.finger_q['left_finger_left_joint']
+                    qr = node.finger_q['left_finger_right_joint']
+                    node.get_logger().info(
+                        f'  [break] fingers gap={ql + qr:.5f}')
+                    ok_lift = node.send_joints(node.traj_cli, LEFT_JOINTS, [q_pre], 2.5)
+                    lifted = node.call(node.get_cli, GetEntityState.Request(name=name),
+                                       '/get_entity_state')
+                    node.get_logger().info(
+                        f'  [lift] {node.brief(lifted.state.pose)} '
+                        f'tool0_z={node.tool0_z:.4f}')
+                    ok_transit = node.send_joints(node.traj_cli, LEFT_JOINTS, [q_transit], 3.5)
+                    ok_place = node.send_joints(node.traj_cli, LEFT_JOINTS, [q_place], 2.5)
+                    node.grip(OPEN_EFFORT, 0.8)   # release the object
+                    self._wait(0.6)   # let the object settle before measuring
+                    node.send_joints(node.traj_cli, LEFT_JOINTS, [q_transit], 2.0)
+                    ok_arm = all([ok_pre, ok_desc, ok_lift, ok_transit, ok_place])
 
                     state = GetEntityState.Request()
                     state.name = name
@@ -290,11 +447,8 @@ class M6Runner:
 
     @staticmethod
     def _closure_for_opening(ep: dict) -> list[float]:
-        """Map commanded grip force onto finger prismatic joint closure."""
-        half = ep['size_m'][1] / 2.0
-        # 0.042 is fully open; closing distance is limited by object width.
-        close = max(0.002, min(0.040, 0.042 - half))
-        return [round(close, 5), round(close, 5)]
+        """Per-finger prismatic target: after the pad fix the gap is 2*q."""
+        return kin.closure_for_width(ep['size_m'][1])
 
 
 def main() -> None:

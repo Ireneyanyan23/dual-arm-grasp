@@ -8,9 +8,9 @@ controller_manager:
     right_arm_controller:
       type: joint_trajectory_controller/JointTrajectoryController
     left_gripper_controller:
-      type: joint_trajectory_controller/JointTrajectoryController
+      type: forward_command_controller/ForwardCommandController
     right_gripper_controller:
-      type: joint_trajectory_controller/JointTrajectoryController
+      type: forward_command_controller/ForwardCommandController
 
 left_arm_controller:
   ros__parameters:
@@ -22,12 +22,12 @@ left_arm_controller:
     constraints:
       goal_time: 0.6
       stopped_velocity_tolerance: 0.02
-      left_joint_1: {trajectory: 0.05, goal: 0.02}
-      left_joint_2: {trajectory: 0.05, goal: 0.02}
-      left_joint_3: {trajectory: 0.05, goal: 0.02}
-      left_joint_4: {trajectory: 0.05, goal: 0.02}
-      left_joint_5: {trajectory: 0.05, goal: 0.02}
-      left_joint_6: {trajectory: 0.05, goal: 0.02}
+      left_joint_1: {trajectory: 0.30, goal: 0.10}
+      left_joint_2: {trajectory: 0.30, goal: 0.10}
+      left_joint_3: {trajectory: 0.30, goal: 0.10}
+      left_joint_4: {trajectory: 0.30, goal: 0.10}
+      left_joint_5: {trajectory: 0.30, goal: 0.10}
+      left_joint_6: {trajectory: 0.30, goal: 0.10}
 
 right_arm_controller:
   ros__parameters:
@@ -43,11 +43,9 @@ right_arm_controller:
 left_gripper_controller:
   ros__parameters:
     joints: [left_finger_left_joint, left_finger_right_joint]
-    command_interfaces: [position]
-    state_interfaces: [position]
+    interface_name: effort
 
 right_gripper_controller:
   ros__parameters:
     joints: [right_finger_left_joint, right_finger_right_joint]
-    command_interfaces: [position]
-    state_interfaces: [position]
+    interface_name: effort

@@ -5,6 +5,13 @@
      D435i-like depth noise and wrist force/torque sensing. -->
 <sdf version="1.7">
   <world name="dual_arm_m6">
+    <!-- Close-up default view of the source tray so grasps are visible. -->
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>-0.75 -0.25 1.35 0 0.70 0.75</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
     <!-- gazebo_ros factory is auto-loaded by gazebo.launch.py (-s); state plugin
          exposes /gazebo/get_model_state and /gazebo/set_model_state. -->
     <plugin filename="libgazebo_ros_state.so" name="gazebo_ros_state"/>
@@ -17,13 +24,13 @@
       <ode>
         <!-- Gazebo 11 ODE defaults to quickstep; SDF 1.7 rejects <type>quickstep</type>. -->
         <solver>
-          <iterations>60</iterations>
+          <iterations>400</iterations>
         </solver>
         <constraints>
-          <cfm>1e-6</cfm>
-          <erp>0.8</erp>
-          <contact_max_correcting_vel>0.05</contact_max_correcting_vel>
-          <contact_surface_layer>0.001</contact_surface_layer>
+          <cfm>0.0</cfm>
+          <erp>0.2</erp>
+          <contact_max_correcting_vel>0.1</contact_max_correcting_vel>
+          <contact_surface_layer>0.0</contact_surface_layer>
         </constraints>
       </ode>
     </physics>
@@ -194,12 +201,13 @@
       </link>
     </model>
 
-    <!-- Overhead eye-to-hand RGB-D camera (D435i-like) at (0,-0.05,1.35),
-         pointing down (-Z). Depth noise is Gaussian, stddev overridden per
-         domain by m6_sim.launch.py from experiments/m6_gazebo/config.py. -->
+    <!-- Overhead eye-to-hand RGB-D camera (D435i-like) at (0,-0.05,1.35).
+         A Gazebo camera looks along its local +X axis, so a zero RPY made this
+         camera stare at the horizon instead of the workcell. pitch = +pi/2
+         rotates +X onto -Z, i.e. straight down onto the trays. -->
     <model name="overhead_rgbd">
       <static>true</static>
-      <pose>0.0 -0.05 1.35 0 0 0</pose>
+      <pose>0.0 -0.05 1.35 0 1.5707963 0</pose>
       <link name="camera_link">
         <inertial><mass>0.05</mass><inertia><ixx>0.0001</ixx><iyy>0.0001</iyy><izz>0.0001</izz></inertia></inertial>
         <visual name="v">
@@ -236,6 +244,34 @@
             <hack_baseline>0.0</hack_baseline>
             <min_depth>0.10</min_depth>
             <max_depth>3.00</max_depth>
+          </plugin>
+        </sensor>
+      </link>
+    </model>
+    <!-- Demo camera: side view along +X of the source tray, so the two finger
+         pads (closing along Y) and the object are all visible without the arm
+         links occluding them. A Gazebo camera looks along its local +X. -->
+    <model name="demo_camera">
+      <static>true</static>
+      <pose>-0.62 0.15 1.20 0 0.865 -0.017</pose>
+      <link name="demo_camera_link">
+        <sensor name="demo_cam" type="camera">
+          <always_on>true</always_on>
+          <update_rate>15</update_rate>
+          <visualize>false</visualize>
+          <camera name="demo">
+            <horizontal_fov>0.9</horizontal_fov>
+            <image><width>960</width><height>540</height><format>R8G8B8</format></image>
+            <clip><near>0.05</near><far>8.0</far></clip>
+          </camera>
+          <plugin filename="libgazebo_ros_camera.so" name="gazebo_ros_demo_cam">
+            <ros>
+              <namespace>/m6</namespace>
+              <remapping>image_raw:=demo/image_raw</remapping>
+              <remapping>camera_info:=demo/camera_info</remapping>
+            </ros>
+            <camera_name>demo</camera_name>
+            <frame_name>demo_camera_link</frame_name>
           </plugin>
         </sensor>
       </link>

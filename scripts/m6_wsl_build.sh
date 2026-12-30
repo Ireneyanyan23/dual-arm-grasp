@@ -21,7 +21,23 @@ echo "[M6] Verifying xacro expansion of M6 URDF..."
 xacro "$WS/src/dual_arm_grasp/src/dual_arm_description/urdf/m6_dual_arm.urdf.xacro" \
   > /tmp/m6_dual_arm_expanded.urdf
 grep -q 'force_torque' /tmp/m6_dual_arm_expanded.urdf
-grep -q '2000000' /tmp/m6_dual_arm_expanded.urdf
+# Rubber-pad contact params must use the flat URDF-extension tags (mu1/kp/...),
+# otherwise gazebo's converter drops them outside <collision> and they are ignored.
+grep -q '<kp>20000</kp>' /tmp/m6_dual_arm_expanded.urdf
+grep -q '<mu1>1.0</mu1>' /tmp/m6_dual_arm_expanded.urdf
+# ...and they must land inside the collision surface of the converted SDF.
+gz sdf -p /tmp/m6_dual_arm_expanded.urdf > /tmp/m6_dual_arm_expanded.sdf
+python3 - <<'PY'
+import re
+sdf = open('/tmp/m6_dual_arm_expanded.sdf').read()
+col = re.search(r"<collision name='left_finger_left_collision'>.*?</collision>", sdf, re.S)
+assert col, 'left finger collision missing from SDF'
+block = col.group(0)
+assert '<mu>1</mu>' in block, 'pad friction not inside collision surface'
+assert '<kp>20000</kp>' in block, 'pad contact stiffness not inside collision surface'
+assert '<size>0.08 0.01 0.09</size>' in block, 'pad geometry missing/wrong'
+print('[M6] SDF pad surface check OK')
+PY
 
 echo "[M6] Running pure-Python unit tests..."
 cd "$WS/src/dual_arm_grasp"

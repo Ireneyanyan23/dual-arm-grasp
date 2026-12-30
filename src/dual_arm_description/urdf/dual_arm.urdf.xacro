@@ -7,11 +7,14 @@
 
   <link name="world"/>
 
-  <xacro:macro name="arm" params="prefix base_x base_yaw">
+  <!-- M6 fix: the arms are mounted ON the work table (top = 0.76 m) instead of
+       on the ground under it. The old mounts at (+-0.55, 0, 0) put the arm
+       columns through the table top and left the place tray out of reach. -->
+  <xacro:macro name="arm" params="prefix base_x base_y base_z base_yaw">
     <joint name="${prefix}_base_joint" type="fixed">
       <parent link="world"/>
       <child link="${prefix}_base_link"/>
-      <origin xyz="${base_x} 0.0 0.0" rpy="0 0 ${base_yaw}"/>
+      <origin xyz="${base_x} ${base_y} ${base_z}" rpy="0 0 ${base_yaw}"/>
     </joint>
     <link name="${prefix}_base_link">
       <visual><geometry><cylinder radius="0.09" length="0.10"/></geometry></visual>
@@ -119,16 +122,19 @@
       </inertial>
     </link>
 
+    <!-- M6 fix: pad inner faces now sit at y = +-q, so the gripper gap is 2*q.
+         Previously the pads were 70 mm apart even at q = 0, which made every
+         M6 object (26-62 mm wide) physically ungraspable. -->
     <joint name="${prefix}_finger_left_joint" type="prismatic">
       <parent link="${prefix}_gripper_base_link"/><child link="${prefix}_finger_left"/>
       <origin xyz="0 0.035 0.06" rpy="0 0 0"/><axis xyz="0 1 0"/>
       <limit lower="0.0" upper="0.042" effort="60" velocity="0.15"/>
     </joint>
     <link name="${prefix}_finger_left">
-      <visual><origin xyz="0 0.005 0.035"/><geometry><box size="0.015 0.010 0.07"/></geometry></visual>
-      <collision><origin xyz="0 0.005 0.035"/><geometry><box size="0.015 0.010 0.07"/></geometry></collision>
+      <visual><origin xyz="0 -0.030 0.030"/><geometry><box size="0.080 0.010 0.040"/></geometry></visual>
+      <collision><origin xyz="0 -0.030 0.030"/><geometry><box size="0.080 0.010 0.040"/></geometry></collision>
       <inertial>
-        <origin xyz="0 0.005 0.035"/><mass value="0.05"/>
+        <origin xyz="0 -0.030 0.035"/><mass value="0.05"/>
         <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
       </inertial>
     </link>
@@ -139,10 +145,10 @@
       <limit lower="0.0" upper="0.042" effort="60" velocity="0.15"/>
     </joint>
     <link name="${prefix}_finger_right">
-      <visual><origin xyz="0 -0.005 0.035"/><geometry><box size="0.015 0.010 0.07"/></geometry></visual>
-      <collision><origin xyz="0 -0.005 0.035"/><geometry><box size="0.015 0.010 0.07"/></geometry></collision>
+      <visual><origin xyz="0 0.030 0.030"/><geometry><box size="0.080 0.010 0.040"/></geometry></visual>
+      <collision><origin xyz="0 0.030 0.030"/><geometry><box size="0.080 0.010 0.040"/></geometry></collision>
       <inertial>
-        <origin xyz="0 -0.005 0.035"/><mass value="0.05"/>
+        <origin xyz="0 0.030 0.035"/><mass value="0.05"/>
         <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
       </inertial>
     </link>
@@ -161,8 +167,8 @@
     </link>
   </xacro:macro>
 
-  <xacro:arm prefix="left" base_x="-0.55" base_yaw="0.0"/>
-  <xacro:arm prefix="right" base_x="0.55" base_yaw="3.141592653589793"/>
+  <xacro:arm prefix="left" base_x="-0.15" base_y="-0.25" base_z="0.76" base_yaw="0.0"/>
+  <xacro:arm prefix="right" base_x="0.45" base_y="-0.25" base_z="0.76" base_yaw="3.141592653589793"/>
 
   <!-- Overhead eye-to-hand camera -->
   <joint name="overhead_camera_joint" type="fixed">
@@ -180,6 +186,7 @@
       <command_interface name="position">
         <param name="min">${lo}</param><param name="max">${hi}</param>
       </command_interface>
+      <command_interface name="effort"/>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
     </joint>
